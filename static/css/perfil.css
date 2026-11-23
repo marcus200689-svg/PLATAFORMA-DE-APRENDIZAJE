@@ -1,0 +1,600 @@
+
+/* =========================================
+   PERFIL DE USUARIO
+   Archivo: perfil.css
+========================================= */
+
+.pagina-perfil {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F5F7FA;
+    color: #26384B;
+}
+
+/* ENCABEZADO */
+
+.pagina-perfil .encabezado {
+    min-height: 76px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DFE6EF;
+}
+
+.pagina-perfil .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #26384B;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.pagina-perfil .marca strong {
+    color: #244B78;
+}
+
+.pagina-perfil .marca-icono {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #244B78;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.pagina-perfil .enlace-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #52647A;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.pagina-perfil .enlace-volver:hover {
+    color: #244B78;
+}
+
+.pagina-perfil .enlace-volver svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.pagina-perfil .contenedor-perfil {
+    width: min(1080px, 90%);
+    margin: 38px auto 55px;
+    flex: 1;
+}
+
+/* BANNER */
+
+.pagina-perfil .perfil-banner {
+    min-height: 150px;
+    padding: 30px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: #FFFFFF;
+    border: 1px solid #DFE6EF;
+    border-left: 4px solid #244B78;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.pagina-perfil .perfil-etiqueta {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #244B78;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.pagina-perfil .perfil-banner h1 {
+    margin: 0 0 8px;
+    color: #26384B;
+    font-size: clamp(25px, 3vw, 31px);
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.pagina-perfil .perfil-banner p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pagina-perfil .perfil-banner-icono {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #EDF3F9;
+    color: #244B78;
+}
+
+.pagina-perfil .perfil-banner-icono svg {
+    width: 31px;
+    height: 31px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* MENSAJES */
+
+.pagina-perfil .mensajes-perfil {
+    margin-bottom: 20px;
+}
+
+.pagina-perfil .mensajes-perfil .mensaje {
+    padding: 13px 16px;
+    margin: 0 0 10px;
+    border: 1px solid #DFE6EF;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #52647A;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pagina-perfil .mensajes-perfil .mensaje:last-child {
+    margin-bottom: 0;
+}
+
+.pagina-perfil .mensajes-perfil .mensaje-success {
+    background: #F0F8F3;
+    border-color: #CBE7D4;
+    color: #28633D;
+}
+
+.pagina-perfil .mensajes-perfil .mensaje-error {
+    background: #FFF3F2;
+    border-color: #F1D0CD;
+    color: #A33E37;
+}
+
+.pagina-perfil .mensajes-perfil .mensaje-warning {
+    background: #FFF9EB;
+    border-color: #F0E1B8;
+    color: #85651F;
+}
+
+/* TARJETA PRINCIPAL */
+
+.pagina-perfil .perfil-tarjeta {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #DFE6EF;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(38, 56, 75, .045);
+}
+
+/* PANEL DE IDENTIDAD */
+
+.pagina-perfil .perfil-panel-identidad {
+    padding: 38px 27px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #F8FAFC;
+    border-right: 1px solid #DFE6EF;
+}
+
+.pagina-perfil .perfil-avatar {
+    width: 91px;
+    height: 91px;
+    margin-bottom: 20px;
+    display: grid;
+    place-items: center;
+    border: 5px solid #FFFFFF;
+    border-radius: 50%;
+    background: #244B78;
+    color: #FFFFFF;
+    font-size: 34px;
+    font-weight: 700;
+    box-shadow: 0 2px 9px rgba(36, 75, 120, .13);
+}
+
+.pagina-perfil .perfil-identidad-etiqueta {
+    margin-bottom: 9px;
+    color: #8794A5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pagina-perfil .perfil-panel-identidad h2 {
+    max-width: 100%;
+    margin: 0;
+    color: #26384B;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.pagina-perfil .perfil-usuario {
+    margin: 7px 0 14px;
+    color: #718096;
+    font-size: 13px;
+}
+
+.pagina-perfil .perfil-rol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border: 1px solid #D8E4F0;
+    border-radius: 20px;
+    background: #EDF3F9;
+    color: #244B78;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pagina-perfil .perfil-identidad-nota {
+    width: 100%;
+    margin-top: 34px;
+    padding-top: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    border-top: 1px solid #DFE6EF;
+    text-align: left;
+}
+
+.pagina-perfil .perfil-identidad-nota svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    fill: none;
+    stroke: #718096;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-perfil .perfil-identidad-nota p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* CONTENIDO DEL PERFIL */
+
+.pagina-perfil .perfil-contenido {
+    min-width: 0;
+    padding: 34px 35px 27px;
+}
+
+.pagina-perfil .perfil-seccion-titulo {
+    margin-bottom: 25px;
+}
+
+.pagina-perfil .perfil-subtitulo {
+    display: block;
+    margin-bottom: 7px;
+    color: #8794A5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pagina-perfil .perfil-seccion-titulo h3 {
+    margin: 0 0 6px;
+    color: #26384B;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.pagina-perfil .perfil-seccion-titulo p {
+    margin: 0;
+    color: #8794A5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* DETALLES */
+
+.pagina-perfil .perfil-detalles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pagina-perfil .perfil-detalle {
+    min-width: 0;
+    min-height: 91px;
+    padding: 16px 17px;
+    border: 1px solid #E5EAF0;
+    border-radius: 9px;
+    background: #FFFFFF;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.pagina-perfil .perfil-detalle:hover {
+    border-color: #C8D6E5;
+    background: #FCFDFE;
+}
+
+.pagina-perfil .detalle-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 11px;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pagina-perfil .detalle-etiqueta svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #52749A;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-perfil .perfil-detalle p {
+    margin: 0;
+    color: #26384B;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pagina-perfil .perfil-detalle-rol {
+    grid-column: 1 / -1;
+    min-height: 76px;
+}
+
+/* CIERRE DE SESIÓN */
+
+.pagina-perfil .perfil-pie {
+    margin-top: 28px;
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid #E5EAF0;
+}
+
+.pagina-perfil .perfil-pie-texto h3 {
+    margin: 0 0 5px;
+    color: #34465A;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pagina-perfil .perfil-pie-texto p {
+    max-width: 340px;
+    margin: 0;
+    color: #8794A5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pagina-perfil .perfil-boton-salir {
+    min-height: 42px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #D9A5A2;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #A34540;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.pagina-perfil .perfil-boton-salir:hover {
+    border-color: #C77D78;
+    background: #FFF5F4;
+}
+
+.pagina-perfil .perfil-boton-salir svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* PIE DE PÁGINA */
+
+.pagina-perfil .pie-pagina {
+    width: 100%;
+    margin-top: auto;
+    background: #FFFFFF;
+    border-top: 1px solid #DFE6EF;
+}
+
+.pagina-perfil .pie-contenido {
+    width: min(1080px, 90%);
+    min-height: 68px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pagina-perfil .pie-contenido span {
+    color: #52647A;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pagina-perfil .pie-contenido p {
+    margin: 0;
+    color: #8794A5;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .pagina-perfil .perfil-tarjeta {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .pagina-perfil .perfil-panel-identidad {
+        padding: 32px 20px;
+    }
+
+    .pagina-perfil .perfil-contenido {
+        padding: 30px 24px 25px;
+    }
+
+    .pagina-perfil .perfil-detalles {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-perfil .perfil-detalle-rol {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    .pagina-perfil .encabezado {
+        min-height: 68px;
+        padding: 0 5%;
+    }
+
+    .pagina-perfil .marca {
+        font-size: 13px;
+    }
+
+    .pagina-perfil .marca-icono {
+        width: 35px;
+        height: 35px;
+    }
+
+    .pagina-perfil .enlace-volver {
+        font-size: 12px;
+    }
+
+    .pagina-perfil .contenedor-perfil {
+        width: 92%;
+        margin: 25px auto 35px;
+    }
+
+    .pagina-perfil .perfil-banner {
+        min-height: 125px;
+        padding: 24px 22px;
+    }
+
+    .pagina-perfil .perfil-banner-icono {
+        width: 49px;
+        height: 49px;
+    }
+
+    .pagina-perfil .perfil-banner-icono svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .pagina-perfil .perfil-tarjeta {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-perfil .perfil-panel-identidad {
+        padding: 30px 22px;
+        border-right: 0;
+        border-bottom: 1px solid #DFE6EF;
+    }
+
+    .pagina-perfil .perfil-identidad-nota {
+        max-width: 340px;
+        margin-top: 24px;
+    }
+
+    .pagina-perfil .perfil-contenido {
+        padding: 27px 21px 24px;
+    }
+
+    .pagina-perfil .perfil-pie {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pagina-perfil .perfil-boton-salir {
+        width: 100%;
+    }
+
+    .pagina-perfil .pie-contenido {
+        padding: 17px 0;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 380px) {
+    .pagina-perfil .marca {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .pagina-perfil .enlace-volver {
+        gap: 3px;
+        font-size: 11px;
+    }
+
+    .pagina-perfil .perfil-banner {
+        padding: 21px 17px;
+    }
+
+    .pagina-perfil .perfil-banner-icono {
+        display: none;
+    }
+
+    .pagina-perfil .perfil-contenido {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+}

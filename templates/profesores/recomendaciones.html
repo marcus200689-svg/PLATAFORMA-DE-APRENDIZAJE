@@ -5,17 +5,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{{ titulo_pagina }} | EduPlatform</title>
+
     <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=6">
+    <link rel="stylesheet" href="{% static 'css/recomendaciones1.css' %}?v=1">
 </head>
-<body>
+
+<body class="pagina-recomendaciones">
 
 <div class="ep-dashboard">
 
-    <!-- MENU LATERAL COMPARTIDO -->
     {% include "profesores/partials/menu_lateral.html" %}
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="ep-main">
 
         <header class="ep-header">
@@ -31,8 +33,7 @@
             </div>
         </header>
 
-        <!-- ENCABEZADO -->
-        <section class="ep-welcome">
+        <section class="ep-welcome recomendaciones-welcome">
             <div>
                 <span class="ep-section-label">RECOMENDACIONES</span>
                 <h1>{{ titulo_pagina }}</h1>
@@ -43,26 +44,45 @@
             </div>
         </section>
 
-        <!-- LISTADO DE RECOMENDACIONES -->
-        <section class="q-card">
+        <section class="q-card recomendaciones-card">
 
             <div class="q-card-heading">
-                <div class="q-heading-icon">01</div>
+                <div class="q-heading-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 3.5a7 7 0 0 0-4.2 12.6c.8.6 1.2 1.3 1.2 2.1h6c0-.8.4-1.5 1.2-2.1A7 7 0 0 0 12 3.5Z"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linejoin="round"/>
+                        <path d="M9.5 21h5M9.5 18.2h5M12 7v4m-2-2h4"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+                </div>
+
                 <div>
                     <h2>Recomendaciones de estudiantes</h2>
-                    <p>Seguimiento de las necesidades de aprendizaje detectadas.</p>
+                    <p>
+                        Seguimiento de las necesidades de aprendizaje detectadas.
+                    </p>
                 </div>
             </div>
 
             {% if recomendaciones %}
+
                 <div class="ep-academic-list">
 
                     {% for recomendacion in recomendaciones %}
+
                         <article class="ep-recommendation-card">
 
                             <div class="ep-recommendation-header">
-                                <div>
+
+                                <div class="ep-recommendation-title">
+                                    <span class="ep-recommendation-index">
+                                        RECOMENDACIÓN {{ forloop.counter|stringformat:"02d" }}
+                                    </span>
+
                                     <h3>{{ recomendacion.titulo }}</h3>
+
                                     <span class="ep-recommendation-type">
                                         {{ recomendacion.get_tipo_display }}
                                     </span>
@@ -71,68 +91,101 @@
                                 <span class="ep-priority ep-priority-{{ recomendacion.prioridad }}">
                                     {{ recomendacion.get_prioridad_display }}
                                 </span>
+
                             </div>
 
-                            <p class="ep-recommendation-description">
-                                {{ recomendacion.descripcion }}
-                            </p>
+                            <div class="ep-recommendation-body">
+                                <p class="ep-recommendation-description">
+                                    {{ recomendacion.descripcion }}
+                                </p>
+                            </div>
 
                             <div class="ep-recommendation-details">
-                                <span>
-                                    <strong>Estudiante:</strong>
-                                    {{ recomendacion.estudiante.get_full_name|default:recomendacion.estudiante.username }}
-                                </span>
 
-                                <span>
-                                    <strong>Evaluación:</strong>
-                                    {{ recomendacion.intento.evaluacion.titulo }}
-                                </span>
+                                <div class="ep-recommendation-detail">
+                                    <span class="ep-detail-label">Estudiante</span>
+                                    <span class="ep-detail-value">
+                                        {{ recomendacion.estudiante.get_full_name|default:recomendacion.estudiante.username }}
+                                    </span>
+                                </div>
+
+                                <div class="ep-recommendation-detail">
+                                    <span class="ep-detail-label">Evaluación</span>
+                                    <span class="ep-detail-value">
+                                        {{ recomendacion.intento.evaluacion.titulo }}
+                                    </span>
+                                </div>
 
                                 {% if recomendacion.tema %}
-                                    <span>
-                                        <strong>Tema:</strong>
-                                        {{ recomendacion.tema.nombre }}
-                                    </span>
+                                    <div class="ep-recommendation-detail">
+                                        <span class="ep-detail-label">Tema relacionado</span>
+                                        <span class="ep-detail-value">
+                                            {{ recomendacion.tema.nombre }}
+                                        </span>
+                                    </div>
                                 {% endif %}
 
                                 {% if recomendacion.habilidad %}
-                                    <span>
-                                        <strong>Habilidad:</strong>
-                                        {{ recomendacion.habilidad.nombre }}
-                                    </span>
+                                    <div class="ep-recommendation-detail">
+                                        <span class="ep-detail-label">Habilidad relacionada</span>
+                                        <span class="ep-detail-value">
+                                            {{ recomendacion.habilidad.nombre }}
+                                        </span>
+                                    </div>
                                 {% endif %}
 
                                 {% if recomendacion.porcentaje_referencia != None %}
-                                    <span>
-                                        <strong>Porcentaje de referencia:</strong>
-                                        {{ recomendacion.porcentaje_referencia }}%
-                                    </span>
+                                    <div class="ep-recommendation-detail">
+                                        <span class="ep-detail-label">Porcentaje de referencia</span>
+                                        <span class="ep-detail-value">
+                                            {{ recomendacion.porcentaje_referencia }}%
+                                        </span>
+                                    </div>
                                 {% endif %}
 
-                                <span>
-                                    <strong>Fecha:</strong>
-                                    {{ recomendacion.fecha_creacion|date:"d/m/Y H:i" }}
-                                </span>
+                                <div class="ep-recommendation-detail ep-detail-date">
+                                    <span class="ep-detail-label">Fecha de generación</span>
+                                    <span class="ep-detail-value">
+                                        {{ recomendacion.fecha_creacion|date:"d/m/Y H:i" }}
+                                    </span>
+                                </div>
+
                             </div>
 
                         </article>
+
                     {% endfor %}
 
                 </div>
 
             {% else %}
-                <div class="ep-empty">
+
+                <div class="ep-empty recomendaciones-empty">
+
+                    <div class="recomendaciones-empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 3.5a7 7 0 0 0-4.2 12.6c.8.6 1.2 1.3 1.2 2.1h6c0-.8.4-1.5 1.2-2.1A7 7 0 0 0 12 3.5Z"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linejoin="round"/>
+                            <path d="M9.5 21h5M9.5 18.2h5"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
                     <h3>No hay recomendaciones disponibles</h3>
+
                     <p>
                         Cuando tus estudiantes finalicen evaluaciones y se generen
                         recomendaciones, podrás consultarlas en esta sección.
                     </p>
+
                 </div>
+
             {% endif %}
 
         </section>
 
-        <!-- PIE DE PAGINA -->
         <footer class="ep-footer">
             <span>© 2026 EduPlatform</span>
             <span>Plataforma de Aprendizaje</span>

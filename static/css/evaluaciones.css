@@ -1,0 +1,581 @@
+
+/* =========================================
+   EVALUACIONES
+   Plataforma de Aprendizaje
+========================================= */
+
+.pagina-evaluaciones {
+    background: #F5F7FA;
+    color: #26384B;
+}
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.pagina-evaluaciones .navegacion-evaluaciones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagina-evaluaciones .enlace-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #526579;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.pagina-evaluaciones .enlace-volver:hover {
+    color: #244B78;
+}
+
+.pagina-evaluaciones .enlace-volver svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
+.pagina-evaluaciones .contenedor-evaluaciones {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding-top: 34px;
+    padding-bottom: 55px;
+}
+
+/* =========================================
+   BANNER PRINCIPAL
+========================================= */
+
+.pagina-evaluaciones .evaluaciones-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    min-height: 225px;
+    padding: 38px 45px;
+    margin-bottom: 35px;
+    background: #FFFFFF;
+    border: 1px solid #DFE6EF;
+    border-left: 5px solid #244B78;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(38, 56, 75, .04);
+}
+
+.pagina-evaluaciones .evaluaciones-banner-texto {
+    max-width: 680px;
+}
+
+.pagina-evaluaciones .etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #244B78;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.pagina-evaluaciones .evaluaciones-banner h1 {
+    margin: 0 0 12px;
+    color: #26384B;
+    font-size: clamp(28px, 4vw, 36px);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.pagina-evaluaciones .evaluaciones-banner p {
+    max-width: 620px;
+    margin: 0;
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.pagina-evaluaciones .evaluaciones-banner-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 112px;
+    height: 112px;
+    border-radius: 12px;
+    background: #EDF3F9;
+}
+
+.pagina-evaluaciones .evaluaciones-banner-icono svg {
+    width: 66px;
+    height: 66px;
+    fill: none;
+    stroke: #244B78;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.pagina-evaluaciones .mensajes-evaluaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.pagina-evaluaciones .mensaje-evaluacion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 17px;
+    border: 1px solid #DFE6EF;
+    border-radius: 8px;
+    background: #FFFFFF;
+}
+
+.pagina-evaluaciones .mensaje-evaluacion svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.pagina-evaluaciones .mensaje-evaluacion p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pagina-evaluaciones .mensaje-success {
+    color: #246B48;
+    background: #F0F8F3;
+    border-color: #CDE7D6;
+}
+
+.pagina-evaluaciones .mensaje-error {
+    color: #A33B3B;
+    background: #FFF4F3;
+    border-color: #F0D1CE;
+}
+
+.pagina-evaluaciones .mensaje-warning {
+    color: #87651D;
+    background: #FFF9EB;
+    border-color: #F0E2B8;
+}
+
+.pagina-evaluaciones .mensaje-info {
+    color: #315D88;
+    background: #F1F6FB;
+    border-color: #D6E4F1;
+}
+
+/* =========================================
+   SECCIÓN DE EVALUACIONES
+========================================= */
+
+.pagina-evaluaciones .seccion-evaluaciones {
+    margin-top: 15px;
+}
+
+.pagina-evaluaciones .titulo-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 23px;
+}
+
+.pagina-evaluaciones .titulo-seccion h2 {
+    margin: 0 0 6px;
+    color: #26384B;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.pagina-evaluaciones .titulo-seccion p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pagina-evaluaciones .contador-evaluaciones {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 13px;
+    color: #244B78;
+    background: #EDF3F9;
+    border: 1px solid #DCE7F2;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   REJILLA
+========================================= */
+
+.pagina-evaluaciones .rejilla-evaluaciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+.pagina-evaluaciones .tarjeta-evaluacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    min-width: 0;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #DFE6EF;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px rgba(38, 56, 75, .035);
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+.pagina-evaluaciones .tarjeta-evaluacion:hover {
+    border-color: #B9CADD;
+    box-shadow: 0 7px 18px rgba(38, 56, 75, .075);
+    transform: translateY(-2px);
+}
+
+.pagina-evaluaciones .evaluacion-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    color: #244B78;
+    background: #EDF3F9;
+    border: 1px solid #DCE7F2;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.pagina-evaluaciones .evaluacion-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.pagina-evaluaciones .evaluacion-etiqueta {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .9px;
+}
+
+.pagina-evaluaciones .evaluacion-contenido h3 {
+    margin: 0 0 13px;
+    color: #26384B;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.pagina-evaluaciones .evaluacion-materia {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+    color: #526579;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pagina-evaluaciones .evaluacion-materia svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #52779D;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-evaluaciones .evaluacion-materia strong {
+    color: #34495E;
+    font-weight: 700;
+}
+
+.pagina-evaluaciones .evaluacion-descripcion {
+    min-height: 45px;
+    margin: 0 0 20px;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   BOTÓN COMENZAR
+========================================= */
+
+.pagina-evaluaciones .formulario-iniciar {
+    margin: 0;
+}
+
+.pagina-evaluaciones .boton-iniciar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #244B78;
+    border-radius: 7px;
+    background: #244B78;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.pagina-evaluaciones .boton-iniciar:hover {
+    background: #1D3E64;
+    border-color: #1D3E64;
+}
+
+.pagina-evaluaciones .boton-iniciar svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s ease;
+}
+
+.pagina-evaluaciones .boton-iniciar:hover svg {
+    transform: translateX(3px);
+}
+
+/* =========================================
+   ESTADO VACÍO
+========================================= */
+
+.pagina-evaluaciones .estado-vacio-evaluaciones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 25px;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #DFE6EF;
+    border-radius: 11px;
+}
+
+.pagina-evaluaciones .vacio-evaluaciones-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: #EDF3F9;
+}
+
+.pagina-evaluaciones .vacio-evaluaciones-icono svg {
+    width: 43px;
+    height: 43px;
+    fill: none;
+    stroke: #244B78;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-evaluaciones .estado-vacio-evaluaciones h3 {
+    margin: 0 0 10px;
+    color: #26384B;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.pagina-evaluaciones .estado-vacio-evaluaciones p {
+    max-width: 450px;
+    margin: 0 0 22px;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   ACCIONES INFERIORES
+========================================= */
+
+.pagina-evaluaciones .acciones-evaluaciones {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 28px;
+}
+
+.pagina-evaluaciones .acciones-evaluaciones .boton-secundario,
+.pagina-evaluaciones .estado-vacio-evaluaciones .boton-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 15px;
+    color: #244B78;
+    background: #FFFFFF;
+    border: 1px solid #CAD6E3;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.pagina-evaluaciones .acciones-evaluaciones .boton-secundario:hover,
+.pagina-evaluaciones .estado-vacio-evaluaciones .boton-secundario:hover {
+    background: #EDF3F9;
+    border-color: #AFC2D6;
+}
+
+.pagina-evaluaciones .acciones-evaluaciones .boton-secundario svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.pagina-evaluaciones .pie-pagina {
+    margin-top: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+    .pagina-evaluaciones .rejilla-evaluaciones {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-evaluaciones .evaluaciones-banner {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .pagina-evaluaciones .contenedor-evaluaciones {
+        width: calc(100% - 28px);
+        padding-top: 22px;
+        padding-bottom: 35px;
+    }
+
+    .pagina-evaluaciones .navegacion-evaluaciones {
+        gap: 10px;
+    }
+
+    .pagina-evaluaciones .enlace-volver {
+        font-size: 12px;
+    }
+
+    .pagina-evaluaciones .evaluaciones-banner {
+        min-height: auto;
+        padding: 25px 21px;
+        gap: 15px;
+    }
+
+    .pagina-evaluaciones .evaluaciones-banner h1 {
+        font-size: 27px;
+    }
+
+    .pagina-evaluaciones .evaluaciones-banner p {
+        font-size: 13px;
+    }
+
+    .pagina-evaluaciones .evaluaciones-banner-icono {
+        width: 65px;
+        height: 65px;
+    }
+
+    .pagina-evaluaciones .evaluaciones-banner-icono svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .pagina-evaluaciones .titulo-seccion {
+        align-items: flex-start;
+    }
+
+    .pagina-evaluaciones .titulo-seccion h2 {
+        font-size: 19px;
+    }
+
+    .pagina-evaluaciones .tarjeta-evaluacion {
+        padding: 19px;
+        gap: 13px;
+    }
+
+    .pagina-evaluaciones .evaluacion-icono {
+        width: 38px;
+        height: 38px;
+        font-size: 12px;
+    }
+
+    .pagina-evaluaciones .evaluacion-contenido h3 {
+        font-size: 16px;
+    }
+
+    .pagina-evaluaciones .boton-iniciar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .pagina-evaluaciones .evaluaciones-banner-icono {
+        display: none;
+    }
+
+    .pagina-evaluaciones .tarjeta-evaluacion {
+        flex-direction: column;
+    }
+}

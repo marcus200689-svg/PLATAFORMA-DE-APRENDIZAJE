@@ -1,0 +1,436 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Usuarios | EduPlatform</title>
+
+    <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/usuarios_profesor.css' %}?v=2">
+</head>
+
+<body class="pagina-usuarios">
+
+<div class="ep-dashboard">
+
+    {% include "profesores/partials/menu_lateral.html" %}
+
+    <main class="ep-main">
+
+        <!-- ENCABEZADO -->
+        <header class="ep-header">
+            <div class="ep-breadcrumb">
+                Plataforma / Profesor / Usuarios
+            </div>
+
+            <div class="ep-header-profile">
+                <div class="ep-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </header>
+
+        <!-- PRESENTACIÓN -->
+        <section class="ep-welcome usuarios-welcome">
+            <div>
+                <span class="ep-section-label">GESTIÓN DE USUARIOS</span>
+                <h1>Usuarios</h1>
+                <p>
+                    Consulta los estudiantes registrados en la plataforma
+                    y revisa su información general.
+                </p>
+            </div>
+        </section>
+
+        <!-- MENSAJES -->
+        {% if messages %}
+            <section class="usuarios-mensajes">
+                {% for message in messages %}
+                    <div class="usuarios-mensaje usuarios-mensaje-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <!-- RESUMEN -->
+        <section class="usuarios-resumen">
+
+            <div class="usuarios-resumen-icono">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
+
+            <div class="usuarios-resumen-info">
+                <span>Estudiantes registrados</span>
+                <strong>{{ total_estudiantes }}</strong>
+                <small>Total de cuentas con rol de estudiante</small>
+            </div>
+
+        </section>
+
+        <!-- LISTADO -->
+        <section class="ep-content-card usuarios-contenedor">
+
+            <div class="usuarios-encabezado-listado">
+                <div>
+                    <h2>Directorio de estudiantes</h2>
+                    <p>
+                        Consulta la información de las cuentas registradas.
+                    </p>
+                </div>
+
+                <span class="usuarios-contador">
+                    {{ total_resultados }}
+                    {% if total_resultados == 1 %}
+                        resultado
+                    {% else %}
+                        resultados
+                    {% endif %}
+                </span>
+            </div>
+
+            <!-- BÚSQUEDA Y ORDENAMIENTO -->
+            <form method="GET" class="usuarios-filtros">
+
+                <div class="usuarios-busqueda">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-4-4"/>
+                    </svg>
+
+                    <input
+                        type="search"
+                        name="buscar"
+                        value="{{ busqueda }}"
+                        placeholder="Buscar por nombre, correo o usuario..."
+                        aria-label="Buscar estudiantes">
+                </div>
+
+                <div class="usuarios-orden">
+                    <label for="orden">Ordenar por</label>
+
+                    <select name="orden" id="orden">
+                        <option value="recientes"
+                            {% if orden == "recientes" %}selected{% endif %}>
+                            Más recientes
+                        </option>
+
+                        <option value="antiguos"
+                            {% if orden == "antiguos" %}selected{% endif %}>
+                            Más antiguos
+                        </option>
+
+                        <option value="nombre_asc"
+                            {% if orden == "nombre_asc" %}selected{% endif %}>
+                            Nombre A-Z
+                        </option>
+
+                        <option value="nombre_desc"
+                            {% if orden == "nombre_desc" %}selected{% endif %}>
+                            Nombre Z-A
+                        </option>
+
+                        <option value="usuario"
+                            {% if orden == "usuario" %}selected{% endif %}>
+                            Nombre de usuario
+                        </option>
+
+                        <option value="correo"
+                            {% if orden == "correo" %}selected{% endif %}>
+                            Correo electrónico
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit" class="usuarios-boton-buscar">
+                    Buscar
+                </button>
+
+                {% if busqueda or orden != "recientes" %}
+                    <a href="{% url 'evaluaciones:profesor_usuarios' %}"
+                       class="usuarios-boton-limpiar">
+                        Limpiar
+                    </a>
+                {% endif %}
+
+            </form>
+
+            <!-- TABLA -->
+            {% if estudiantes %}
+
+                <div class="usuarios-tabla-contenedor">
+
+                    <table class="usuarios-tabla">
+
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Nombre de usuario</th>
+                                <th>Correo electrónico</th>
+                                <th>Fecha de registro</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for estudiante in estudiantes %}
+
+                                <tr>
+
+                                    <!-- IDENTIDAD -->
+                                    <td>
+                                        <div class="usuarios-identidad">
+
+                                            <div class="usuarios-avatar">
+                                                {% if estudiante.first_name %}
+                                                    {{ estudiante.first_name|first|upper }}
+                                                {% else %}
+                                                    {{ estudiante.username|first|upper }}
+                                                {% endif %}
+                                            </div>
+
+                                            <div class="usuarios-nombre">
+                                                <strong>
+                                                    {% if estudiante.first_name or estudiante.last_name %}
+                                                        {{ estudiante.first_name }}
+                                                        {{ estudiante.last_name }}
+                                                    {% else %}
+                                                        {{ estudiante.username }}
+                                                    {% endif %}
+                                                </strong>
+
+                                                <span>Estudiante</span>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <!-- USUARIO -->
+                                    <td>
+                                        <span class="usuarios-texto-secundario">
+                                            {{ estudiante.username }}
+                                        </span>
+                                    </td>
+
+                                    <!-- CORREO -->
+                                    <td>
+                                        {% if estudiante.email %}
+                                            <span class="usuarios-correo">
+                                                {{ estudiante.email }}
+                                            </span>
+                                        {% else %}
+                                            <span class="usuarios-sin-dato">
+                                                No registrado
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <!-- FECHA -->
+                                    <td>
+                                        <span class="usuarios-fecha">
+                                            {{ estudiante.date_joined|date:"d/m/Y" }}
+                                        </span>
+                                    </td>
+
+                                    <!-- ESTADO -->
+                                    <td>
+                                        {% if estudiante.is_active %}
+                                            <span class="usuarios-estado usuarios-activo">
+                                                <span></span>
+                                                Activa
+                                            </span>
+                                        {% else %}
+                                            <span class="usuarios-estado usuarios-inactivo">
+                                                <span></span>
+                                                Inactiva
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <!-- ACCIÓN: ELIMINAR -->
+                                    <td>
+                                        <form
+                                            method="POST"
+                                            action="{% url 'evaluaciones:profesor_eliminar_usuario_estudiante' estudiante.id %}"
+                                            onsubmit="return confirmarEliminacion(this, '{{ estudiante.username|escapejs }}')"
+                                        >
+                                            {% csrf_token %}
+
+                                            <input
+                                                type="hidden"
+                                                name="confirmacion_usuario"
+                                                value=""
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="ep-btn-eliminar"
+                                                title="Eliminar cuenta del estudiante"
+                                            >
+                                                <svg viewBox="0 0 24 24"
+                                                     fill="none"
+                                                     stroke="currentColor"
+                                                     stroke-width="1.8"
+                                                     stroke-linecap="round"
+                                                     stroke-linejoin="round"
+                                                     aria-hidden="true">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V4h8v2"/>
+                                                    <path d="m19 6-1 14H6L5 6"/>
+                                                    <path d="M10 11v5"/>
+                                                    <path d="M14 11v5"/>
+                                                </svg>
+                                                Eliminar
+                                            </button>
+                                        </form>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <!-- PAGINACIÓN -->
+                {% if pagina_obj.has_other_pages %}
+
+                    <div class="usuarios-paginacion">
+
+                        <span class="usuarios-paginacion-info">
+                            Página {{ pagina_obj.number }}
+                            de {{ pagina_obj.paginator.num_pages }}
+                        </span>
+
+                        <div class="usuarios-paginacion-botones">
+
+                            {% if pagina_obj.has_previous %}
+                                <a href="?buscar={{ busqueda|urlencode }}&orden={{ orden|urlencode }}&pagina={{ pagina_obj.previous_page_number }}"
+                                   class="usuarios-pagina-boton">
+                                    Anterior
+                                </a>
+                            {% else %}
+                                <span class="usuarios-pagina-boton deshabilitado">
+                                    Anterior
+                                </span>
+                            {% endif %}
+
+                            {% if pagina_obj.has_next %}
+                                <a href="?buscar={{ busqueda|urlencode }}&orden={{ orden|urlencode }}&pagina={{ pagina_obj.next_page_number }}"
+                                   class="usuarios-pagina-boton">
+                                    Siguiente
+                                </a>
+                            {% else %}
+                                <span class="usuarios-pagina-boton deshabilitado">
+                                    Siguiente
+                                </span>
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <!-- SIN RESULTADOS -->
+                <div class="usuarios-vacio">
+
+                    <div class="usuarios-vacio-icono">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m20 20-4-4"/>
+                        </svg>
+                    </div>
+
+                    {% if busqueda %}
+                        <h3>No se encontraron estudiantes</h3>
+                        <p>
+                            No hay estudiantes que coincidan con
+                            "{{ busqueda }}".
+                        </p>
+                    {% else %}
+                        <h3>Aún no hay estudiantes registrados</h3>
+                        <p>
+                            Cuando se registren cuentas con rol de estudiante,
+                            aparecerán en este directorio.
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="ep-footer">
+            <span>© 2026 EduPlatform</span>
+            <span>Plataforma de Aprendizaje</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- CONFIRMACIÓN DE ELIMINACIÓN -->
+<script>
+function confirmarEliminacion(form, username) {
+
+    const respuesta = window.prompt(
+        'Esta acción eliminará permanentemente la cuenta del estudiante.\n\n' +
+        'Para confirmar, escribe su nombre de usuario: ' + username
+    );
+
+    if (respuesta === null) {
+        return false;
+    }
+
+    const confirmacion = respuesta.trim();
+
+    if (confirmacion !== username) {
+        alert('El nombre de usuario no coincide. No se eliminó la cuenta.');
+        return false;
+    }
+
+    form.querySelector(
+        '[name="confirmacion_usuario"]'
+    ).value = confirmacion;
+
+    return window.confirm(
+        '¿Estás seguro de que deseas eliminar esta cuenta permanentemente?'
+    );
+}
+</script>
+
+<!-- ORDENAMIENTO AUTOMÁTICO -->
+<script>
+const selectorOrden = document.getElementById("orden");
+
+if (selectorOrden) {
+    selectorOrden.addEventListener("change", function () {
+        this.form.submit();
+    });
+}
+</script>
+
+</body>
+</html>

@@ -9,6 +9,7 @@
     <title>Resultado | Plataforma de Aprendizaje</title>
 
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/resultado.css' %}">
 </head>
 
 <body class="pagina-resultado">
@@ -20,34 +21,53 @@
         </a>
 
         <a href="{% url 'evaluaciones:lista' %}" class="enlace-volver">
-            ← Evaluaciones
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            Evaluaciones
         </a>
     </header>
 
     <main class="contenedor contenedor-resultado">
 
+        <!-- BANNER PRINCIPAL -->
         <section class="resultado-banner">
             <div class="resultado-banner-texto">
                 <span class="etiqueta">RESUMEN DE TU DESEMPEÑO</span>
+
                 <h1>Resultado de la evaluación</h1>
+
                 <p>
                     Consulta el resultado de tu intento y revisa tus respuestas.
                 </p>
             </div>
 
             <div class="resultado-banner-icono" aria-hidden="true">
-                🏆
+                <svg viewBox="0 0 64 64" fill="none">
+                    <path d="M20 10h24v10c0 11-5 18-12 18s-12-7-12-18V10z"/>
+                    <path d="M20 15h-8v5c0 8 4 13 12 14M44 15h8v5c0 8-4 13-12 14"/>
+                    <path d="M32 38v9M23 54h18M26 47h12"/>
+                    <path d="m27 22 4 4 7-8"/>
+                </svg>
             </div>
         </section>
 
+        <!-- RESUMEN DE LA EVALUACIÓN -->
         <section class="resumen-evaluacion">
 
             <div class="resumen-titulo">
-                <div class="resumen-icono" aria-hidden="true">📝</div>
+                <div class="resumen-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="5" y="3" width="14" height="18" rx="2"/>
+                        <path d="M9 3V2h6v1M9 9h6M9 13h6M9 17h3"/>
+                    </svg>
+                </div>
 
-                <div>
+                <div class="resumen-informacion">
                     <span class="resultado-etiqueta">EVALUACIÓN</span>
+
                     <h2>{{ intento.evaluacion.titulo }}</h2>
+
                     <p>
                         <strong>Materia:</strong>
                         {{ intento.evaluacion.materia.nombre }}
@@ -61,9 +81,15 @@
 
                     <article class="metrica-resultado">
                         <div class="metrica-icono metrica-azul" aria-hidden="true">
-                            🎯
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 18v3M18.4 18.4l-2.1-2.1M18 12h3M18.4 5.6l-2.1 2.1"/>
+                                <circle cx="12" cy="12" r="5"/>
+                                <path d="m10 12 1.4 1.4L14.5 10"/>
+                            </svg>
                         </div>
+
                         <span class="metrica-label">Puntaje obtenido</span>
+
                         <strong class="metrica-valor">
                             {{ intento.puntaje_obtenido }}
                         </strong>
@@ -71,9 +97,16 @@
 
                     <article class="metrica-resultado">
                         <div class="metrica-icono metrica-verde" aria-hidden="true">
-                            📊
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 19V5M4 19h17"/>
+                                <rect x="7" y="12" width="3" height="7" rx="1"/>
+                                <rect x="13" y="8" width="3" height="11" rx="1"/>
+                                <rect x="19" y="4" width="3" height="15" rx="1"/>
+                            </svg>
                         </div>
+
                         <span class="metrica-label">Porcentaje</span>
+
                         <strong class="metrica-valor">
                             {{ intento.porcentaje }}%
                         </strong>
@@ -102,12 +135,16 @@
             {% else %}
 
                 <div class="aviso-no-finalizado">
-                    <span class="aviso-no-finalizado-icono" aria-hidden="true">
-                        ⏳
-                    </span>
+                    <div class="aviso-no-finalizado-icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 2"/>
+                        </svg>
+                    </div>
 
                     <div>
                         <h3>Evaluación pendiente de finalizar</h3>
+
                         <p>
                             Esta evaluación todavía no ha sido finalizada.
                             El resultado definitivo aún no está disponible.
@@ -119,11 +156,13 @@
 
         </section>
 
+        <!-- DETALLE DE RESPUESTAS -->
         <section class="seccion-detalle-respuestas">
 
             <div class="titulo-detalle-respuestas">
                 <div>
                     <h2>Detalle de las respuestas</h2>
+
                     <p>
                         Revisa las respuestas registradas en tu intento.
                     </p>
@@ -146,6 +185,7 @@
 
                         <div class="respuesta-seleccionada">
                             <span class="respuesta-label">Tu respuesta</span>
+
                             <p>{{ respuesta.opcion_seleccionada.texto }}</p>
                         </div>
 
@@ -153,8 +193,11 @@
 
                             <div class="estado-respuesta respuesta-correcta">
                                 <span class="estado-respuesta-icono" aria-hidden="true">
-                                    ✓
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="m5 12 4 4L19 6"/>
+                                    </svg>
                                 </span>
+
                                 <span>Respuesta correcta</span>
                             </div>
 
@@ -162,8 +205,11 @@
 
                             <div class="estado-respuesta respuesta-incorrecta">
                                 <span class="estado-respuesta-icono" aria-hidden="true">
-                                    !
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="m7 7 10 10M17 7 7 17"/>
+                                    </svg>
                                 </span>
+
                                 <span>Respuesta incorrecta</span>
                             </div>
 
@@ -173,8 +219,11 @@
 
                         <div class="estado-respuesta respuesta-sin-contestar">
                             <span class="estado-respuesta-icono" aria-hidden="true">
-                                —
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M5 12h14"/>
+                                </svg>
                             </span>
+
                             <span>Pregunta sin responder</span>
                         </div>
 
@@ -186,7 +235,10 @@
 
                 <div class="estado-vacio-respuestas">
                     <div class="vacio-respuestas-icono" aria-hidden="true">
-                        📋
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="11" y="7" width="26" height="34" rx="4"/>
+                            <path d="M19 7V5h10v2M18 18h12M18 25h12M18 32h7"/>
+                        </svg>
                     </div>
 
                     <h3>No hay respuestas registradas</h3>
@@ -200,16 +252,25 @@
 
         </section>
 
+        <!-- ACCIONES -->
         <div class="acciones-resultado">
+
             <a href="{% url 'evaluaciones:lista' %}"
                class="boton boton-principal">
                 Ver evaluaciones
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
             </a>
 
             <a href="{% url 'inicio' %}"
                class="boton boton-secundario">
-                ← Volver al inicio
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+                Volver al inicio
             </a>
+
         </div>
 
     </main>

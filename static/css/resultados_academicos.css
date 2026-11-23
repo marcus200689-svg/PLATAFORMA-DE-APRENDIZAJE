@@ -1,0 +1,363 @@
+
+/* =========================================
+   RESULTADOS ACADÉMICOS - DOCENTE
+   Archivo: resultados_academicos.css
+========================================= */
+
+/* =========================================
+   BIENVENIDA
+========================================= */
+
+.pagina-resultados-academicos .resultados-welcome {
+    margin-bottom: 25px;
+}
+
+.pagina-resultados-academicos .resultados-welcome h1 {
+    margin-bottom: 9px;
+}
+
+.pagina-resultados-academicos .resultados-welcome p {
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   TARJETA PRINCIPAL
+========================================= */
+
+.pagina-resultados-academicos .resultados-card {
+    padding: 27px;
+    border: 1px solid #DFE6EF;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(38, 56, 75, .035);
+}
+
+.pagina-resultados-academicos .q-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #E8EDF3;
+}
+
+.pagina-resultados-academicos .q-heading-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #EDF3F9;
+    color: #244B78;
+}
+
+.pagina-resultados-academicos .q-heading-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.pagina-resultados-academicos .q-card-heading h2 {
+    margin: 0 0 5px;
+    color: #26384B;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pagina-resultados-academicos .q-card-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   LISTA DE RESULTADOS
+========================================= */
+
+.pagina-resultados-academicos .ep-academic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+/* =========================================
+   TARJETA INDIVIDUAL
+========================================= */
+
+.pagina-resultados-academicos .ep-result-card {
+    min-width: 0;
+    padding: 22px 23px;
+    border: 1px solid #DFE6EF;
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.pagina-resultados-academicos .ep-result-card:hover {
+    border-color: #C4D2E2;
+    box-shadow: 0 4px 14px rgba(36, 75, 120, .055);
+}
+
+/* =========================================
+   ENCABEZADO DEL RESULTADO
+========================================= */
+
+.pagina-resultados-academicos .ep-result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.pagina-resultados-academicos .ep-result-title {
+    min-width: 0;
+}
+
+.pagina-resultados-academicos .ep-result-index {
+    display: block;
+    margin-bottom: 7px;
+    color: #8A97A8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.pagina-resultados-academicos .ep-result-header h3 {
+    margin: 0 0 7px;
+    color: #26384B;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.pagina-resultados-academicos .ep-recommendation-type {
+    display: inline-flex;
+    align-items: center;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* =========================================
+   PORCENTAJE
+========================================= */
+
+.pagina-resultados-academicos .ep-result-score {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.pagina-resultados-academicos .ep-score-label {
+    color: #8A97A8;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.pagina-resultados-academicos .ep-result-percentage {
+    color: #244B78;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   DESCRIPCIÓN ADICIONAL
+========================================= */
+
+.pagina-resultados-academicos .ep-result-description {
+    margin: 17px 0 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pagina-resultados-academicos .ep-result-description strong {
+    color: #53657A;
+    font-weight: 600;
+}
+
+/* =========================================
+   BARRA DE PROGRESO
+========================================= */
+
+.pagina-resultados-academicos .ep-result-progress {
+    width: 100%;
+    height: 7px;
+    margin: 19px 0 21px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #EAF0F6;
+}
+
+.pagina-resultados-academicos .ep-result-progress-fill {
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: inherit;
+    background: #4777A8;
+    transition: width .35s ease;
+}
+
+/* =========================================
+   DETALLES DEL RESULTADO
+========================================= */
+
+.pagina-resultados-academicos .ep-result-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    padding-top: 17px;
+    border-top: 1px solid #E8EDF3;
+}
+
+.pagina-resultados-academicos .ep-detail-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pagina-resultados-academicos .ep-detail-label {
+    color: #8A97A8;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.pagina-resultados-academicos .ep-detail-value {
+    color: #35485D;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pagina-resultados-academicos .ep-detail-date {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   ESTADO VACÍO
+========================================= */
+
+.pagina-resultados-academicos .resultados-empty {
+    min-height: 240px;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px dashed #C9D4E1;
+    border-radius: 10px;
+    background: #FAFBFD;
+}
+
+.pagina-resultados-academicos .resultados-empty-icon {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #EDF3F9;
+    color: #244B78;
+}
+
+.pagina-resultados-academicos .resultados-empty-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.pagina-resultados-academicos .resultados-empty h3 {
+    margin: 0 0 8px;
+    color: #26384B;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pagina-resultados-academicos .resultados-empty p {
+    max-width: 440px;
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .pagina-resultados-academicos .resultados-card {
+        padding: 21px;
+    }
+
+    .pagina-resultados-academicos .ep-result-card {
+        padding: 19px;
+    }
+
+    .pagina-resultados-academicos .ep-result-details {
+        gap: 14px 18px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .pagina-resultados-academicos .resultados-card {
+        padding: 16px;
+    }
+
+    .pagina-resultados-academicos .q-card-heading {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .pagina-resultados-academicos .q-heading-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .pagina-resultados-academicos .q-card-heading h2 {
+        font-size: 15px;
+    }
+
+    .pagina-resultados-academicos .q-card-heading p {
+        font-size: 11px;
+    }
+
+    .pagina-resultados-academicos .ep-result-card {
+        padding: 17px;
+    }
+
+    .pagina-resultados-academicos .ep-result-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .pagina-resultados-academicos .ep-result-header h3 {
+        font-size: 14px;
+    }
+
+    .pagina-resultados-academicos .ep-result-percentage {
+        font-size: 21px;
+    }
+
+    .pagina-resultados-academicos .ep-result-details {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .pagina-resultados-academicos .ep-detail-date {
+        grid-column: auto;
+    }
+}

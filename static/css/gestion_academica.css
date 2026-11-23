@@ -1,0 +1,568 @@
+
+/* =========================================================
+   GESTIÓN ACADÉMICA - EDUPLATFORM
+   Estilos exclusivos de esta página
+========================================================= */
+
+.pagina-gestion-academica {
+
+    --ga-primary: #244B78;
+    --ga-primary-dark: #1D3E64;
+    --ga-primary-light: #EDF3F9;
+
+    --ga-text: #263445;
+    --ga-muted: #718096;
+
+    --ga-border: #DFE6EF;
+    --ga-background: #F5F7FA;
+    --ga-white: #FFFFFF;
+
+    --ga-success: #24835B;
+    --ga-success-bg: #EAF6EF;
+
+    --ga-danger: #B94A4A;
+    --ga-danger-bg: #FCEEEE;
+
+    --ga-radius: 12px;
+}
+
+/* =========================================================
+   PRESENTACIÓN
+========================================================= */
+
+.pagina-gestion-academica .ga-welcome {
+    margin-bottom: 28px;
+}
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.pagina-gestion-academica .ga-container {
+    background: var(--ga-white);
+    border: 1px solid var(--ga-border);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 2px 8px rgba(31, 55, 82, 0.035);
+}
+
+/* =========================================================
+   ENCABEZADO DE LA SECCIÓN
+========================================================= */
+
+.pagina-gestion-academica .ga-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--ga-border);
+    margin-bottom: 22px;
+}
+
+.pagina-gestion-academica .ga-section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pagina-gestion-academica .ga-title-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--ga-primary-light);
+    color: var(--ga-primary);
+}
+
+.pagina-gestion-academica .ga-title-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.pagina-gestion-academica .ga-section-title h2 {
+    margin: 0 0 5px;
+    color: var(--ga-text);
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.3px;
+}
+
+.pagina-gestion-academica .ga-section-title p {
+    margin: 0;
+    color: var(--ga-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   BOTÓN AGREGAR
+========================================================= */
+
+.pagina-gestion-academica .ga-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.pagina-gestion-academica .ga-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid var(--ga-primary);
+    border-radius: 8px;
+    background: var(--ga-primary);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.pagina-gestion-academica .ga-primary-button:hover {
+    background: var(--ga-primary-dark);
+    border-color: var(--ga-primary-dark);
+    transform: translateY(-1px);
+}
+
+.pagina-gestion-academica .ga-button-icon {
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* =========================================================
+   MENSAJES
+========================================================= */
+
+.pagina-gestion-academica .ga-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pagina-gestion-academica .ga-messages .ep-message {
+    margin: 0;
+}
+
+/* =========================================================
+   LISTADO
+========================================================= */
+
+.pagina-gestion-academica .ga-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* =========================================================
+   ELEMENTO
+========================================================= */
+
+.pagina-gestion-academica .ga-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid var(--ga-border);
+    border-radius: var(--ga-radius);
+    background: #FFFFFF;
+    transition: border-color 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.pagina-gestion-academica .ga-item:hover {
+    border-color: #C7D5E5;
+    background: #FCFDFE;
+    box-shadow: 0 3px 10px rgba(31, 55, 82, 0.035);
+}
+
+/* =========================================================
+   INFORMACIÓN
+========================================================= */
+
+.pagina-gestion-academica .ga-item-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.pagina-gestion-academica .ga-item-marker {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F1F5F9;
+    border-radius: 9px;
+    margin-top: 2px;
+}
+
+.pagina-gestion-academica .ga-item-marker span {
+    width: 8px;
+    height: 8px;
+    background: var(--ga-primary);
+    border-radius: 50%;
+}
+
+.pagina-gestion-academica .ga-item-information {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.pagina-gestion-academica .ga-item-information h3 {
+    margin: 0;
+    color: var(--ga-text);
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.pagina-gestion-academica .ga-item-description {
+    max-width: 720px;
+    margin: 0;
+    color: var(--ga-muted);
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   MATERIA RELACIONADA
+========================================================= */
+
+.pagina-gestion-academica .ga-item-subject {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 8px;
+}
+
+.pagina-gestion-academica .ga-subject-label {
+    color: var(--ga-muted);
+    font-size: 12px;
+}
+
+.pagina-gestion-academica .ga-subject-name {
+    color: var(--ga-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   ESTADOS
+========================================================= */
+
+.pagina-gestion-academica .ga-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.pagina-gestion-academica .ga-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pagina-gestion-academica .ga-status-active {
+    color: var(--ga-success);
+    background: var(--ga-success-bg);
+}
+
+.pagina-gestion-academica .ga-status-active .ga-status-dot {
+    background: var(--ga-success);
+}
+
+.pagina-gestion-academica .ga-status-inactive {
+    color: var(--ga-muted);
+    background: #F0F2F5;
+}
+
+.pagina-gestion-academica .ga-status-inactive .ga-status-dot {
+    background: #94A3B8;
+}
+
+/* =========================================================
+   ACCIONES
+========================================================= */
+
+.pagina-gestion-academica .ga-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.pagina-gestion-academica .ga-item-actions form {
+    margin: 0;
+}
+
+/* EDITAR */
+
+.pagina-gestion-academica .ga-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 78px;
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid var(--ga-border);
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: var(--ga-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.pagina-gestion-academica .ga-edit-button:hover {
+    background: var(--ga-primary-light);
+    border-color: #C7D5E5;
+}
+
+/* ACTIVAR / DESACTIVAR */
+
+.pagina-gestion-academica .ga-toggle-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--ga-border);
+    border-radius: 7px;
+    background: #F8FAFC;
+    color: #536477;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.pagina-gestion-academica .ga-toggle-button:hover {
+    background: #EDF2F7;
+    border-color: #CBD5E1;
+    color: var(--ga-text);
+}
+
+/* =========================================================
+   ESTADO VACÍO
+========================================================= */
+
+.pagina-gestion-academica .ga-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 58px 24px;
+    border: 1px dashed #D3DDE8;
+    border-radius: 12px;
+    background: #FAFCFE;
+}
+
+.pagina-gestion-academica .ga-empty-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: #EDF3F9;
+    color: var(--ga-primary);
+}
+
+.pagina-gestion-academica .ga-empty-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.pagina-gestion-academica .ga-empty-state h3 {
+    margin: 0 0 10px;
+    color: var(--ga-text);
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.pagina-gestion-academica .ga-empty-state p {
+    max-width: 410px;
+    margin: 0 0 22px;
+    color: var(--ga-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pagina-gestion-academica .ga-empty-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px;
+    padding: 0 16px;
+    border: 1px solid var(--ga-primary);
+    border-radius: 8px;
+    background: var(--ga-primary);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.pagina-gestion-academica .ga-empty-button:hover {
+    background: var(--ga-primary-dark);
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
+
+.pagina-gestion-academica a:focus-visible,
+.pagina-gestion-academica button:focus-visible {
+    outline: 3px solid rgba(36, 75, 120, 0.25);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .pagina-gestion-academica .ga-item {
+        align-items: flex-start;
+    }
+
+    .pagina-gestion-academica .ga-item-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-gestion-academica .ga-item-actions > a,
+    .pagina-gestion-academica .ga-item-actions > form,
+    .pagina-gestion-academica .ga-item-actions > form button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .pagina-gestion-academica .ga-container {
+        padding: 18px;
+    }
+
+    .pagina-gestion-academica .ga-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .pagina-gestion-academica .ga-actions {
+        width: 100%;
+    }
+
+    .pagina-gestion-academica .ga-primary-button {
+        width: 100%;
+    }
+
+    .pagina-gestion-academica .ga-item {
+        flex-direction: column;
+        gap: 18px;
+        padding: 17px;
+    }
+
+    .pagina-gestion-academica .ga-item-main {
+        width: 100%;
+    }
+
+    .pagina-gestion-academica .ga-item-actions {
+        width: 100%;
+        flex-direction: row;
+    }
+
+    .pagina-gestion-academica .ga-item-actions > a,
+    .pagina-gestion-academica .ga-item-actions > form {
+        flex: 1;
+    }
+
+    .pagina-gestion-academica .ga-item-actions > form button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .pagina-gestion-academica .ga-container {
+        padding: 14px;
+        border-radius: 10px;
+    }
+
+    .pagina-gestion-academica .ga-section-title {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .pagina-gestion-academica .ga-title-icon {
+        width: 39px;
+        height: 39px;
+        border-radius: 9px;
+    }
+
+    .pagina-gestion-academica .ga-section-title h2 {
+        font-size: 16px;
+    }
+
+    .pagina-gestion-academica .ga-section-title p {
+        font-size: 12px;
+    }
+
+    .pagina-gestion-academica .ga-item-actions {
+        gap: 7px;
+    }
+
+    .pagina-gestion-academica .ga-edit-button,
+    .pagina-gestion-academica .ga-toggle-button {
+        min-width: 0;
+        padding: 0 9px;
+        font-size: 11px;
+    }
+
+    .pagina-gestion-academica .ga-empty-state {
+        padding: 38px 16px;
+    }
+
+}

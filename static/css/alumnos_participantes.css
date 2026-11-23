@@ -1,0 +1,738 @@
+
+/* ==========================================================
+   ALUMNOS PARTICIPANTES - EDUPLATFORM
+   Diseño exclusivo para esta página
+========================================================== */
+
+.pagina-alumnos-participantes {
+    --ap-primary: #244B78;
+    --ap-primary-dark: #1D3E64;
+    --ap-primary-light: #EDF3F9;
+    --ap-text: #263445;
+    --ap-text-muted: #718096;
+    --ap-border: #DFE6EF;
+    --ap-background: #F5F7FA;
+    --ap-white: #FFFFFF;
+
+    background: var(--ap-background);
+}
+
+/* ==========================================================
+   PRESENTACIÓN
+========================================================== */
+
+.pagina-alumnos-participantes .ap-welcome {
+    margin-bottom: 25px;
+}
+
+.pagina-alumnos-participantes .ap-welcome h1 {
+    margin-bottom: 9px;
+}
+
+.pagina-alumnos-participantes .ap-welcome p {
+    max-width: 650px;
+    line-height: 1.65;
+}
+
+/* ==========================================================
+   ENCABEZADOS DE SECCIÓN
+========================================================== */
+
+.pagina-alumnos-participantes .ap-section-heading,
+.pagina-alumnos-participantes .ap-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.pagina-alumnos-participantes .ap-section-heading {
+    margin-bottom: 17px;
+}
+
+.pagina-alumnos-participantes .ap-section-heading h2,
+.pagina-alumnos-participantes .ap-list-heading h2 {
+    margin: 0 0 6px;
+    color: var(--ap-text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.pagina-alumnos-participantes .ap-section-heading p,
+.pagina-alumnos-participantes .ap-list-heading p {
+    margin: 0;
+    color: var(--ap-text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   RESUMEN DE PARTICIPACIÓN
+========================================================== */
+
+.pagina-alumnos-participantes .ap-summary-section {
+    margin-bottom: 27px;
+}
+
+.pagina-alumnos-participantes .ap-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pagina-alumnos-participantes .ap-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px;
+    background: var(--ap-white);
+    border: 1px solid var(--ap-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 7px rgba(31, 45, 61, 0.025);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+.pagina-alumnos-participantes .ap-stat-card:hover {
+    border-color: #C8D6E7;
+    box-shadow: 0 5px 14px rgba(31, 45, 61, 0.045);
+    transform: translateY(-2px);
+}
+
+.pagina-alumnos-participantes .ap-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 10px;
+}
+
+.pagina-alumnos-participantes .ap-stat-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-alumnos-participantes .ap-icon-blue {
+    color: #315F94;
+    background: #EDF3F9;
+}
+
+.pagina-alumnos-participantes .ap-icon-purple {
+    color: #7355A5;
+    background: #F2EEFA;
+}
+
+.pagina-alumnos-participantes .ap-icon-green {
+    color: #27815B;
+    background: #EAF5EF;
+}
+
+.pagina-alumnos-participantes .ap-icon-orange {
+    color: #A36D24;
+    background: #FBF2E7;
+}
+
+.pagina-alumnos-participantes .ap-stat-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pagina-alumnos-participantes .ap-stat-label {
+    color: #657386;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.pagina-alumnos-participantes .ap-stat-content strong {
+    color: var(--ap-text);
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.pagina-alumnos-participantes .ap-stat-caption {
+    color: #8793A3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   CONTENEDOR DEL LISTADO
+========================================================== */
+
+.pagina-alumnos-participantes .ap-students-section {
+    margin-bottom: 25px;
+}
+
+.pagina-alumnos-participantes .ap-list-heading {
+    margin-bottom: 22px;
+}
+
+.pagina-alumnos-participantes .ap-heading-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #F4F7FB;
+    border: 1px solid #E5EAF1;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.pagina-alumnos-participantes .ap-heading-count-number {
+    color: var(--ap-primary);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.pagina-alumnos-participantes .ap-heading-count span:last-child {
+    color: #748195;
+    font-size: 12px;
+}
+
+/* ==========================================================
+   LISTADO DE ALUMNOS
+========================================================== */
+
+.pagina-alumnos-participantes .ap-student-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.pagina-alumnos-participantes .ap-student-item {
+    overflow: hidden;
+    background: var(--ap-white);
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.pagina-alumnos-participantes .ap-student-item:hover {
+    border-color: #CBD7E6;
+}
+
+.pagina-alumnos-participantes .ap-student-item[open] {
+    border-color: #C4D4E7;
+    box-shadow: 0 3px 12px rgba(31, 45, 61, 0.035);
+}
+
+.pagina-alumnos-participantes .ap-student-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 80px;
+    padding: 16px 19px;
+    cursor: pointer;
+    list-style: none;
+    transition: background 0.2s ease;
+}
+
+.pagina-alumnos-participantes .ap-student-summary::-webkit-details-marker {
+    display: none;
+}
+
+.pagina-alumnos-participantes .ap-student-summary:hover {
+    background: #FAFBFD;
+}
+
+.pagina-alumnos-participantes .ap-student-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    background: #EAF1F9;
+    color: var(--ap-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pagina-alumnos-participantes .ap-student-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pagina-alumnos-participantes .ap-student-info h3 {
+    margin: 0 0 5px;
+    color: #263445;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pagina-alumnos-participantes .ap-student-subtitle {
+    display: block;
+    color: #8994A4;
+    font-size: 12px;
+}
+
+.pagina-alumnos-participantes .ap-student-attempts {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border: 1px solid #E5EAF1;
+    border-radius: 7px;
+    background: #F8FAFC;
+    white-space: nowrap;
+}
+
+.pagina-alumnos-participantes .ap-attempt-number {
+    color: #405A77;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagina-alumnos-participantes .ap-attempt-label {
+    color: #7A8797;
+    font-size: 11px;
+}
+
+.pagina-alumnos-participantes .ap-expand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 7px;
+    background: #F2F5F9;
+    color: #788698;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                transform 0.25s ease;
+}
+
+.pagina-alumnos-participantes .ap-expand-icon svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-alumnos-participantes .ap-student-item[open] .ap-expand-icon {
+    background: #EAF1F9;
+    color: var(--ap-primary);
+    transform: rotate(180deg);
+}
+
+/* ==========================================================
+   DETALLE DEL ALUMNO
+========================================================== */
+
+.pagina-alumnos-participantes .ap-student-content {
+    padding: 22px;
+    background: #FBFCFE;
+    border-top: 1px solid #E8EDF3;
+}
+
+.pagina-alumnos-participantes .ap-detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.pagina-alumnos-participantes .ap-detail-heading h4 {
+    margin: 0 0 5px;
+    color: #2C3B4D;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pagina-alumnos-participantes .ap-detail-heading p {
+    margin: 0;
+    color: #8490A0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pagina-alumnos-participantes .ap-record-count {
+    color: #738196;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* ==========================================================
+   TABLA DE EVALUACIONES
+========================================================== */
+
+.pagina-alumnos-participantes .ap-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #E3E8EF;
+    border-radius: 9px;
+}
+
+.pagina-alumnos-participantes .ap-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.pagina-alumnos-participantes .ap-table thead {
+    background: #F3F6FA;
+}
+
+.pagina-alumnos-participantes .ap-table th {
+    padding: 13px 14px;
+    text-align: left;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #E5EAF0;
+}
+
+.pagina-alumnos-participantes .ap-table td {
+    padding: 14px;
+    color: #596779;
+    font-size: 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #EDF1F5;
+}
+
+.pagina-alumnos-participantes .ap-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.pagina-alumnos-participantes .ap-table tbody tr:hover {
+    background: #FAFCFE;
+}
+
+.pagina-alumnos-participantes .ap-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pagina-alumnos-participantes .ap-evaluation-cell strong {
+    display: block;
+    color: #2D3B4D;
+    font-weight: 650;
+    line-height: 1.5;
+    min-width: 140px;
+}
+
+.pagina-alumnos-participantes .ap-date-cell {
+    white-space: nowrap;
+    color: #748195;
+}
+
+.pagina-alumnos-participantes .ap-grade-cell strong {
+    color: #344B65;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pagina-alumnos-participantes .ap-pending-grade {
+    color: #929DAC;
+    font-size: 11px;
+}
+
+/* ==========================================================
+   ESTADOS
+========================================================== */
+
+.pagina-alumnos-participantes .ap-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pagina-alumnos-participantes .ap-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.pagina-alumnos-participantes .ap-status-completed {
+    color: #287B57;
+    background: #EAF5EF;
+}
+
+.pagina-alumnos-participantes .ap-status-pending {
+    color: #9A6A24;
+    background: #FBF2E7;
+}
+
+/* ==========================================================
+   BOTÓN VER DETALLE
+========================================================== */
+
+.pagina-alumnos-participantes .ap-detail-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 11px;
+    color: #315F94;
+    background: #EDF3F9;
+    border: 1px solid #E1EAF4;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.pagina-alumnos-participantes .ap-detail-link:hover {
+    background: #E2ECF7;
+    border-color: #CADAEA;
+}
+
+.pagina-alumnos-participantes .ap-detail-link svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ==========================================================
+   SIN HISTORIAL
+========================================================== */
+
+.pagina-alumnos-participantes .ap-empty-history {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 30px 20px;
+    border: 1px dashed #DCE4ED;
+    border-radius: 9px;
+    background: #FFFFFF;
+    text-align: center;
+}
+
+.pagina-alumnos-participantes .ap-empty-history-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    color: #8293A8;
+    background: #F1F5F9;
+}
+
+.pagina-alumnos-participantes .ap-empty-history-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-alumnos-participantes .ap-empty-history p {
+    margin: 0;
+    color: #8490A0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================================
+   ESTADO VACÍO GENERAL
+========================================================== */
+
+.pagina-alumnos-participantes .ap-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.pagina-alumnos-participantes .ap-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: #EDF3F9;
+    color: #52769D;
+}
+
+.pagina-alumnos-participantes .ap-empty-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-alumnos-participantes .ap-empty-state h3 {
+    margin: 0 0 9px;
+    color: #354457;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pagina-alumnos-participantes .ap-empty-state p {
+    max-width: 410px;
+    margin: 0;
+    color: #8591A1;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 1200px) {
+
+    .pagina-alumnos-participantes .ap-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .pagina-alumnos-participantes .ap-summary-grid {
+        gap: 11px;
+    }
+
+    .pagina-alumnos-participantes .ap-stat-card {
+        padding: 15px;
+        gap: 11px;
+    }
+
+    .pagina-alumnos-participantes .ap-stat-icon {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+    }
+
+    .pagina-alumnos-participantes .ap-stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .pagina-alumnos-participantes .ap-stat-content strong {
+        font-size: 25px;
+    }
+
+    .pagina-alumnos-participantes .ap-stat-label {
+        font-size: 11px;
+    }
+
+    .pagina-alumnos-participantes .ap-stat-caption {
+        font-size: 10px;
+    }
+
+    .pagina-alumnos-participantes .ap-student-summary {
+        padding: 14px;
+    }
+
+    .pagina-alumnos-participantes .ap-student-content {
+        padding: 15px;
+    }
+
+    .pagina-alumnos-participantes .ap-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .pagina-alumnos-participantes .ap-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-alumnos-participantes .ap-stat-card {
+        align-items: center;
+        padding: 15px;
+    }
+
+    .pagina-alumnos-participantes .ap-stat-content strong {
+        font-size: 24px;
+    }
+
+    .pagina-alumnos-participantes .ap-list-heading {
+        align-items: flex-start;
+    }
+
+    .pagina-alumnos-participantes .ap-student-summary {
+        gap: 10px;
+        padding: 13px 11px;
+    }
+
+    .pagina-alumnos-participantes .ap-student-avatar {
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+        font-size: 14px;
+    }
+
+    .pagina-alumnos-participantes .ap-student-info h3 {
+        font-size: 13px;
+    }
+
+    .pagina-alumnos-participantes .ap-student-subtitle {
+        font-size: 10px;
+    }
+
+    .pagina-alumnos-participantes .ap-student-attempts {
+        gap: 4px;
+        padding: 6px 8px;
+    }
+
+    .pagina-alumnos-participantes .ap-attempt-number {
+        font-size: 11px;
+    }
+
+    .pagina-alumnos-participantes .ap-attempt-label {
+        font-size: 10px;
+    }
+
+    .pagina-alumnos-participantes .ap-expand-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+    }
+
+    .pagina-alumnos-participantes .ap-empty-state {
+        padding: 40px 17px;
+    }
+
+}

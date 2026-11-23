@@ -5,21 +5,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Preguntas de la evaluación | EduPlatform</title>
+
     <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/preguntas_evaluacion.css' %}?v=1">
 </head>
 
-<body>
+<body class="pagina-preguntas-evaluacion">
 
 <div class="ep-dashboard">
 
-    <!-- MENU LATERAL COMPARTIDO -->
     {% include "profesores/partials/menu_lateral.html" %}
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="ep-main">
 
-        <!-- ENCABEZADO SUPERIOR -->
         <header class="ep-header">
 
             <div class="ep-breadcrumb">
@@ -35,8 +35,7 @@
 
         </header>
 
-        <!-- TITULO -->
-        <section class="ep-welcome">
+        <section class="ep-welcome pq-welcome">
 
             <div>
                 <span class="ep-section-label">GESTIÓN ACADÉMICA</span>
@@ -49,20 +48,40 @@
                 </p>
             </div>
 
-            <a class="ep-create-button"
+            <a class="ep-create-button pq-create-button"
                href="{% url 'evaluaciones:profesor_crear_pregunta' evaluacion.id %}">
-                <span>＋</span> Agregar pregunta
+
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"
+                          stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round"/>
+                </svg>
+
+                Agregar pregunta
             </a>
 
         </section>
 
-        <!-- INFORMACION DE LA EVALUACION -->
+        <!-- INFORMACIÓN DE LA EVALUACIÓN -->
+
         <section class="pq-evaluation-card">
 
-            <div class="pq-evaluation-icon">▤</div>
+            <div class="pq-evaluation-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"
+                          stroke="currentColor" stroke-width="1.7"
+                          stroke-linejoin="round"/>
+                    <path d="M14 3.5v4h4M9 12h6M9 16h6"
+                          stroke="currentColor" stroke-width="1.6"
+                          stroke-linecap="round"/>
+                </svg>
+            </div>
 
             <div class="pq-evaluation-details">
-                <span>EVALUACIÓN SELECCIONADA</span>
+
+                <span class="pq-evaluation-label">
+                    EVALUACIÓN SELECCIONADA
+                </span>
 
                 <h2>{{ evaluacion.titulo }}</h2>
 
@@ -70,37 +89,44 @@
                     <strong>Materia:</strong>
                     {{ evaluacion.materia.nombre }}
                 </p>
+
             </div>
 
         </section>
 
         <!-- MENSAJES -->
+
         {% if messages %}
-            {% for message in messages %}
-                <div class="ep-message">
-                    {{ message }}
-                </div>
-            {% endfor %}
+            <div class="pq-messages">
+                {% for message in messages %}
+                    <div class="ep-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
         {% endif %}
 
-        <!-- ENCABEZADO DE PREGUNTAS -->
+        <!-- LISTADO DE PREGUNTAS -->
+
         <section class="pq-section">
 
             <div class="pq-section-heading">
+
                 <div>
                     <h2>Listado de preguntas</h2>
                     <p>
                         Revisa el contenido, puntaje y opciones de respuesta.
                     </p>
                 </div>
+
             </div>
 
-            <!-- LISTADO DE PREGUNTAS -->
             {% for pregunta in preguntas %}
 
                 <article class="pq-question-card">
 
-                    <!-- ENCABEZADO DE CADA PREGUNTA -->
+                    <!-- ENCABEZADO -->
+
                     <div class="pq-question-header">
 
                         <div class="pq-question-title">
@@ -109,12 +135,14 @@
                                 {{ forloop.counter|stringformat:"02d" }}
                             </div>
 
-                            <div>
+                            <div class="pq-title-content">
+
                                 <span class="pq-question-label">
                                     PREGUNTA {{ forloop.counter }}
                                 </span>
 
                                 <h3>{{ pregunta.enunciado }}</h3>
+
                             </div>
 
                         </div>
@@ -139,11 +167,22 @@
 
                     </div>
 
-                    <!-- INFORMACION -->
+                    <!-- INFORMACIÓN -->
+
                     <div class="pq-metadata">
 
                         <div class="pq-meta-item">
-                            <span class="pq-meta-icon">▧</span>
+
+                            <div class="pq-meta-icon">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M5 5h14v14H5z"
+                                          stroke="currentColor" stroke-width="1.6"
+                                          stroke-linejoin="round"/>
+                                    <path d="M8 9h8M8 12h8M8 15h5"
+                                          stroke="currentColor" stroke-width="1.5"
+                                          stroke-linecap="round"/>
+                                </svg>
+                            </div>
 
                             <div>
                                 <small>Tema</small>
@@ -152,23 +191,35 @@
                                     {{ pregunta.tema|default:"Sin tema asignado" }}
                                 </strong>
                             </div>
+
                         </div>
 
                         <div class="pq-meta-item">
-                            <span class="pq-meta-icon">★</span>
+
+                            <div class="pq-meta-icon">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="8.5"
+                                            stroke="currentColor" stroke-width="1.6"/>
+                                    <path d="M12 7.5v4.8l3.1 1.8"
+                                          stroke="currentColor" stroke-width="1.6"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
 
                             <div>
                                 <small>Puntaje</small>
 
                                 <strong>
-                                    {{ pregunta.puntaje }}
+                                    {{ pregunta.puntaje }} puntos
                                 </strong>
                             </div>
+
                         </div>
 
                     </div>
 
                     <!-- HABILIDADES -->
+
                     <div class="pq-details-section">
 
                         <h4>Habilidades relacionadas</h4>
@@ -194,7 +245,8 @@
                     </div>
 
                     <!-- OPCIONES DE RESPUESTA -->
-                    <div class="pq-details-section">
+
+                    <div class="pq-details-section pq-answers-section">
 
                         <h4>Opciones de respuesta</h4>
 
@@ -205,17 +257,29 @@
                                 <div class="pq-answer">
 
                                     <div class="pq-answer-content">
+
                                         <span class="pq-answer-dot"></span>
 
-                                        <span>
+                                        <span class="pq-answer-text">
                                             {{ opcion.texto }}
                                         </span>
+
                                     </div>
 
                                     {% if opcion.es_correcta %}
 
                                         <span class="pq-correct">
-                                            ✓ Correcta
+
+                                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                <path d="m5 12.5 4.5 4.5L19 7"
+                                                      stroke="currentColor"
+                                                      stroke-width="2"
+                                                      stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+                                            </svg>
+
+                                            Correcta
+
                                         </span>
 
                                     {% endif %}
@@ -235,11 +299,21 @@
                     </div>
 
                     <!-- ACCIONES -->
+
                     <div class="pq-card-footer">
 
                         <a class="pq-edit-button"
                            href="{% url 'evaluaciones:profesor_editar_pregunta' evaluacion.id pregunta.id %}">
-                            ✎ Editar pregunta
+
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="m14 5 5 5M4 20l4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z"
+                                      stroke="currentColor" stroke-width="1.7"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+
+                            Editar pregunta
+
                         </a>
 
                     </div>
@@ -248,10 +322,18 @@
 
             {% empty %}
 
-                <!-- CUANDO NO EXISTEN PREGUNTAS -->
                 <div class="pq-empty">
 
-                    <div class="pq-empty-icon">▤</div>
+                    <div class="pq-empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linejoin="round"/>
+                            <path d="M14 3.5v4h4M9 12h6M9 16h6"
+                                  stroke="currentColor" stroke-width="1.6"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
 
                     <h3>Esta evaluación aún no tiene preguntas</h3>
 
@@ -260,9 +342,17 @@
                         tu evaluación académica.
                     </p>
 
-                    <a class="ep-create-button"
+                    <a class="ep-create-button pq-create-button"
                        href="{% url 'evaluaciones:profesor_crear_pregunta' evaluacion.id %}">
-                        ＋ Agregar primera pregunta
+
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14"
+                                  stroke="currentColor" stroke-width="1.8"
+                                  stroke-linecap="round"/>
+                        </svg>
+
+                        Agregar primera pregunta
+
                     </a>
 
                 </div>
@@ -272,16 +362,25 @@
         </section>
 
         <!-- VOLVER -->
+
         <div class="pq-back-container">
 
             <a class="pq-back-button"
                href="{% url 'evaluaciones:profesor_lista' %}">
-                ← Volver a mis evaluaciones
+
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M19 12H5m7 7-7-7 7-7"
+                          stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+
+                Volver a mis evaluaciones
+
             </a>
 
         </div>
 
-        <!-- PIE DE PAGINA -->
         <footer class="ep-footer">
             <span>© 2026 EduPlatform</span>
             <span>Plataforma de Aprendizaje</span>

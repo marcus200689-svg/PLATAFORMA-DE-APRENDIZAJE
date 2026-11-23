@@ -5,10 +5,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{{ titulo_pagina }} | EduPlatform</title>
-    <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=7">
+
+    
+    <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=8">
+    <link rel="stylesheet" href="{% static 'css/formulario_academico.css' %}?v=1">
 </head>
-<body>
+
+<body class="pagina-formulario-academico">
 
 <div class="ep-dashboard">
 
@@ -16,7 +21,9 @@
 
     <main class="ep-main">
 
+        <!-- ENCABEZADO -->
         <header class="ep-header">
+
             <div class="ep-breadcrumb">
                 Plataforma / Profesor / Gestión académica / {{ titulo_pagina }}
             </div>
@@ -27,75 +34,154 @@
                 </div>
                 <span>{{ request.user.username }}</span>
             </div>
+
         </header>
 
-        <section class="ep-welcome">
+        <!-- PRESENTACIÓN -->
+        <section class="ep-welcome fa-welcome">
+
             <div>
                 <span class="ep-section-label">GESTIÓN ACADÉMICA</span>
                 <h1>{{ titulo_pagina }}</h1>
                 <p>{{ descripcion_pagina }}</p>
             </div>
+
         </section>
 
-        <section class="q-card">
+        <!-- FORMULARIO -->
+        <section class="fa-container">
 
-            <div class="q-card-heading">
-                <div class="q-heading-icon">01</div>
-                <div>
-                    <h2>Información del registro</h2>
-                    <p>Completa los campos para guardar la información.</p>
+            <div class="fa-form-header">
+
+                <div class="fa-form-heading">
+
+                    <div class="fa-form-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 3.75h9.5L19 8.25v12H5z"
+                                  stroke="currentColor"
+                                  stroke-width="1.7"
+                                  stroke-linejoin="round"/>
+                            <path d="M14 3.75v4.5h5"
+                                  stroke="currentColor"
+                                  stroke-width="1.7"
+                                  stroke-linejoin="round"/>
+                            <path d="M8 12h8M8 15.5h8M8 9h2"
+                                  stroke="currentColor"
+                                  stroke-width="1.7"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h2>Información del registro</h2>
+                        <p>Completa los datos solicitados para guardar la información.</p>
+                    </div>
+
                 </div>
+
+                <div class="fa-required-note">
+                    <span class="fa-required-symbol">*</span>
+                    Campos obligatorios
+                </div>
+
             </div>
 
-            <form method="POST" class="ep-academic-form">
+            <form method="POST" class="fa-form">
+
                 {% csrf_token %}
 
+                <!-- ERRORES GENERALES -->
                 {% if formulario.non_field_errors %}
-                    <div class="ep-form-errors">
+                    <div class="fa-form-errors">
+                        <div class="fa-error-title">
+                            No se pudo completar el formulario
+                        </div>
                         {{ formulario.non_field_errors }}
                     </div>
                 {% endif %}
 
-                {% for campo in formulario %}
-                    <div class="ep-form-group">
+                <!-- CAMPOS DINÁMICOS -->
+                <div class="fa-fields-container">
 
-                        <label for="{{ campo.id_for_label }}">
-                            {{ campo.label }}
-                        </label>
+                    {% for campo in formulario %}
 
-                        {{ campo }}
+                        <div class="fa-form-group
+                            {% if campo.errors %}fa-form-group-error{% endif %}">
 
-                        {% if campo.help_text %}
-                            <small>{{ campo.help_text }}</small>
-                        {% endif %}
+                            <label for="{{ campo.id_for_label }}">
+                                {{ campo.label }}
 
-                        {% for error in campo.errors %}
-                            <p class="ep-field-error">{{ error }}</p>
-                        {% endfor %}
+                                {% if campo.field.required %}
+                                    <span class="fa-required-symbol">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ campo }}
+
+                            {% if campo.help_text %}
+                                <div class="fa-field-help">
+                                    {{ campo.help_text }}
+                                </div>
+                            {% endif %}
+
+                            {% for error in campo.errors %}
+                                <div class="fa-field-error">
+                                    <span class="fa-error-indicator">!</span>
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- ACCIONES -->
+                <div class="fa-form-footer">
+
+                    <div class="fa-footer-note">
+                        Verifica la información antes de guardar.
+                    </div>
+
+                    <div class="fa-form-actions">
+
+                        <a href="{% url url_regreso %}"
+                           class="fa-cancel-button">
+                            Cancelar
+                        </a>
+
+                        <button type="submit"
+                                class="fa-submit-button">
+
+                            <span>Guardar información</span>
+
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M13 6l6 6-6 6"
+                                          stroke="currentColor"
+                                          stroke-width="1.8"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                            </svg>
+
+                        </button>
 
                     </div>
-                {% endfor %}
 
-                <div class="ep-form-actions">
-                    <button type="submit" class="ep-primary-button">
-                        Guardar información
-                    </button>
-
-                    <a href="{% url url_regreso %}" class="ep-secondary-button">
-                        Cancelar
-                    </a>
                 </div>
 
             </form>
 
         </section>
 
+        <!-- PIE -->
         <footer class="ep-footer">
             <span>© 2026 EduPlatform</span>
             <span>Plataforma de Aprendizaje</span>
         </footer>
 
     </main>
+
 </div>
 
 </body>

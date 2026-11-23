@@ -9,10 +9,29 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.usuarios.models import Usuario
+from apps.evaluaciones.models import Evaluacion
 
 
 def inicio(request):
-    return render(request, "inicio.html")
+    # Obtener todas las evaluaciones activas,
+    # sin importar qué docente las haya creado.
+    evaluaciones_disponibles = Evaluacion.objects.filter(
+        activa=True
+    ).select_related(
+        "materia",
+        "creada_por"
+    ).order_by(
+        "materia__nombre",
+        "titulo"
+    )
+
+    return render(
+        request,
+        "inicio.html",
+        {
+            "evaluaciones_disponibles": evaluaciones_disponibles,
+        }
+    )
 
 
 def registro(request):
@@ -79,7 +98,9 @@ def registro(request):
     return render(
         request,
         "usuarios/registro.html",
-        {"errores": errores},
+        {
+            "errores": errores,
+        },
     )
 
 

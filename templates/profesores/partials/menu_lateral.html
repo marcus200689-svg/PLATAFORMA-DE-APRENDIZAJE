@@ -3,94 +3,201 @@
 
 <aside class="ep-sidebar">
 
+    <!-- MARCA -->
     <div class="ep-brand">
-        <div class="ep-brand-icon">E</div>
-        <div>
+        <div class="ep-brand-icon">
+            <span>E</span>
+        </div>
+
+        <div class="ep-brand-text">
             <h2>EduPlatform</h2>
             <span>Plataforma educativa</span>
         </div>
     </div>
 
-    <div class="ep-menu-title">MENÚ PRINCIPAL</div>
-
+    <!-- NAVEGACIÓN -->
     <nav class="ep-navigation">
 
-        <a href="{% url 'evaluaciones:profesor_lista' %}"
-           class="ep-nav-link {% if seccion_activa == 'inicio' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">⌂</span>
-            <span>Inicio</span>
-        </a>
+        <!-- PRINCIPAL -->
+        <div class="ep-menu-group">
 
-        <a href="{% url 'evaluaciones:profesor_crear' %}"
-           class="ep-nav-link {% if seccion_activa == 'crear' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">＋</span>
-            <span>Crear evaluación</span>
-        </a>
+            <div class="ep-menu-title">MENÚ PRINCIPAL</div>
 
-        <a href="{% url 'evaluaciones:profesor_lista' %}"
-           class="ep-nav-link {% if seccion_activa == 'evaluaciones' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">▤</span>
-            <span>Mis evaluaciones</span>
-        </a>
+            <a href="{% url 'evaluaciones:profesor_inicio' %}"
+               class="ep-nav-link {% if seccion_activa == 'inicio' %}ep-selected{% endif %}">
 
-        <div class="ep-menu-title">GESTIÓN ACADÉMICA</div>
+                <span class="ep-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="m3.5 10 8.5-7 8.5 7"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.5 9v11h13V9M9 20v-6h6v6"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
 
-        <a href="{% url 'profesor_materias' %}"
-           class="ep-nav-link {% if seccion_activa == 'materias' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">▣</span>
-            <span>Materias</span>
-        </a>
+                <span class="ep-nav-text">Inicio</span>
+            </a>
 
-        <a href="{% url 'profesor_temas' %}"
-           class="ep-nav-link {% if seccion_activa == 'temas' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">▤</span>
-            <span>Temas</span>
-        </a>
+            <a href="{% url 'evaluaciones:profesor_crear' %}"
+               class="ep-nav-link {% if seccion_activa == 'crear' %}ep-selected{% endif %}">
 
-        <a href="{% url 'profesor_habilidades' %}"
-           class="ep-nav-link {% if seccion_activa == 'habilidades' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">◇</span>
-            <span>Habilidades</span>
-        </a>
+                <span class="ep-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5v14M5 12h14"
+                              stroke="currentColor" stroke-width="1.8"
+                              stroke-linecap="round"/>
+                    </svg>
+                </span>
 
-        <div class="ep-menu-title">RECOMENDACIONES</div>
+                <span class="ep-nav-text">Crear evaluación</span>
+            </a>
 
-        <a href="{% url 'recomendaciones:profesor_lista' %}"
-           class="ep-nav-link {% if seccion_activa == 'recomendaciones' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">✦</span>
-            <span>Consultar recomendaciones</span>
-        </a>
+            <a href="{% url 'evaluaciones:profesor_lista' %}"
+               class="ep-nav-link {% if seccion_activa == 'evaluaciones' %}ep-selected{% endif %}">
 
-        <div class="ep-menu-title">RESULTADOS ACADÉMICOS</div>
+                <span class="ep-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="5" y="3.5" width="14" height="17"
+                              rx="2" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M9 8h6M9 12h6M9 16h4"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+                </span>
 
-        <a href="{% url 'resultados:profesor_materias' %}"
-           class="ep-nav-link {% if seccion_activa == 'resultado_materia' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">▥</span>
-            <span>Por materia</span>
-        </a>
+                <span class="ep-nav-text">Mis evaluaciones</span>
+            </a>
 
-        <a href="{% url 'resultados:profesor_temas' %}"
-           class="ep-nav-link {% if seccion_activa == 'resultado_tema' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">▤</span>
-            <span>Por tema</span>
-        </a>
+        </div>
 
-        <a href="{% url 'resultados:profesor_habilidades' %}"
-           class="ep-nav-link {% if seccion_activa == 'resultado_habilidad' %}ep-selected{% endif %}">
-            <span class="ep-nav-icon">◇</span>
-            <span>Por habilidad</span>
-        </a>
+        <!-- GESTIÓN ACADÉMICA -->
+        <div class="ep-menu-group">
+
+            <div class="ep-menu-title">GESTIÓN ACADÉMICA</div>
+
+            <a href="{% url 'profesor_materias' %}"
+               class="ep-nav-link {% if seccion_activa == 'materias' %}ep-selected{% endif %}">
+
+                <span class="ep-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h13v17H7a2.5 2.5 0 0 1-2.5-2.5v-12Z"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linejoin="round"/>
+                        <path d="M4.5 17.5A2.5 2.5 0 0 1 7 15h13M8.5 7.5h7"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+                </span>
+
+                <span class="ep-nav-text">Materias</span>
+            </a>
+
+            <a href="{% url 'profesor_temas' %}"
+               class="ep-nav-link {% if seccion_activa == 'temas' %}ep-selected{% endif %}">
+
+                <span class="ep-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="4" y="3.5" width="16" height="17"
+                              rx="2" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M8 8h8M8 12h8M8 16h5"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+                </span>
+
+                <span class="ep-nav-text">Temas</span>
+            </a>
+
+            <a href="{% url 'profesor_habilidades' %}"
+               class="ep-nav-link {% if seccion_activa == 'habilidades' %}ep-selected{% endif %}">
+
+                <span class="ep-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linejoin="round"/>
+                        <path d="m8.5 10 2.2 2.2 4.8-4.8"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+
+                <span class="ep-nav-text">Habilidades</span>
+            </a>
+
+            <!-- NUEVA OPCIÓN: USUARIOS -->
+            <a href="{% url 'evaluaciones:profesor_usuarios' %}"
+               class="ep-nav-link {% if seccion_activa == 'usuarios' %}ep-selected{% endif %}">
+
+                <span class="ep-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                        <circle cx="9" cy="7" r="4"
+                                stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M20 8v6M17 11h6"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+                </span>
+
+                <span class="ep-nav-text">Usuarios</span>
+            </a>
+
+        </div>
+
+        <!-- SEGUIMIENTO -->
+        <div class="ep-menu-group">
+
+            <div class="ep-menu-title">SEGUIMIENTO ACADÉMICO</div>
+
+            <a href="{% url 'evaluaciones:profesor_alumnos' %}"
+               class="ep-nav-link {% if seccion_activa == 'alumnos' %}ep-selected{% endif %}">
+
+                <span class="ep-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                        <circle cx="9" cy="7" r="3.5"
+                                stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M16 3.8a3.5 3.5 0 0 1 0 6.8M18 14.5a4 4 0 0 1 4 4V20"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+                </span>
+
+                <span class="ep-nav-text">Alumnos participantes</span>
+            </a>
+
+        </div>
 
     </nav>
 
+    <!-- INFORMACIÓN DEL PANEL -->
     <div class="ep-sidebar-bottom">
-        <div class="ep-help-icon">?</div>
-        <div>
+
+        <div class="ep-sidebar-bottom-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9"
+                        stroke="currentColor" stroke-width="1.7"/>
+                <path d="M9.8 9a2.3 2.3 0 0 1 4.4 1c0 1.6-2.2 2-2.2 3.4M12 16.5v.1"
+                      stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="ep-sidebar-bottom-text">
             <strong>Panel del profesor</strong>
             <span>Administración docente</span>
         </div>
+
     </div>
 
+    <!-- CERRAR SESIÓN -->
     <form method="POST"
           action="{% url 'usuarios:cerrar_sesion' %}"
           class="ep-logout-form">
@@ -98,8 +205,20 @@
         {% csrf_token %}
 
         <button type="submit" class="ep-logout-button">
-            <span>↗</span>
+
+            <span class="ep-logout-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M10 4H5v16h5"
+                          stroke="currentColor" stroke-width="1.7"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 8l4 4-4 4M18 12H9"
+                          stroke="currentColor" stroke-width="1.7"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+
             <span>Cerrar sesión</span>
+
         </button>
 
     </form>

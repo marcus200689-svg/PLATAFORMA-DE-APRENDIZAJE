@@ -1,0 +1,818 @@
+
+/* =========================================================
+   DETALLE DEL INTENTO - EDUPLATFORM
+   Diseño institucional, organizado y responsive
+========================================================= */
+
+.pagina-detalle-intento {
+    --di-primary: #244B78;
+    --di-primary-dark: #1D3E64;
+    --di-primary-soft: #EDF3F9;
+
+    --di-text: #263445;
+    --di-muted: #718096;
+    --di-border: #DFE6EF;
+    --di-background: #F5F7FA;
+    --di-white: #FFFFFF;
+
+    --di-green: #27835B;
+    --di-green-bg: #EAF5EF;
+
+    --di-orange: #B7791F;
+    --di-orange-bg: #FFF5E5;
+
+    --di-purple: #6D5AA6;
+    --di-purple-bg: #F1EDFA;
+
+    background: var(--di-background);
+    color: var(--di-text);
+}
+
+/* =========================================================
+   PRESENTACIÓN
+========================================================= */
+
+.pagina-detalle-intento .di-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+
+    margin-bottom: 25px;
+}
+
+.pagina-detalle-intento .di-welcome-content {
+    flex: 1;
+    min-width: 250px;
+}
+
+.pagina-detalle-intento .di-welcome h1 {
+    margin: 8px 0 9px;
+
+    color: var(--di-text);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.pagina-detalle-intento .di-welcome p {
+    max-width: 680px;
+    margin: 0;
+
+    color: var(--di-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Botón volver */
+
+.pagina-detalle-intento .di-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 10px 15px;
+
+    color: var(--di-primary);
+    background: var(--di-white);
+    border: 1px solid var(--di-border);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.pagina-detalle-intento .di-back-button:hover {
+    background: var(--di-primary-soft);
+    border-color: #C7D6E7;
+    color: var(--di-primary-dark);
+}
+
+.pagina-detalle-intento .di-back-button svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================================
+   CONTENEDORES
+========================================================= */
+
+.pagina-detalle-intento .di-information-section,
+.pagina-detalle-intento .di-section {
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.pagina-detalle-intento .di-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.pagina-detalle-intento .di-section-heading h2 {
+    margin: 5px 0 0;
+
+    color: var(--di-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pagina-detalle-intento .di-section-heading p {
+    margin: 6px 0 0;
+
+    color: var(--di-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pagina-detalle-intento .di-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+
+    color: var(--di-primary);
+    background: var(--di-primary-soft);
+    border: 1px solid #E0E9F3;
+    border-radius: 10px;
+}
+
+.pagina-detalle-intento .di-heading-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-detalle-intento .di-icon-grade {
+    color: var(--di-purple);
+    background: var(--di-purple-bg);
+    border-color: #E8E0F6;
+}
+
+.pagina-detalle-intento .di-icon-results {
+    color: var(--di-green);
+    background: var(--di-green-bg);
+    border-color: #D9EDE2;
+}
+
+/* =========================================================
+   INFORMACIÓN DEL ALUMNO
+========================================================= */
+
+.pagina-detalle-intento .di-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+}
+
+.pagina-detalle-intento .di-information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 17px 18px;
+
+    border-bottom: 1px solid #EDF1F5;
+}
+
+.pagina-detalle-intento .di-information-item:nth-child(3n + 1) {
+    padding-left: 0;
+}
+
+.pagina-detalle-intento .di-information-item:nth-child(3n) {
+    padding-right: 0;
+}
+
+.pagina-detalle-intento .di-information-item:nth-last-child(-n + 3) {
+    border-bottom: none;
+}
+
+.pagina-detalle-intento .di-information-label {
+    color: var(--di-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.pagina-detalle-intento .di-information-item strong {
+    color: var(--di-text);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ACORDEONES
+========================================================= */
+
+.pagina-detalle-intento .di-accordion {
+    overflow: hidden;
+
+    background: var(--di-white);
+    border: 1px solid var(--di-border);
+    border-radius: 10px;
+
+    margin-bottom: 12px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.pagina-detalle-intento .di-accordion:last-child {
+    margin-bottom: 0;
+}
+
+.pagina-detalle-intento .di-accordion[open] {
+    border-color: #C8D6E5;
+    box-shadow: 0 3px 12px rgba(35, 65, 100, 0.04);
+}
+
+.pagina-detalle-intento .di-accordion-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 16px 18px;
+
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+
+    transition: background 0.2s ease;
+}
+
+.pagina-detalle-intento .di-accordion-summary::-webkit-details-marker {
+    display: none;
+}
+
+.pagina-detalle-intento .di-accordion-summary::marker {
+    content: "";
+}
+
+.pagina-detalle-intento .di-accordion-summary:hover {
+    background: #FAFBFD;
+}
+
+.pagina-detalle-intento .di-accordion-main {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.pagina-detalle-intento .di-accordion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+
+    border-radius: 9px;
+}
+
+.pagina-detalle-intento .di-accordion-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-detalle-intento .di-icon-subject {
+    color: var(--di-primary);
+    background: var(--di-primary-soft);
+}
+
+.pagina-detalle-intento .di-icon-topic {
+    color: #4478A9;
+    background: #EAF2FA;
+}
+
+.pagina-detalle-intento .di-icon-skill {
+    color: var(--di-purple);
+    background: var(--di-purple-bg);
+}
+
+.pagina-detalle-intento .di-icon-recommendations {
+    color: var(--di-green);
+    background: var(--di-green-bg);
+}
+
+.pagina-detalle-intento .di-accordion-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.pagina-detalle-intento .di-accordion-text strong {
+    color: var(--di-text);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.pagina-detalle-intento .di-accordion-text small {
+    color: var(--di-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.pagina-detalle-intento .di-accordion-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+
+    color: #8190A2;
+    background: #F5F7FA;
+    border-radius: 7px;
+
+    transition: transform 0.2s ease,
+                background 0.2s ease,
+                color 0.2s ease;
+}
+
+.pagina-detalle-intento .di-accordion-arrow svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-detalle-intento .di-accordion[open] .di-accordion-arrow {
+    transform: rotate(180deg);
+    color: var(--di-primary);
+    background: var(--di-primary-soft);
+}
+
+/* =========================================================
+   CONTENIDO INTERNO DE ACORDEONES
+========================================================= */
+
+.pagina-detalle-intento .di-accordion-content {
+    padding: 20px;
+    border-top: 1px solid var(--di-border);
+    background: #FAFBFD;
+}
+
+/* =========================================================
+   ESTADO Y CALIFICACIÓN
+========================================================= */
+
+.pagina-detalle-intento .di-grade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.pagina-detalle-intento .di-grade-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background: var(--di-white);
+    border: 1px solid var(--di-border);
+    border-radius: 9px;
+}
+
+.pagina-detalle-intento .di-grade-item > span {
+    color: var(--di-muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.pagina-detalle-intento .di-grade-item > strong {
+    color: var(--di-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pagina-detalle-intento .di-grade-item .di-grade-success {
+    color: var(--di-green);
+}
+
+.pagina-detalle-intento .di-grade-item .di-grade-warning {
+    color: var(--di-orange);
+}
+
+/* =========================================================
+   AVISOS
+========================================================= */
+
+.pagina-detalle-intento .di-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 16px;
+    margin-top: 16px;
+
+    border: 1px solid;
+    border-radius: 9px;
+}
+
+.pagina-detalle-intento .di-notice-warning {
+    background: #FFF9EF;
+    border-color: #F1E0BF;
+}
+
+.pagina-detalle-intento .di-notice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+}
+
+.pagina-detalle-intento .di-notice-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-detalle-intento .di-notice-warning .di-notice-icon {
+    color: #B7791F;
+}
+
+.pagina-detalle-intento .di-notice p {
+    margin: 2px 0 0;
+
+    color: #84632D;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   RESULTADOS
+========================================================= */
+
+.pagina-detalle-intento .di-result-item {
+    padding: 17px;
+
+    background: var(--di-white);
+    border: 1px solid var(--di-border);
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.pagina-detalle-intento .di-result-item:last-child {
+    margin-bottom: 0;
+}
+
+.pagina-detalle-intento .di-result-item-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 12px;
+}
+
+.pagina-detalle-intento .di-result-item-heading > strong:first-child {
+    color: var(--di-text);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pagina-detalle-intento .di-result-item-heading .di-result-percentage {
+    color: var(--di-primary);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Barra de progreso */
+
+.pagina-detalle-intento .di-progress-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+
+    background: #E9EEF4;
+    border-radius: 20px;
+}
+
+.pagina-detalle-intento .di-progress-fill {
+    height: 100%;
+    max-width: 100%;
+
+    background: var(--di-primary);
+    border-radius: inherit;
+
+    transition: width 0.4s ease;
+}
+
+.pagina-detalle-intento .di-result-score {
+    margin: 12px 0 0;
+
+    color: var(--di-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pagina-detalle-intento .di-result-score strong {
+    color: var(--di-text);
+    font-weight: 650;
+}
+
+/* =========================================================
+   ESTADOS VACÍOS
+========================================================= */
+
+.pagina-detalle-intento .di-accordion-empty {
+    padding: 17px;
+
+    color: var(--di-muted);
+    background: var(--di-white);
+    border: 1px dashed #D4DEE9;
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   RECOMENDACIONES
+========================================================= */
+
+.pagina-detalle-intento .di-recommendation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pagina-detalle-intento .di-recommendation-item {
+    padding: 17px;
+
+    background: var(--di-white);
+    border: 1px solid var(--di-border);
+    border-radius: 9px;
+}
+
+.pagina-detalle-intento .di-recommendation-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pagina-detalle-intento .di-recommendation-heading > strong {
+    color: var(--di-text);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+.pagina-detalle-intento .di-recommendation-description {
+    margin: 11px 0 14px;
+
+    color: #58687B;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Prioridad */
+
+.pagina-detalle-intento .di-priority {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.pagina-detalle-intento .di-priority-baja {
+    color: #347858;
+    background: #EAF5EF;
+}
+
+.pagina-detalle-intento .di-priority-media {
+    color: #94681D;
+    background: #FFF5E5;
+}
+
+.pagina-detalle-intento .di-priority-alta {
+    color: #B04444;
+    background: #FBECEC;
+}
+
+/* Información adicional */
+
+.pagina-detalle-intento .di-recommendation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagina-detalle-intento .di-recommendation-meta span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 9px;
+
+    color: #65758A;
+    background: #F5F7FA;
+    border: 1px solid #E7ECF2;
+    border-radius: 6px;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
+
+.pagina-detalle-intento .di-accordion-summary:focus-visible,
+.pagina-detalle-intento .di-back-button:focus-visible {
+    outline: 3px solid #A9C5E2;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .pagina-detalle-intento .di-information-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pagina-detalle-intento .di-information-item:nth-child(3n + 1) {
+        padding-left: 18px;
+    }
+
+    .pagina-detalle-intento .di-information-item:nth-child(2n + 1) {
+        padding-left: 0;
+    }
+
+    .pagina-detalle-intento .di-information-item:nth-child(2n) {
+        padding-right: 0;
+    }
+
+    .pagina-detalle-intento .di-information-item:nth-last-child(-n + 3) {
+        border-bottom: 1px solid #EDF1F5;
+    }
+
+    .pagina-detalle-intento .di-information-item:nth-last-child(-n + 2) {
+        border-bottom: none;
+    }
+
+    .pagina-detalle-intento .di-grade-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET PEQUEÑA
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .pagina-detalle-intento .di-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pagina-detalle-intento .di-welcome h1 {
+        font-size: 24px;
+    }
+
+    .pagina-detalle-intento .di-back-button {
+        align-self: flex-start;
+    }
+
+    .pagina-detalle-intento .di-information-section,
+    .pagina-detalle-intento .di-section {
+        padding: 18px;
+    }
+
+    .pagina-detalle-intento .di-accordion-content {
+        padding: 14px;
+    }
+
+    .pagina-detalle-intento .di-accordion-summary {
+        padding: 13px;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE - MÓVIL
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .pagina-detalle-intento .di-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-detalle-intento .di-information-item,
+    .pagina-detalle-intento .di-information-item:nth-child(3n + 1),
+    .pagina-detalle-intento .di-information-item:nth-child(2n + 1),
+    .pagina-detalle-intento .di-information-item:nth-child(2n) {
+        padding: 14px 0;
+        border-bottom: 1px solid #EDF1F5;
+    }
+
+    .pagina-detalle-intento .di-information-item:last-child {
+        border-bottom: none;
+    }
+
+    .pagina-detalle-intento .di-grade-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .pagina-detalle-intento .di-grade-item {
+        padding: 14px;
+    }
+
+    .pagina-detalle-intento .di-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .pagina-detalle-intento .di-accordion-main {
+        gap: 10px;
+    }
+
+    .pagina-detalle-intento .di-accordion-icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+    }
+
+    .pagina-detalle-intento .di-accordion-text strong {
+        font-size: 12px;
+    }
+
+    .pagina-detalle-intento .di-accordion-text small {
+        font-size: 10px;
+    }
+
+    .pagina-detalle-intento .di-result-item {
+        padding: 14px;
+    }
+
+    .pagina-detalle-intento .di-recommendation-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pagina-detalle-intento .di-recommendation-meta {
+        gap: 6px;
+    }
+
+}

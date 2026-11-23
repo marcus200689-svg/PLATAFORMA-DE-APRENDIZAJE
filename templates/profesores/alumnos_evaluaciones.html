@@ -1,0 +1,519 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alumnos participantes | EduPlatform</title>
+
+    <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/alumnos_participantes1.css' %}?v=3">
+</head>
+
+<body class="pagina-alumnos-participantes">
+
+<div class="ep-dashboard">
+
+    {% include "profesores/partials/menu_lateral.html" %}
+
+    <main class="ep-main">
+
+        <!-- ENCABEZADO -->
+        <header class="ep-header">
+            <div class="ep-breadcrumb">
+                Plataforma / Profesor / Alumnos participantes
+            </div>
+
+            <div class="ep-header-profile">
+                <div class="ep-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </header>
+
+        <!-- PRESENTACIÓN -->
+        <section class="ep-welcome ap-welcome">
+            <div>
+                <span class="ep-section-label">SEGUIMIENTO ACADÉMICO</span>
+                <h1>Alumnos participantes</h1>
+                <p>
+                    Consulta la participación de tus alumnos, revisa sus evaluaciones
+                    y conoce el avance de cada uno.
+                </p>
+            </div>
+        </section>
+
+        <!-- MENSAJES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="ep-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- RESUMEN DE PARTICIPACIÓN -->
+        <section class="ap-summary-section">
+
+            <div class="ap-section-heading">
+                <div>
+                    <h2>Resumen de participación</h2>
+                    <p>Indicadores generales de la actividad de tus alumnos.</p>
+                </div>
+            </div>
+
+            <div class="ap-summary-grid">
+
+                <!-- ALUMNOS -->
+                <article class="ap-stat-card">
+                    <div class="ap-stat-icon ap-icon-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+
+                    <div class="ap-stat-content">
+                        <span class="ap-stat-label">Alumnos participantes</span>
+                        <strong>{{ total_alumnos }}</strong>
+                        <span class="ap-stat-caption">Alumnos registrados</span>
+                    </div>
+                </article>
+
+                <!-- INTENTOS -->
+                <article class="ap-stat-card">
+                    <div class="ap-stat-icon ap-icon-purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M8 6h13"/>
+                            <path d="M8 12h13"/>
+                            <path d="M8 18h13"/>
+                            <path d="M3 6h.01"/>
+                            <path d="M3 12h.01"/>
+                            <path d="M3 18h.01"/>
+                        </svg>
+                    </div>
+
+                    <div class="ap-stat-content">
+                        <span class="ap-stat-label">Intentos registrados</span>
+                        <strong>{{ total_intentos }}</strong>
+                        <span class="ap-stat-caption">Evaluaciones iniciadas</span>
+                    </div>
+                </article>
+
+                <!-- FINALIZADOS -->
+                <article class="ap-stat-card">
+                    <div class="ap-stat-icon ap-icon-green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <path d="m9 11 3 3L22 4"/>
+                        </svg>
+                    </div>
+
+                    <div class="ap-stat-content">
+                        <span class="ap-stat-label">Evaluaciones finalizadas</span>
+                        <strong>{{ intentos_finalizados }}</strong>
+                        <span class="ap-stat-caption">Intentos completados</span>
+                    </div>
+                </article>
+
+                <!-- EN PROCESO -->
+                <article class="ap-stat-card">
+                    <div class="ap-stat-icon ap-icon-orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+
+                    <div class="ap-stat-content">
+                        <span class="ap-stat-label">En proceso</span>
+                        <strong>{{ intentos_en_proceso }}</strong>
+                        <span class="ap-stat-caption">Intentos pendientes de finalizar</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- LISTADO DE ALUMNOS -->
+        <section class="ep-content-card ap-students-section">
+
+            <div class="ep-card-heading ap-list-heading">
+                <div>
+                    <h2>Listado de alumnos</h2>
+                    <p>
+                        Selecciona un alumno para consultar su historial de evaluaciones.
+                    </p>
+                </div>
+
+                <div class="ap-heading-count">
+                    <span class="ap-heading-count-number">{{ total_alumnos }}</span>
+                    <span>alumnos</span>
+                </div>
+            </div>
+
+            {% if alumnos %}
+
+                <div class="ap-student-list">
+
+                    {% for alumno in alumnos %}
+
+                        <details class="ap-student-item">
+
+                            <!-- INFORMACIÓN DEL ALUMNO -->
+                            <summary class="ap-student-summary">
+
+                                <div class="ap-student-avatar">
+                                    {% if alumno.first_name %}
+                                        {{ alumno.first_name|first|upper }}
+                                    {% else %}
+                                        {{ alumno.username|first|upper }}
+                                    {% endif %}
+                                </div>
+
+                                <div class="ap-student-info">
+                                    <h3>
+                                        {% if alumno.first_name or alumno.last_name %}
+                                            {{ alumno.first_name }}
+                                            {{ alumno.last_name }}
+                                        {% else %}
+                                            {{ alumno.username }}
+                                        {% endif %}
+                                    </h3>
+
+                                    <span class="ap-student-subtitle">
+                                        Alumno participante
+                                    </span>
+                                </div>
+
+                                <div class="ap-student-attempts">
+                                    <span class="ap-attempt-number">
+                                        {{ alumno.intentos_docente|length }}
+                                    </span>
+
+                                    <span class="ap-attempt-label">
+                                        {% if alumno.intentos_docente|length == 1 %}
+                                            intento
+                                        {% else %}
+                                            intentos
+                                        {% endif %}
+                                    </span>
+                                </div>
+
+                                <div class="ap-expand-icon">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m6 9 6 6 6-6"/>
+                                    </svg>
+                                </div>
+
+                            </summary>
+
+                            <!-- MENÚ DE ACCIONES DEL ALUMNO -->
+                            <div class="ap-admin-actions">
+
+                                <details class="ap-actions-menu">
+
+                                    <summary
+                                        class="ap-actions-trigger"
+                                        aria-label="Acciones del alumno"
+                                        title="Acciones del alumno">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </summary>
+
+                                    <div class="ap-actions-dropdown">
+
+                                        <!-- BORRAR HISTORIAL -->
+                                        <form
+                                            method="POST"
+                                            action="{% url 'evaluaciones:profesor_borrar_historial_alumno' alumno.id %}"
+                                            class="ap-action-form"
+                                            onsubmit="return confirmarBorradoHistorial(this);">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="ap-action-button">
+                                                <span class="ap-action-icon">↺</span>
+                                                <span>Borrar historial</span>
+                                            </button>
+
+                                        </form>
+
+                                        <!-- ELIMINAR CUENTA -->
+                                        <form
+                                            method="POST"
+                                            action="{% url 'evaluaciones:profesor_eliminar_alumno' alumno.id %}"
+                                            class="ap-action-form"
+                                            data-username="{{ alumno.username|escape }}"
+                                            onsubmit="return confirmarEliminarAlumno(this);">
+
+                                            {% csrf_token %}
+
+                                            <input
+                                                type="hidden"
+                                                name="confirmacion_usuario"
+                                                value="">
+
+                                            <button
+                                                type="submit"
+                                                class="ap-action-button ap-action-danger">
+                                                <span class="ap-action-icon">×</span>
+                                                <span>Eliminar usuario</span>
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </details>
+                            </div>
+
+                            <!-- HISTORIAL DEL ALUMNO -->
+                            <div class="ap-student-content">
+
+                                <div class="ap-detail-heading">
+                                    <div>
+                                        <h4>Historial de evaluaciones</h4>
+                                        <p>
+                                            Consulta los resultados y el estado de cada actividad.
+                                        </p>
+                                    </div>
+
+                                    <span class="ap-record-count">
+                                        {{ alumno.intentos_docente|length }} registros
+                                    </span>
+                                </div>
+
+                                {% if alumno.intentos_docente %}
+
+                                    <div class="ap-table-container">
+                                        <table class="ap-table">
+
+                                            <thead>
+                                                <tr>
+                                                    <th>Evaluación</th>
+                                                    <th>Materia</th>
+                                                    <th>Fecha de inicio</th>
+                                                    <th>Estado</th>
+                                                    <th>Calificación</th>
+                                                    <th>Acción</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+
+                                                {% for intento in alumno.intentos_docente %}
+
+                                                    <tr>
+                                                        <!-- EVALUACIÓN -->
+                                                        <td class="ap-evaluation-cell">
+                                                            <strong>
+                                                                {{ intento.evaluacion.titulo }}
+                                                            </strong>
+                                                        </td>
+
+                                                        <!-- MATERIA -->
+                                                        <td>
+                                                            {{ intento.evaluacion.materia.nombre }}
+                                                        </td>
+
+                                                        <!-- FECHA -->
+                                                        <td class="ap-date-cell">
+                                                            {{ intento.fecha_inicio|date:"d/m/Y H:i" }}
+                                                        </td>
+
+                                                        <!-- ESTADO -->
+                                                        <td>
+                                                            {% if intento.finalizado %}
+                                                                <span class="ap-status ap-status-completed">
+                                                                    <span class="ap-status-dot"></span>
+                                                                    Finalizada
+                                                                </span>
+                                                            {% else %}
+                                                                <span class="ap-status ap-status-pending">
+                                                                    <span class="ap-status-dot"></span>
+                                                                    En proceso
+                                                                </span>
+                                                            {% endif %}
+                                                        </td>
+
+                                                        <!-- CALIFICACIÓN -->
+                                                        <td class="ap-grade-cell">
+                                                            {% if intento.finalizado %}
+                                                                <strong>
+                                                                    {{ intento.porcentaje|floatformat:2 }}%
+                                                                </strong>
+                                                            {% else %}
+                                                                <span class="ap-pending-grade">
+                                                                    Pendiente
+                                                                </span>
+                                                            {% endif %}
+                                                        </td>
+
+                                                        <!-- ACCIÓN -->
+                                                        <td>
+                                                            <a
+                                                                class="ap-detail-link"
+                                                                href="{% url 'evaluaciones:profesor_detalle_intento' intento.id %}">
+                                                                Ver detalle
+
+                                                                <svg viewBox="0 0 24 24" fill="none"
+                                                                     stroke="currentColor" stroke-width="1.8"
+                                                                     stroke-linecap="round"
+                                                                     stroke-linejoin="round">
+                                                                    <path d="M7 17 17 7"/>
+                                                                    <path d="M7 7h10v10"/>
+                                                                </svg>
+                                                            </a>
+                                                        </td>
+
+                                                    </tr>
+
+                                                {% endfor %}
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="ap-empty-history">
+                                        <div class="ap-empty-history-icon">
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                 stroke="currentColor" stroke-width="1.8"
+                                                 stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M8 6h13"/>
+                                                <path d="M8 12h13"/>
+                                                <path d="M8 18h13"/>
+                                                <path d="M3 6h.01"/>
+                                                <path d="M3 12h.01"/>
+                                                <path d="M3 18h.01"/>
+                                            </svg>
+                                        </div>
+
+                                        <p>
+                                            Este alumno todavía no tiene intentos registrados.
+                                        </p>
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+                        </details>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <!-- ESTADO VACÍO -->
+                <div class="ap-empty-state">
+                    <div class="ap-empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 0 0 7.75"/>
+                        </svg>
+                    </div>
+
+                    <h3>Aún no hay alumnos participantes</h3>
+                    <p>
+                        Cuando un alumno inicie alguna de tus evaluaciones,
+                        aparecerá su información en esta sección.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="ep-footer">
+            <span>© 2026 EduPlatform</span>
+            <span>Plataforma de Aprendizaje</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- CONFIRMACIONES DE ACCIONES -->
+<script>
+function confirmarBorradoHistorial(formulario) {
+    const primeraConfirmacion = confirm(
+        "¿Estás seguro de borrar el historial de evaluaciones de este alumno?\n\n" +
+        "Se eliminarán sus intentos y los resultados relacionados con tus evaluaciones. " +
+        "Su cuenta y sus datos personales se conservarán."
+    );
+
+    if (!primeraConfirmacion) {
+        return false;
+    }
+
+    return confirm(
+        "Confirmación final:\n\n" +
+        "Esta acción no se puede deshacer. ¿Deseas continuar?"
+    );
+}
+
+function confirmarEliminarAlumno(formulario) {
+    const usuario = formulario.dataset.username;
+
+    const primeraConfirmacion = confirm(
+        "ADVERTENCIA: vas a eliminar permanentemente la cuenta de " +
+        usuario +
+        ".\n\nTambién se eliminarán sus registros relacionados. " +
+        "Esta acción no se puede deshacer."
+    );
+
+    if (!primeraConfirmacion) {
+        return false;
+    }
+
+    const respuesta = prompt(
+        "Para confirmar la eliminación, escribe exactamente el nombre de usuario:\n\n" +
+        usuario
+    );
+
+    if (respuesta === null || respuesta.trim() !== usuario) {
+        alert("El nombre de usuario no coincide. La cuenta se conservará.");
+        return false;
+    }
+
+    formulario.querySelector(
+        '[name="confirmacion_usuario"]'
+    ).value = respuesta.trim();
+
+    return true;
+}
+
+// Cerrar los menús de acciones al hacer clic fuera de ellos.
+document.addEventListener("click", function(event) {
+    document.querySelectorAll(".ap-actions-menu[open]").forEach(function(menu) {
+        if (!menu.contains(event.target)) {
+            menu.removeAttribute("open");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

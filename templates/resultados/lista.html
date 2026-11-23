@@ -5,12 +5,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Mis resultados | Plataforma de Aprendizaje</title>
+
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/resultados.css' %}">
 </head>
 
 <body class="pagina-lista-resultados">
 
+    <!-- ENCABEZADO -->
     <header class="encabezado">
         <a href="{% url 'inicio' %}" class="marca">
             <span class="marca-icono">PA</span>
@@ -25,72 +29,134 @@
 
     <main class="contenedor-lista-resultados">
 
+        <!-- PRESENTACIÓN -->
         <section class="banner-lista-resultados">
-            <span class="etiqueta-lista-resultados">Tu progreso académico</span>
 
-            <h1>Mis resultados</h1>
+            <div class="contenido-banner-resultados">
+                <span class="etiqueta-lista-resultados">
+                    TU PROGRESO ACADÉMICO
+                </span>
 
-            <p>
-                Consulta las evaluaciones que has finalizado, revisa tus
-                calificaciones y conoce tu progreso de aprendizaje.
-            </p>
+                <h1>Mis resultados</h1>
 
-            {% if intentos %}
-                <div class="contador-intentos">
-                    <span class="contador-intentos-numero">
-                        {{ intentos|length }}
-                    </span>
-                    <span>
-                        evaluación{{ intentos|length|pluralize:"es" }}
-                        finalizada{{ intentos|length|pluralize:"s" }}
-                    </span>
-                </div>
-            {% endif %}
+                <p>
+                    Consulta las evaluaciones que has finalizado,
+                    revisa tus calificaciones y conoce tu progreso
+                    de aprendizaje.
+                </p>
+
+                {% if intentos %}
+                    <div class="contador-intentos">
+                        <span class="contador-intentos-numero">
+                            {{ intentos|length }}
+                        </span>
+
+                        <span>
+                            evaluación{{ intentos|length|pluralize:"es" }}
+                            finalizada{{ intentos|length|pluralize:"s" }}
+                        </span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="icono-banner-resultados" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19V5"/>
+                    <path d="M4 19h17"/>
+                    <path d="M8 15v-4"/>
+                    <path d="M13 15V7"/>
+                    <path d="M18 15V3"/>
+                </svg>
+            </div>
+
         </section>
 
         {% if intentos %}
 
+            <!-- HISTORIAL -->
             <section class="seccion-lista-resultados">
+
                 <div class="titulo-lista-resultados">
-                    <div>
-                        <h2>Historial de evaluaciones</h2>
-                        <p>Selecciona una evaluación para consultar su detalle.</p>
-                    </div>
+                    <span class="subtitulo-resultados">
+                        REGISTRO DE ACTIVIDAD
+                    </span>
+
+                    <h2>Historial de evaluaciones</h2>
+
+                    <p>
+                        Selecciona una evaluación para consultar su detalle.
+                    </p>
                 </div>
 
                 <div class="rejilla-lista-resultados">
 
                     {% for intento in intentos %}
+
                         <article class="tarjeta-lista-resultado">
 
+                            <!-- CABECERA DE TARJETA -->
                             <div class="cabecera-tarjeta-resultado">
+
                                 <span class="icono-tarjeta-resultado"
-                                      aria-hidden="true">📊</span>
+                                      aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.7"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19V5"/>
+                                        <path d="M4 19h17"/>
+                                        <path d="M8 15v-4"/>
+                                        <path d="M13 15V7"/>
+                                        <path d="M18 15V3"/>
+                                    </svg>
+                                </span>
 
                                 <span class="estado-evaluacion-finalizada">
+                                    <span class="estado-indicador"></span>
                                     Finalizada
                                 </span>
+
                             </div>
 
+                            <!-- NOMBRE DE EVALUACIÓN -->
                             <h2>{{ intento.evaluacion.titulo }}</h2>
 
+                            <!-- MATERIA -->
                             <div class="materia-lista-resultado">
+
                                 <span class="icono-detalle-resultado"
-                                      aria-hidden="true">📘</span>
-                                <div>
+                                      aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.7"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/>
+                                        <path d="M5 4.5v17"/>
+                                        <path d="M9 7h7M9 11h7"/>
+                                    </svg>
+                                </span>
+
+                                <div class="contenido-detalle-resultado">
                                     <span class="etiqueta-detalle-resultado">
                                         Materia
                                     </span>
+
                                     <strong>
                                         {{ intento.evaluacion.materia.nombre }}
                                     </strong>
                                 </div>
+
                             </div>
 
+                            <!-- CALIFICACIÓN -->
                             <div class="calificacion-lista-resultado">
+
                                 <div class="fila-calificacion-lista">
                                     <span>Porcentaje general</span>
-                                    <strong>{{ intento.porcentaje }}%</strong>
+
+                                    <strong>
+                                        {{ intento.porcentaje }}%
+                                    </strong>
                                 </div>
 
                                 <div class="barra-lista-resultado">
@@ -99,40 +165,76 @@
                                         style="width: {% if intento.porcentaje > 100 %}100{% elif intento.porcentaje < 0 %}0{% else %}{{ intento.porcentaje }}{% endif %}%;">
                                     </div>
                                 </div>
+
                             </div>
 
+                            <!-- FECHA -->
                             <div class="fecha-lista-resultado">
+
                                 <span class="icono-detalle-resultado"
-                                      aria-hidden="true">🗓️</span>
-                                <div>
+                                      aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.7"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                                    </svg>
+                                </span>
+
+                                <div class="contenido-detalle-resultado">
                                     <span class="etiqueta-detalle-resultado">
                                         Fecha de finalización
                                     </span>
+
                                     <strong>
                                         {{ intento.fecha_finalizacion|date:"d/m/Y H:i" }}
                                     </strong>
                                 </div>
+
                             </div>
 
+                            <!-- ACCIÓN -->
                             <a
                                 href="{% url 'resultados:detalle' intento.id %}"
                                 class="boton-detalle-resultado">
-                                Consultar detalle
-                                <span aria-hidden="true">→</span>
+
+                                <span>Consultar detalle</span>
+
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round"
+                                     aria-hidden="true">
+                                    <path d="M5 12h14"/>
+                                    <path d="m13 6 6 6-6 6"/>
+                                </svg>
+
                             </a>
 
                         </article>
+
                     {% endfor %}
 
                 </div>
+
             </section>
 
         {% else %}
 
+            <!-- ESTADO SIN RESULTADOS -->
             <section class="estado-vacio-lista-resultados">
-                <div class="icono-vacio-resultados" aria-hidden="true">
-                    📋
-                </div>
+
+                <span class="icono-vacio-resultados" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="3" width="16" height="18" rx="2"/>
+                        <path d="M8 8h8M8 12h8M8 16h5"/>
+                    </svg>
+                </span>
+
+                <span class="subtitulo-resultados">
+                    TU HISTORIAL ACADÉMICO
+                </span>
 
                 <h2>Aún no tienes resultados</h2>
 
@@ -147,24 +249,38 @@
                     class="boton-lista-resultados">
                     Ver evaluaciones disponibles
                 </a>
+
             </section>
 
         {% endif %}
 
+        <!-- ACCIONES INFERIORES -->
         <section class="acciones-lista-resultados">
-            <a href="{% url 'evaluaciones:lista' %}"
-               class="boton-secundario">
-                Ver evaluaciones
-            </a>
+
+            <div class="texto-acciones-resultados">
+                <h2>Continúa con tu aprendizaje</h2>
+                <p>
+                    Realiza nuevas evaluaciones para seguir conociendo tu progreso.
+                </p>
+            </div>
+
+            <div class="enlaces-acciones-resultados">
+                <a href="{% url 'evaluaciones:lista' %}"
+                   class="boton-secundario">
+                    Ver evaluaciones
+                </a>
+            </div>
 
             <a href="{% url 'inicio' %}"
                class="enlace-inicio-lista-resultados">
-                ← Volver al inicio
+                Volver al inicio
             </a>
+
         </section>
 
     </main>
 
+    <!-- PIE DE PÁGINA -->
     <footer class="pie-pagina">
         <div class="pie-contenido">
             <span>PA · Plataforma de Aprendizaje</span>

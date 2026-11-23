@@ -1,119 +1,117 @@
 
+/* =========================================================
+   EDUPLATFORM - PANEL ADMINISTRATIVO
+   Paleta institucional azul | Django Admin
+   ========================================================= */
+
+/* 1. VARIABLES Y TEMA CLARO */
+
 :root {
-    --primary: #243b64;
-    --primary-dark: #192d4d;
-    --primary-light: #edf2fa;
+    color-scheme: light !important;
+
+    --primary: #3157a4;
+    --primary-dark: #244381;
+    --primary-light: #eaf0fb;
+    --navy: #1e3768;
+    --navy-hover: #294b83;
     --accent: #16a6a1;
     --accent-dark: #11847f;
-    --background: #f3f6fa;
+
+    --background: #f4f7fc;
     --surface: #ffffff;
-    --text: #263449;
-    --muted: #111827;
-    --border: #e5eaf1;
+    --surface-soft: #f7f9fd;
+
+    --text: #243047;
+    --muted: #667085;
+    --border: #e0e6ef;
+
     --success: #18794e;
     --warning: #946200;
     --danger: #c0392b;
+
     --radius: 12px;
+    --shadow: 0 3px 12px rgba(36, 59, 100, 0.08);
+
+    /* Variables internas de Django Admin */
+    --body-bg: #f4f7fc;
+    --body-fg: #243047;
+    --body-quiet-color: #667085;
+    --body-loud-color: #243047;
+
+    --header-bg: #3157a4;
+    --header-color: #ffffff;
+
+    --breadcrumbs-bg: #ffffff;
+    --breadcrumbs-fg: #667085;
+    --breadcrumbs-link-fg: #3157a4;
+
+    --link-fg: #3157a4;
+    --link-hover-color: #244381;
+    --link-selected-fg: #244381;
+
+    --darkened-bg: #eaf0fb;
+    --selected-bg: #eaf0fb;
+    --selected-row: #edf3ff;
+
+    --hairline-color: #e0e6ef;
+    --border-color: #e0e6ef;
+
+    --message-success-bg: #eaf7ef;
+    --message-warning-bg: #fff6df;
+    --message-error-bg: #fff0f0;
+
+    --button-bg: #3157a4;
+    --button-hover-bg: #244381;
+    --default-button-bg: #16a6a1;
+    --default-button-hover-bg: #11847f;
+
+    --close-button-bg: #667085;
+    --close-button-hover-bg: #475467;
+    --delete-button-bg: #c0392b;
+    --delete-button-hover-bg: #a5281b;
+
+    --object-tools-bg: #3157a4;
+    --object-tools-hover-bg: #244381;
 }
 
-/* ------------------------------
-   ESTRUCTURA GENERAL
------------------------------- */
+/* Evitar que el tema oscuro del navegador o Django
+   pinte los componentes con fondos negros. */
 
+html,
+html[data-theme="dark"],
+html[data-theme="auto"] {
+    color-scheme: light !important;
+    background: #f4f7fc !important;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="auto"] body {
+    background: #f4f7fc !important;
+    color: #243047 !important;
+}
+
+/* 2. ESTRUCTURA GENERAL */
+
+html,
 body {
-    background: var(--background);
-    color: var(--text);
+    min-height: 100%;
+    background: var(--background) !important;
+    color: var(--text) !important;
     font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
 }
 
-#container {
-    background: var(--background);
+#container,
+#main,
+#content,
+#content-main,
+#content-related {
+    background: var(--background) !important;
+    color: var(--text) !important;
 }
-
-/* ------------------------------
-   ENCABEZADO
------------------------------- */
-
-#header {
-    background: var(--primary);
-    color: #ffffff;
-    padding: 15px 30px;
-    min-height: 65px;
-    display: flex;
-    align-items: center;
-}
-
-#branding {
-    display: flex;
-    align-items: center;
-}
-
-#site-name {
-    margin: 0;
-}
-
-#site-name a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #ffffff !important;
-    text-decoration: none;
-}
-
-.brand-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    background: var(--accent);
-    color: #ffffff;
-    border-radius: 10px;
-    font-size: 21px;
-    font-weight: 800;
-}
-
-.brand-name {
-    font-size: 21px;
-    font-weight: 750;
-    color: #ffffff;
-}
-
-.brand-subtitle {
-    font-size: 13px;
-    font-weight: 600;
-    color: #111827 !important;
-    background: #ffffff;
-    padding: 5px 10px;
-    border-radius: 20px;
-    margin-left: 5px;
-}
-
-/* ------------------------------
-   HERRAMIENTAS DEL USUARIO
------------------------------- */
-
-#user-tools {
-    color: #ffffff !important;
-    font-size: 13px;
-}
-
-#user-tools a {
-    color: #ffffff !important;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-#user-tools a:hover {
-    color: #b8e8e5 !important;
-}
-
-/* ------------------------------
-   CONTENIDO PRINCIPAL
------------------------------- */
 
 #content {
-    padding: 30px;
+    padding: 28px;
 }
 
 #content-main {
@@ -121,91 +119,266 @@ body {
 }
 
 #content h1 {
-    color: var(--primary);
-    font-size: 27px;
-    font-weight: 750;
-    margin-bottom: 22px;
+    color: var(--primary) !important;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 24px;
 }
 
-/* ------------------------------
-   SUBTÍTULOS Y TEXTOS
------------------------------- */
+/* 3. ENCABEZADO */
 
+#header {
+    min-height: 68px;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(36, 59, 100, 0.15);
+}
+
+#branding {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+#site-name {
+    margin: 0;
+    padding: 0;
+}
+
+#site-name a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+#branding h1,
+#branding h1 a {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* 4. IDENTIDAD EDUPLATFORM */
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand-information {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-name {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    color: #eaf0fb;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* 5. HERRAMIENTAS DEL USUARIO */
+
+#user-tools {
+    color: #eaf0fb !important;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#user-tools strong {
+    color: #ffffff !important;
+}
+
+#user-tools a,
+#header a,
+#header a:link,
+#header a:visited {
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+#user-tools a:hover,
+#header a:hover {
+    color: #c9e8ff !important;
+}
+
+/* 6. MIGAS DE PAN */
+
+div.breadcrumbs {
+    padding: 13px 28px;
+    background: #ffffff !important;
+    color: var(--muted) !important;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+div.breadcrumbs a {
+    color: var(--primary) !important;
+    text-decoration: none;
+}
+
+/* 7. TÍTULOS Y TEXTOS */
+
+h1,
 h2,
 h3,
-.module caption,
-.inline-group h2 {
-    color: #111827 !important;
+h4 {
+    color: var(--primary);
+}
+
+h2,
+h3 {
     font-weight: 700;
+}
+
+label {
+    color: var(--text) !important;
+    font-weight: 600;
 }
 
 .help,
 .helptext,
 p.help,
 .form-row .help {
-    color: #111827 !important;
+    color: var(--muted) !important;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-/* ------------------------------
-   TARJETAS Y MÓDULOS
------------------------------- */
+/* 8. MÓDULOS, TARJETAS Y CUADROS */
 
 .module,
+.dashboard .module,
 #content-related,
-.inline-group {
-    background: var(--surface);
-    border: 1px solid var(--border);
+.inline-group,
+#changelist,
+fieldset.module {
+    background: #ffffff !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
     border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(31, 48, 75, 0.04);
+    box-shadow: var(--shadow);
     margin-bottom: 22px;
 }
 
-.module caption,
+/* Encabezados azules */
+
 .module h2,
-.inline-group h2 {
-    background: var(--primary);
+.module caption,
+.inline-group h2,
+.selector-chosen h2,
+fieldset.module h2 {
+    background: var(--primary) !important;
     color: #ffffff !important;
-    padding: 14px 18px;
+    padding: 13px 16px;
     font-size: 14px;
+    font-weight: 700;
     text-align: left;
+    border: none !important;
 }
 
-/* ------------------------------
-   TABLAS
------------------------------- */
+.module caption a,
+.module h2 a,
+.inline-group h2 a {
+    color: #ffffff !important;
+}
 
-#result_list {
+.module table {
     width: 100%;
-    border-collapse: collapse;
-    background: #ffffff;
+    background: #ffffff !important;
 }
 
-#result_list th {
-    background: var(--primary-light);
-    color: var(--primary);
+.module td,
+.module th {
+    padding: 12px 15px;
+    color: var(--text) !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border);
+}
+
+/* 9. TABLAS Y FILAS */
+
+#result_list,
+#result_list thead,
+#result_list tbody {
+    width: 100%;
+    background: #ffffff !important;
+    color: var(--text) !important;
+    border-collapse: collapse;
+}
+
+#result_list thead th {
+    background: var(--primary-light) !important;
+    color: var(--primary-dark) !important;
     font-weight: 700;
     padding: 13px;
     border-bottom: 1px solid var(--border);
+    white-space: nowrap;
 }
 
-#result_list td {
-    padding: 13px;
+#result_list tbody tr,
+#result_list tbody td,
+#result_list tbody th {
+    color: var(--text) !important;
     border-bottom: 1px solid var(--border);
-    color: var(--text);
+    vertical-align: middle;
 }
 
-#result_list tr:hover td {
-    background: #f7faff;
+#result_list tbody td,
+#result_list tbody th {
+    padding: 12px 14px;
+    background: #ffffff !important;
 }
 
-table {
-    border-radius: var(--radius);
+#result_list tbody tr:nth-child(even) td,
+#result_list tbody tr:nth-child(even) th {
+    background: #f7f9fd !important;
 }
 
-/* ------------------------------
-   ENLACES
------------------------------- */
+#result_list tbody tr:hover td,
+#result_list tbody tr:hover th {
+    background: #eaf0fb !important;
+}
+
+#result_list tbody tr.selected td,
+#result_list tbody tr.selected th {
+    background: #dce8fc !important;
+}
+
+#result_list a {
+    color: var(--primary) !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#result_list a:hover {
+    color: var(--accent-dark) !important;
+}
+
+/* 10. ENLACES GENERALES */
 
 a:link,
 a:visited {
@@ -213,12 +386,10 @@ a:visited {
 }
 
 a:hover {
-    color: var(--accent-dark);
+    color: var(--primary-dark);
 }
 
-/* ------------------------------
-   BOTONES
------------------------------- */
+/* 11. BOTONES */
 
 .button,
 input[type="submit"],
@@ -226,14 +397,16 @@ input[type="button"],
 .submit-row input,
 a.button,
 button {
-    background: var(--primary);
+    background: var(--primary) !important;
     color: #ffffff !important;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 17px;
-    font-weight: 650;
+    border: 1px solid var(--primary) !important;
+    border-radius: 8px !important;
+    padding: 9px 16px !important;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .button:hover,
@@ -242,76 +415,128 @@ input[type="button"]:hover,
 .submit-row input:hover,
 a.button:hover,
 button:hover {
-    background: var(--primary-dark);
+    background: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+    color: #ffffff !important;
 }
 
 .button.default,
 input[type="submit"].default,
 .submit-row input.default {
-    background: var(--accent);
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
 }
 
 .button.default:hover,
 input[type="submit"].default:hover,
 .submit-row input.default:hover {
-    background: var(--accent-dark);
+    background: var(--accent-dark) !important;
+    border-color: var(--accent-dark) !important;
 }
 
-/* ------------------------------
-   FORMULARIOS
------------------------------- */
+/* 12. BOTONES DE ELIMINACIÓN */
+
+.deletelink,
+.deletelink-box a,
+a.deletelink {
+    background: #fff0f0 !important;
+    color: var(--danger) !important;
+    border: 1px solid #f3cccc !important;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.deletelink:hover,
+.deletelink-box a:hover,
+a.deletelink:hover {
+    background: #fce1e1 !important;
+    color: #a5281b !important;
+}
+
+/* 13. FORMULARIOS */
 
 .form-row {
     padding: 14px 18px;
+    background: #ffffff !important;
+    color: var(--text) !important;
     border-bottom: 1px solid var(--border);
 }
 
-label {
-    color: var(--text);
-    font-weight: 650;
+.form-row:last-child {
+    border-bottom: none;
 }
 
-input,
+.form-row label {
+    color: var(--text) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]),
 textarea,
 select,
 .vTextField,
 .vLargeTextField {
-    border: 1px solid #ccd5e2;
-    border-radius: 8px;
+    background: #ffffff !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
     padding: 9px 11px;
-    color: var(--text);
-    background: #ffffff;
+    font-family: inherit;
     max-width: 100%;
+    box-sizing: border-box;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-    border-color: var(--accent);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.12);
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(49, 87, 164, 0.12);
 }
 
-/* ------------------------------
-   FILTROS LATERALES
------------------------------- */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--primary);
+}
+
+select {
+    min-height: 38px;
+}
+
+/* 14. ACCIONES DE FORMULARIOS */
+
+.submit-row {
+    background: #f0f4fc !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 15px 18px;
+}
+
+.submit-row input {
+    margin: 3px;
+}
+
+/* 15. FILTROS LATERALES */
 
 #changelist-filter {
-    background: #ffffff;
-    border: 1px solid var(--border);
+    background: #ffffff !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
     border-radius: var(--radius);
-    padding: 15px;
+    padding: 14px;
+    box-shadow: var(--shadow);
 }
 
 #changelist-filter h2 {
-    background: var(--primary);
+    background: var(--primary) !important;
     color: #ffffff !important;
     padding: 12px;
     border-radius: 8px;
+    font-size: 14px;
 }
 
 #changelist-filter h3 {
-    color: #111827 !important;
+    color: var(--primary-dark) !important;
     font-weight: 700;
 }
 
@@ -319,82 +544,18 @@ select:focus {
     padding: 5px 0;
 }
 
-/* ------------------------------
-   MENSAJES DEL SISTEMA
------------------------------- */
-
-.messagelist {
-    padding: 0;
-    margin-bottom: 20px;
+#changelist-filter li a {
+    color: var(--text) !important;
+    text-decoration: none;
 }
 
-.messagelist li {
-    border-radius: 9px;
-    padding: 13px 17px;
-    margin-bottom: 10px;
+#changelist-filter li a:hover,
+#changelist-filter li.selected a {
+    color: var(--primary) !important;
     font-weight: 600;
 }
 
-.messagelist .success {
-    background: #e8f5ed;
-    color: var(--success);
-}
-
-.messagelist .warning {
-    background: #fff5df;
-    color: var(--warning);
-}
-
-.messagelist .error {
-    background: #fdebea;
-    color: var(--danger);
-}
-
-/* ------------------------------
-   PAGINACIÓN
------------------------------- */
-
-.paginator {
-    padding: 15px;
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-}
-
-.paginator a {
-    color: var(--primary);
-    font-weight: 700;
-}
-
-/* ------------------------------
-   NAVEGACIÓN Y MIGAS DE PAN
------------------------------- */
-
-div.breadcrumbs {
-    background: var(--primary-dark);
-    color: #ffffff;
-    padding: 12px 30px;
-}
-
-div.breadcrumbs a {
-    color: #ffffff;
-}
-
-div.breadcrumbs a:hover {
-    color: #b8e8e5;
-}
-
-/* ------------------------------
-   ACCIONES Y ELEMENTOS DE LISTADO
------------------------------- */
-
-.actions {
-    background: #ffffff;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    margin-bottom: 15px;
-}
+/* 16. BÚSQUEDA Y ACCIONES */
 
 #changelist-search {
     margin-bottom: 18px;
@@ -404,24 +565,219 @@ div.breadcrumbs a:hover {
     min-width: 220px;
 }
 
-/* ------------------------------
-   PIE DE PÁGINA
------------------------------- */
-
-#footer {
-    padding: 20px;
-    color: #111827;
+#changelist .actions,
+.actions {
+    background: #ffffff !important;
+    color: var(--text) !important;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 15px;
 }
 
-/* ------------------------------
-   DISEÑO RESPONSIVO
------------------------------- */
+.actions label {
+    color: var(--text) !important;
+}
+
+/* 17. PAGINACIÓN */
+
+.paginator {
+    background: #ffffff !important;
+    color: var(--text) !important;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 15px;
+}
+
+.paginator a {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+/* 18. MENSAJES DEL SISTEMA */
+
+.messagelist {
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.messagelist li {
+    border-radius: 9px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    list-style: none;
+    box-shadow: var(--shadow);
+    font-weight: 600;
+}
+
+.messagelist li.success {
+    background: #eaf7ef !important;
+    color: var(--success) !important;
+}
+
+.messagelist li.warning {
+    background: #fff6df !important;
+    color: var(--warning) !important;
+}
+
+.messagelist li.error {
+    background: #fff0f0 !important;
+    color: var(--danger) !important;
+}
+
+/* 19. CONFIRMACIÓN DE ELIMINACIÓN */
+
+.delete-confirmation,
+.delete-confirmation #content {
+    background: var(--background) !important;
+    color: var(--text) !important;
+}
+
+.delete-confirmation .module {
+    background: #ffffff !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.delete-confirmation ul {
+    padding-left: 25px;
+}
+
+/* 20. MENÚ LATERAL */
+
+#nav-sidebar {
+    background: var(--navy) !important;
+    color: #ffffff !important;
+    border-right: 1px solid #294b83 !important;
+}
+
+#nav-sidebar,
+#nav-sidebar table,
+#nav-sidebar tbody,
+#nav-sidebar tr,
+#nav-sidebar th,
+#nav-sidebar td {
+    background-color: var(--navy) !important;
+    color: #ffffff !important;
+    border-color: #35558b !important;
+}
+
+#nav-sidebar a,
+#nav-sidebar a:link,
+#nav-sidebar a:visited {
+    color: #eaf0fb !important;
+    background: transparent !important;
+    text-decoration: none;
+}
+
+#nav-sidebar a:hover {
+    background: var(--navy-hover) !important;
+    color: #ffffff !important;
+}
+
+#nav-sidebar .current-model,
+#nav-sidebar .current-app,
+#nav-sidebar .current-model th,
+#nav-sidebar .current-model td {
+    background: #dce8fc !important;
+    color: var(--primary-dark) !important;
+}
+
+#nav-sidebar .current-model a,
+#nav-sidebar .current-app a {
+    color: var(--primary-dark) !important;
+    font-weight: 700;
+}
+
+/* 21. HERRAMIENTAS Y ELEMENTOS ADICIONALES */
+
+.object-tools a {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+}
+
+.object-tools a:hover {
+    background: var(--primary-dark) !important;
+}
+
+.selector,
+.selector-chosen,
+.selector-available {
+    background: #ffffff !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.selector select {
+    background: #ffffff !important;
+    color: var(--text) !important;
+}
+
+#footer {
+    padding: 18px;
+    color: var(--muted) !important;
+    background: transparent !important;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 22. LOGIN ADMINISTRATIVO */
+
+body.login {
+    background: var(--background) !important;
+}
+
+body.login #container {
+    background: transparent !important;
+}
+
+body.login #content {
+    background: #ffffff !important;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(31, 48, 75, 0.08);
+}
+
+body.login #header {
+    justify-content: center;
+}
+
+body.login .submit-row {
+    border: none;
+    background: transparent !important;
+    padding: 15px 0;
+}
+
+/* 23. RESPONSIVE */
+
+@media (max-width: 1024px) {
+    #content {
+        padding: 22px;
+    }
+
+    #result_list {
+        min-width: 650px;
+    }
+
+    #changelist {
+        overflow-x: auto;
+    }
+}
 
 @media (max-width: 768px) {
     #header {
         padding: 12px 16px;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 12px;
+    }
+
+    #user-tools {
+        width: 100%;
+        margin: 5px 0 0;
     }
 
     #content {
@@ -429,24 +785,53 @@ div.breadcrumbs a:hover {
     }
 
     #content h1 {
-        font-size: 22px;
+        font-size: 23px;
     }
 
     .brand-name {
         font-size: 18px;
     }
 
+    #result_list {
+        min-width: 600px;
+    }
+
+    #footer {
+        padding: 16px;
+    }
+
+    .submit-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    #header {
+        padding: 12px;
+    }
+
+    #content {
+        padding: 12px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 19px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
     .brand-subtitle {
         font-size: 11px;
     }
 
-    #user-tools {
-        width: 100%;
-        margin: 8px 0 0;
-    }
-
-    #result_list {
-        display: block;
-        overflow-x: auto;
+    #content h1 {
+        font-size: 21px;
     }
 }

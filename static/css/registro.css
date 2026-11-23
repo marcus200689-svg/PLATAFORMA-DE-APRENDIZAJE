@@ -1,0 +1,379 @@
+
+/* ========================================
+   REGISTRO - PLATAFORMA DE APRENDIZAJE
+======================================== */
+
+.pagina-registro {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #edf4ff, #f8fafc);
+}
+
+/* ENCABEZADO */
+
+.encabezado-registro {
+    min-height: 105px;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* MARCA */
+
+.encabezado-registro .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #17365d;
+    font-size: 13px;
+}
+
+.marca-icono {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #244d7c;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* ENLACE VOLVER */
+
+.enlace-volver {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    color: #17365d;
+    font-size: 13px;
+}
+
+.enlace-volver svg {
+    width: 25px;
+    height: 25px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* CONTENEDOR */
+
+.contenedor-registro {
+    width: 100%;
+    padding: 34px 20px 50px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* TARJETA */
+
+.tarjeta-registro {
+    width: 100%;
+    max-width: 580px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #dce5f1;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(30, 64, 110, 0.06);
+    box-sizing: border-box;
+}
+
+/* ICONO DE USUARIO */
+
+.registro-icono {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 22px;
+    border-radius: 13px;
+    background: #e4efff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.registro-icono svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: #244d7c;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* TITULO */
+
+.etiqueta {
+    color: #244d7c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.registro-titulo h1 {
+    margin: 10px 0;
+    color: #172b46;
+    font-size: 27px;
+}
+
+.registro-titulo p {
+    margin: 0 0 27px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* CAMPOS */
+
+.campos-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.campo-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-registro label {
+    color: #243b5a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo-input {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #cbd8e8;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #243b5a;
+    font-size: 12px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-input::placeholder {
+    color: #94a8c4;
+}
+
+.campo-input:focus {
+    border-color: #35679f;
+    box-shadow: 0 0 0 3px rgba(53, 103, 159, 0.10);
+}
+
+/* BOTONES */
+
+.boton-registro-enviar,
+.boton-registro-login {
+    width: 100%;
+    min-height: 46px;
+    height: 46px;
+    padding: 0 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.boton-registro-enviar {
+    margin-top: 18px;
+    background: #244d7c;
+    color: #ffffff;
+    border: none;
+}
+
+.boton-registro-enviar:hover {
+    background: #193c65;
+}
+
+.boton-registro-enviar svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.boton-registro-login {
+    background: #ffffff;
+    color: #244d7c;
+    border: 1px solid #cbd8e8;
+}
+
+.boton-registro-login:hover {
+    background: #f0f6ff;
+}
+
+/* SEPARADOR */
+
+.separador-registro {
+    margin: 22px 0 14px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* SEGURIDAD */
+
+.texto-seguridad {
+    margin: 23px 0 0;
+    text-align: center;
+    color: #8493a8;
+    font-size: 11px;
+}
+
+/* MENSAJES */
+
+.mensajes-registro,
+.errores-registro {
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.errores-registro {
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.mensaje {
+    margin: 0;
+}
+
+/* PIE DE PAGINA */
+
+.pie-registro {
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.pie-registro p {
+    margin: 5px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .encabezado-registro {
+        padding: 16px 20px;
+    }
+
+    .tarjeta-registro {
+        padding: 24px 20px;
+    }
+
+    .registro-titulo h1 {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   CORRECCION DEFINITIVA DE ICONOS Y BOTONES
+   SOLO PAGINA DE REGISTRO
+========================================= */
+
+/* Flecha de regresar */
+.pagina-registro .enlace-volver {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+}
+
+.pagina-registro .enlace-volver svg {
+    display: block !important;
+    width: 24px !important;
+    height: 24px !important;
+    fill: none !important;
+    stroke: #244b78 !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+/* Icono de usuario */
+.pagina-registro .registro-icono {
+    width: 46px !important;
+    height: 46px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.pagina-registro .registro-icono svg {
+    display: block !important;
+    width: 25px !important;
+    height: 25px !important;
+    fill: none !important;
+    stroke: #244b78 !important;
+    stroke-width: 1.8 !important;
+}
+
+/* Boton crear cuenta */
+.pagina-registro button.boton-registro-enviar {
+    display: flex !important;
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    padding: 0 18px !important;
+    margin-top: 18px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    box-sizing: border-box !important;
+}
+
+/* Flecha dentro del boton */
+.pagina-registro .boton-registro-enviar svg {
+    display: block !important;
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+}
+
+/* Boton iniciar sesion */
+.pagina-registro a.boton-registro-login {
+    display: flex !important;
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 18px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}

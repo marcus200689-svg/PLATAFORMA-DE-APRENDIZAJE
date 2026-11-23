@@ -1,0 +1,327 @@
+
+/* =========================================
+   GESTIÓN DE EVALUACIONES
+   EduPlatform - Panel del profesor
+========================================= */
+
+.pagina-gestion-evaluacion {
+    background: #F5F7FA;
+}
+
+/* ENCABEZADO */
+
+.pagina-gestion-evaluacion .ge-welcome {
+    margin-bottom: 25px;
+}
+
+.pagina-gestion-evaluacion .ge-welcome h1 {
+    color: #26384B;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 7px 0 9px;
+}
+
+.pagina-gestion-evaluacion .ge-welcome p {
+    max-width: 650px;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* MENSAJES */
+
+.pagina-gestion-evaluacion .ge-messages {
+    margin-bottom: 20px;
+}
+
+.pagina-gestion-evaluacion .ge-messages .ep-message {
+    margin-bottom: 9px;
+}
+
+/* TARJETA PRINCIPAL */
+
+.pagina-gestion-evaluacion .ge-card {
+    background: #FFFFFF;
+    border: 1px solid #DFE6EF;
+    border-radius: 11px;
+    padding: 27px;
+}
+
+/* CABECERA */
+
+.pagina-gestion-evaluacion .ge-card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 23px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #EDF0F4;
+}
+
+.pagina-gestion-evaluacion .ge-step-number {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #244B78;
+    background: #EDF3F9;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-gestion-evaluacion .ge-heading-text h2 {
+    color: #26384B;
+    font-size: 17px;
+    font-weight: 650;
+    margin: 2px 0 7px;
+}
+
+.pagina-gestion-evaluacion .ge-heading-text p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* FORMULARIO */
+
+.pagina-gestion-evaluacion .ge-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.pagina-gestion-evaluacion .ge-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+/* CAMPOS */
+
+.pagina-gestion-evaluacion .ge-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pagina-gestion-evaluacion .ge-field > label:not(.ge-checkbox-label) {
+    color: #344357;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* INPUTS, SELECT Y TEXTAREA */
+
+.pagina-gestion-evaluacion .ge-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.pagina-gestion-evaluacion .ge-field select,
+.pagina-gestion-evaluacion .ge-field textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    color: #344357;
+    background: #FFFFFF;
+    border: 1px solid #D9E1EA;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.pagina-gestion-evaluacion .ge-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.pagina-gestion-evaluacion .ge-field input:focus,
+.pagina-gestion-evaluacion .ge-field select:focus,
+.pagina-gestion-evaluacion .ge-field textarea:focus {
+    border-color: #244B78;
+    box-shadow: 0 0 0 3px rgba(36, 75, 120, .09);
+}
+
+.pagina-gestion-evaluacion .ge-field input::placeholder,
+.pagina-gestion-evaluacion .ge-field textarea::placeholder {
+    color: #A0AAB7;
+}
+
+/* AYUDA */
+
+.pagina-gestion-evaluacion .ge-help-text,
+.pagina-gestion-evaluacion .ge-field > small {
+    color: #8793A2;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ERRORES */
+
+.pagina-gestion-evaluacion .ge-error {
+    color: #C0392B;
+    font-size: 12px;
+    margin: 0;
+}
+
+.pagina-gestion-evaluacion .ge-form-errors ul,
+.pagina-gestion-evaluacion .ge-field ul.errorlist {
+    color: #C0392B;
+    font-size: 12px;
+    padding-left: 18px;
+    margin: 4px 0;
+}
+
+.pagina-gestion-evaluacion .ge-form-errors {
+    margin-bottom: 20px;
+}
+
+/* CAMPO ACTIVA */
+
+.pagina-gestion-evaluacion .ge-checkbox-field {
+    grid-column: 1 / -1;
+    padding: 16px;
+    background: #F8FAFC;
+    border: 1px solid #E3E8EF;
+    border-radius: 8px;
+}
+
+.pagina-gestion-evaluacion .ge-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.pagina-gestion-evaluacion .ge-checkbox-label > input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    margin: 2px 0 0;
+    accent-color: #244B78;
+    cursor: pointer;
+}
+
+.pagina-gestion-evaluacion .ge-checkbox-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pagina-gestion-evaluacion .ge-checkbox-content strong {
+    color: #344357;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-gestion-evaluacion .ge-checkbox-content small {
+    color: #8793A2;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* BOTONES */
+
+.pagina-gestion-evaluacion .ge-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 11px;
+    margin-top: 27px;
+    padding-top: 21px;
+    border-top: 1px solid #EDF0F4;
+}
+
+.pagina-gestion-evaluacion .ge-cancel-button,
+.pagina-gestion-evaluacion .ge-save-button {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 18px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.pagina-gestion-evaluacion .ge-cancel-button {
+    color: #526276;
+    background: #FFFFFF;
+    border: 1px solid #D9E1EA;
+}
+
+.pagina-gestion-evaluacion .ge-cancel-button:hover {
+    background: #F2F5F8;
+    border-color: #C5D0DC;
+}
+
+.pagina-gestion-evaluacion .ge-save-button {
+    color: #FFFFFF;
+    background: #244B78;
+    border: 1px solid #244B78;
+}
+
+.pagina-gestion-evaluacion .ge-save-button:hover {
+    background: #1D3E64;
+    border-color: #1D3E64;
+}
+
+.pagina-gestion-evaluacion .ge-save-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .pagina-gestion-evaluacion .ge-card {
+        padding: 20px;
+    }
+
+    .pagina-gestion-evaluacion .ge-fields {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .pagina-gestion-evaluacion .ge-welcome h1 {
+        font-size: 23px;
+    }
+
+    .pagina-gestion-evaluacion .ge-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .pagina-gestion-evaluacion .ge-cancel-button,
+    .pagina-gestion-evaluacion .ge-save-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .pagina-gestion-evaluacion .ge-card {
+        padding: 16px;
+    }
+
+    .pagina-gestion-evaluacion .ge-card-heading {
+        gap: 11px;
+    }
+
+    .pagina-gestion-evaluacion .ge-heading-text h2 {
+        font-size: 15px;
+    }
+
+    .pagina-gestion-evaluacion .ge-checkbox-field {
+        padding: 13px;
+    }
+}

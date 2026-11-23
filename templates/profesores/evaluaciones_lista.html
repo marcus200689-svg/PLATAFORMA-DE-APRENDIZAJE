@@ -9,19 +9,18 @@
     <title>Mis evaluaciones | Plataforma de Aprendizaje</title>
 
     <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/mis_evaluaciones.css' %}?v=1">
 </head>
 
-<body>
+<body class="pagina-mis-evaluaciones">
 
 <div class="ep-dashboard">
 
-    <!-- MENU LATERAL COMPARTIDO -->
     {% include "profesores/partials/menu_lateral.html" %}
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="ep-main">
 
-        <!-- BARRA SUPERIOR -->
+        <!-- ENCABEZADO -->
         <header class="ep-header">
 
             <div class="ep-breadcrumb">
@@ -38,8 +37,8 @@
 
         </header>
 
-        <!-- TITULO -->
-        <section class="ep-welcome">
+        <!-- PRESENTACIÓN -->
+        <section class="ep-welcome me-welcome">
 
             <div>
                 <span class="ep-section-label">GESTIÓN ACADÉMICA</span>
@@ -47,56 +46,90 @@
                 <h1>Mis evaluaciones</h1>
 
                 <p>
-                    Organiza, consulta y administra tus evaluaciones académicas.
+                    Organiza, consulta y administra las evaluaciones
+                    que has creado en la plataforma.
                 </p>
             </div>
 
             <a href="{% url 'evaluaciones:profesor_crear' %}"
-               class="ep-create-button">
-                <span>＋</span> Crear evaluación
+               class="me-create-button">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+
+                Crear evaluación
             </a>
 
         </section>
 
         <!-- MENSAJES -->
         {% if messages %}
-            {% for message in messages %}
-                <div class="ep-message">
-                    {{ message }}
-                </div>
-            {% endfor %}
+            <div class="me-messages">
+                {% for message in messages %}
+                    <div class="ep-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
         {% endif %}
 
-        <!-- LISTADO DE EVALUACIONES -->
-        <section class="ep-content-card">
+        <!-- LISTADO -->
+        <section class="ep-content-card me-content-card">
 
-            <div class="ep-card-heading">
+            <div class="ep-card-heading me-card-heading">
 
                 <div>
-                    <h2>Listado de evaluaciones</h2>
+                    <span class="me-card-label">REGISTRO ACADÉMICO</span>
+
+                    <h2>Listado de mis evaluaciones</h2>
 
                     <p>
-                        Consulta la información de tus evaluaciones registradas.
+                        Consulta el contenido y administra cada evaluación.
                     </p>
                 </div>
 
-                <div class="ep-card-icon">▤</div>
+                <div class="me-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                        <path d="M14 3v5h5"/>
+                        <path d="M9 13h6M9 17h6"/>
+                    </svg>
+                </div>
 
             </div>
 
             {% if evaluaciones %}
 
-                <div class="ep-table-wrapper">
+                <!-- RESUMEN -->
+                <div class="me-list-summary">
+                    <div>
+                        <span class="me-summary-label">
+                            Evaluaciones registradas
+                        </span>
 
-                    <table class="ep-table">
+                        <strong class="me-summary-count">
+                            {{ evaluaciones|length }}
+                        </strong>
+                    </div>
+                </div>
+
+                <!-- TABLA -->
+                <div class="ep-table-wrapper me-table-wrapper">
+
+                    <table class="ep-table me-table">
 
                         <thead>
                             <tr>
-                                <th>TÍTULO</th>
-                                <th>MATERIA</th>
-                                <th>ESTADO</th>
-                                <th>FECHA DE CREACIÓN</th>
-                                <th>ACCIONES</th>
+                                <th>Evaluación</th>
+                                <th>Materia</th>
+                                <th>Estado</th>
+                                <th>Fecha de creación</th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
 
@@ -106,61 +139,125 @@
 
                                 <tr>
 
+                                    <!-- EVALUACIÓN -->
                                     <td>
-                                        <div class="ep-evaluation-name">
+                                        <div class="me-evaluation-info">
 
-                                            <div class="ep-subject-icon">
-                                                E
+                                            <div class="me-evaluation-icon">
+                                                <svg viewBox="0 0 24 24" fill="none"
+                                                     stroke="currentColor" stroke-width="1.7"
+                                                     stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                                                    <path d="M14 3v5h5"/>
+                                                    <path d="M9 13h6M9 17h4"/>
+                                                </svg>
                                             </div>
 
-                                            <strong>
-                                                {{ evaluacion.titulo }}
-                                            </strong>
+                                            <div class="me-evaluation-text">
+                                                <strong>
+                                                    {{ evaluacion.titulo }}
+                                                </strong>
+
+                                                <span>
+                                                    {{ evaluacion.total_intentos }}
+                                                    intento(s) registrado(s)
+                                                </span>
+                                            </div>
 
                                         </div>
                                     </td>
 
+                                    <!-- MATERIA -->
                                     <td>
-                                        <span class="ep-subject">
+                                        <span class="me-subject">
                                             {{ evaluacion.materia.nombre }}
                                         </span>
                                     </td>
 
+                                    <!-- ESTADO -->
                                     <td>
 
                                         {% if evaluacion.activa %}
 
-                                            <span class="ep-status ep-active">
-                                                <span></span> Activa
+                                            <span class="me-status me-active">
+                                                <span></span>
+                                                Activa
                                             </span>
 
                                         {% else %}
 
-                                            <span class="ep-status ep-inactive">
-                                                <span></span> Inactiva
+                                            <span class="me-status me-inactive">
+                                                <span></span>
+                                                Inactiva
                                             </span>
 
                                         {% endif %}
 
                                     </td>
 
-                                    <td class="ep-date">
+                                    <!-- FECHA -->
+                                    <td class="me-date">
                                         {{ evaluacion.fecha_creacion|date:"d/m/Y" }}
                                     </td>
 
+                                    <!-- ACCIONES -->
                                     <td>
 
-                                        <div class="ep-actions">
+                                        <div class="me-actions">
 
-                                            <a class="ep-edit-button"
+                                            <a class="me-action-button me-edit-button"
                                                href="{% url 'evaluaciones:profesor_editar' evaluacion.id %}">
+
+                                                <svg viewBox="0 0 24 24" fill="none"
+                                                     stroke="currentColor" stroke-width="1.8"
+                                                     stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M12 20h9"/>
+                                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+                                                </svg>
+
                                                 Editar
                                             </a>
 
-                                            <a class="ep-questions-button"
+                                            <a class="me-action-button me-questions-button"
                                                href="{% url 'evaluaciones:profesor_preguntas' evaluacion.id %}">
+
+                                                <svg viewBox="0 0 24 24" fill="none"
+                                                     stroke="currentColor" stroke-width="1.8"
+                                                     stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M9 11h6M9 15h6"/>
+                                                    <path d="M7 3h10a2 2 0 0 1 2 2v14H5V5a2 2 0 0 1 2-2z"/>
+                                                </svg>
+
                                                 Preguntas
                                             </a>
+
+                                            <form
+                                                method="POST"
+                                                action="{% url 'evaluaciones:profesor_eliminar' evaluacion.id %}"
+                                                class="me-delete-form"
+                                                onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta evaluación? También se eliminarán permanentemente sus intentos, respuestas, resultados y recomendaciones asociados. Esta acción no se puede deshacer.');"
+                                            >
+
+                                                {% csrf_token %}
+
+                                                <button
+                                                    type="submit"
+                                                    class="me-action-button me-delete-button"
+                                                >
+
+                                                    <svg viewBox="0 0 24 24" fill="none"
+                                                         stroke="currentColor" stroke-width="1.8"
+                                                         stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M3 6h18"/>
+                                                        <path d="M8 6V4h8v2"/>
+                                                        <path d="m19 6-1 14H6L5 6"/>
+                                                        <path d="M10 11v5M14 11v5"/>
+                                                    </svg>
+
+                                                    Eliminar
+                                                </button>
+
+                                            </form>
 
                                         </div>
 
@@ -178,9 +275,18 @@
 
             {% else %}
 
-                <div class="ep-empty">
+                <!-- ESTADO VACÍO -->
+                <div class="me-empty">
 
-                    <div class="ep-empty-icon">▤</div>
+                    <div class="me-empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.5"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                            <path d="M14 3v5h5"/>
+                            <path d="M9 14h6M9 17h4"/>
+                        </svg>
+                    </div>
 
                     <h3>No hay evaluaciones todavía</h3>
 
@@ -190,8 +296,15 @@
                     </p>
 
                     <a href="{% url 'evaluaciones:profesor_crear' %}"
-                       class="ep-create-button">
-                        ＋ Crear primera evaluación
+                       class="me-create-button">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+
+                        Crear primera evaluación
                     </a>
 
                 </div>
@@ -200,7 +313,7 @@
 
         </section>
 
-        <!-- PIE DE PAGINA -->
+        <!-- PIE DE PÁGINA -->
         <footer class="ep-footer">
             <span>© 2026 EduPlatform</span>
             <span>Plataforma de Aprendizaje</span>

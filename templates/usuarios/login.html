@@ -5,8 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Iniciar sesión | Plataforma de Aprendizaje</title>
+
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
 </head>
 
 <body class="pagina-login">
@@ -18,22 +21,71 @@
         </a>
 
         <a href="{% url 'inicio' %}" class="enlace-volver">
-            <span aria-hidden="true">←</span> Volver al inicio
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+                <path d="M9 12h12"></path>
+            </svg>
+            Volver al inicio
         </a>
     </header>
 
     <main class="contenedor-login">
 
-        <section class="tarjeta-login">
+        <!-- Presentación institucional -->
+        <section class="login-presentacion">
+            <div class="presentacion-contenido">
 
-            <div class="login-icono" aria-hidden="true">
-                <span>👋</span>
+                <span class="presentacion-etiqueta">
+                    PLATAFORMA EDUCATIVA
+                </span>
+
+                <div class="presentacion-acento"></div>
+
+                <h1>
+                    Tu aprendizaje,<br>
+                    en un solo lugar.
+                </h1>
+
+                <p>
+                    Accede a tu espacio académico y continúa desarrollando
+                    tus conocimientos. Consulta tus actividades y revisa
+                    tus avances desde una misma plataforma.
+                </p>
+
+                <div class="presentacion-pie">
+                    <span class="presentacion-pie-linea"></span>
+                    <span>Aprender para avanzar.</span>
+                </div>
+
             </div>
 
-            <div class="login-titulo">
-                <span class="etiqueta">TU ESPACIO ACADÉMICO</span>
-                <h1>¡Qué bueno tenerte aquí!</h1>
-                <p>Inicia sesión para continuar con tu aprendizaje.</p>
+            <div class="presentacion-decoracion" aria-hidden="true">
+                <div class="decoracion-circulo circulo-uno"></div>
+                <div class="decoracion-circulo circulo-dos"></div>
+                <div class="decoracion-cuadro"></div>
+            </div>
+
+            <div class="presentacion-marca" aria-hidden="true">
+                PA
+            </div>
+        </section>
+
+        <!-- Formulario de acceso -->
+        <section class="tarjeta-login">
+
+            <div class="login-cabecera">
+                <div class="login-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+                    </svg>
+                </div>
+
+                <div class="login-titulo">
+                    <span class="etiqueta">ACCESO A LA PLATAFORMA</span>
+                    <h2>Bienvenido</h2>
+                    <p>Ingresa tus datos para continuar.</p>
+                </div>
             </div>
 
             {% if messages %}
@@ -55,12 +107,22 @@
                     </div>
                 {% endif %}
 
+                <!-- Nombre de usuario -->
                 <div class="campo-login">
                     <label for="{{ formulario.username.id_for_label }}">
                         Nombre de usuario
                     </label>
 
-                    {{ formulario.username }}
+                    <div class="campo-login-control">
+                        <span class="campo-login-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+                            </svg>
+                        </span>
+
+                        {{ formulario.username }}
+                    </div>
 
                     {% if formulario.username.errors %}
                         <div class="error-campo" role="alert">
@@ -69,12 +131,22 @@
                     {% endif %}
                 </div>
 
+                <!-- Contraseña -->
                 <div class="campo-login">
                     <label for="{{ formulario.password.id_for_label }}">
                         Contraseña
                     </label>
 
-                    {{ formulario.password }}
+                    <div class="campo-login-control">
+                        <span class="campo-login-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+                        </span>
+
+                        {{ formulario.password }}
+                    </div>
 
                     {% if formulario.password.errors %}
                         <div class="error-campo" role="alert">
@@ -83,49 +155,68 @@
                     {% endif %}
                 </div>
 
-                <!-- Selector de tipo de usuario -->
+                <!-- Tipo de usuario -->
                 <div class="campo-login">
-                    <label for="rol">
-                        Tipo de usuario
-                    </label>
+                    <label for="rol">Tipo de usuario</label>
 
-                    <select
-                        id="rol"
-                        name="rol"
-                        class="campo-input"
-                        required
-                    >
-                        <option value="">Selecciona tu tipo de usuario</option>
+                    <div class="campo-login-control campo-login-select">
+                        <span class="campo-login-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </span>
 
-                        <option value="estudiante"
-                            {% if rol_solicitado == "estudiante" %}selected{% endif %}>
-                            Estudiante
-                        </option>
+                        <select
+                            id="rol"
+                            name="rol"
+                            class="campo-input"
+                            required
+                        >
+                            <option value="">
+                                Selecciona tu tipo de usuario
+                            </option>
 
-                        <option value="docente"
-                            {% if rol_solicitado == "docente" %}selected{% endif %}>
-                            Docente
-                        </option>
+                            <option
+                                value="estudiante"
+                                {% if rol_solicitado == "estudiante" %}selected{% endif %}
+                            >
+                                Estudiante
+                            </option>
 
-                        <option value="administrador"
-                            {% if rol_solicitado == "administrador" %}selected{% endif %}>
-                            Administrador
-                        </option>
-                    </select>
+                            <option
+                                value="docente"
+                                {% if rol_solicitado == "docente" %}selected{% endif %}
+                            >
+                                Docente
+                            </option>
+
+                            <option
+                                value="administrador"
+                                {% if rol_solicitado == "administrador" %}selected{% endif %}
+                            >
+                                Administrador
+                            </option>
+                        </select>
+                    </div>
                 </div>
 
                 <button
                     type="submit"
                     class="boton boton-principal boton-login"
                 >
-                    Entrar a mi cuenta
-                    <span aria-hidden="true">→</span>
+                    <span>Iniciar sesión</span>
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
                 </button>
 
             </form>
 
             <div class="separador-login">
-                <span>¿Primera vez en la plataforma?</span>
+                <span>¿Todavía no tienes una cuenta?</span>
             </div>
 
             <a

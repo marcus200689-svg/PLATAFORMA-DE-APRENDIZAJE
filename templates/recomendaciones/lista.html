@@ -6,10 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis recomendaciones | Plataforma de Aprendizaje</title>
+
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/recomendaciones.css' %}">
 </head>
+
 <body class="pagina-recomendaciones">
 
+    <!-- ENCABEZADO -->
     <header class="encabezado">
         <a href="{% url 'inicio' %}" class="marca">
             <span class="marca-icono">PA</span>
@@ -17,65 +21,105 @@
         </a>
 
         <nav class="navegacion-recomendaciones">
-            <a href="{% url 'evaluaciones:lista' %}" class="enlace-volver">
-                Evaluaciones
-            </a>
-            <a href="{% url 'resultados:lista' %}" class="enlace-volver">
-                Mis resultados
-            </a>
+            <a href="{% url 'evaluaciones:lista' %}">Evaluaciones</a>
+            <a href="{% url 'resultados:lista' %}">Mis resultados</a>
         </nav>
     </header>
 
     <main class="contenedor-recomendaciones">
 
+        <!-- PRESENTACIÓN -->
         <section class="recomendaciones-banner">
-            <span class="etiqueta">Tu siguiente paso</span>
 
-            <h1>Mis recomendaciones de aprendizaje</h1>
+            <div class="banner-contenido">
+                <span class="etiqueta">TU SIGUIENTE PASO</span>
 
-            <p>
-                Consulta sugerencias personalizadas que pueden ayudarte
-                a reforzar los temas y habilidades evaluados y continuar
-                avanzando en tu aprendizaje.
-            </p>
+                <h1>Mis recomendaciones</h1>
 
-            {% if recomendaciones %}
-                <div class="contador-recomendaciones">
-                    <span class="contador-numero">
-                        {{ recomendaciones|length }}
-                    </span>
-                    <span>
-                        recomendación{{ recomendaciones|length|pluralize:"es" }}
-                        disponible{{ recomendaciones|length|pluralize:"s" }}
-                    </span>
-                </div>
-            {% endif %}
+                <p>
+                    Consulta sugerencias personalizadas para reforzar
+                    tus conocimientos, trabajar en tus áreas de mejora
+                    y continuar avanzando en tu aprendizaje.
+                </p>
+
+                {% if recomendaciones %}
+                    <div class="contador-recomendaciones">
+                        <span class="contador-numero">
+                            {{ recomendaciones|length }}
+                        </span>
+                        <span>
+                            recomendación{{ recomendaciones|length|pluralize:"es" }}
+                            disponible{{ recomendaciones|length|pluralize:"s" }}
+                        </span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="banner-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l2.2 5.1L20 10l-5.8 1.9L12 17l-2.2-5.1L4 10l5.8-1.9L12 3z"/>
+                    <path d="M19 16l1.1 2.3L22 19l-1.9.7L19 22l-.9-2.3L16 19l2.1-.7L19 16z"/>
+                </svg>
+            </div>
+
         </section>
 
         {% if recomendaciones %}
 
+            <!-- LISTADO -->
             <section class="seccion-lista-recomendaciones">
+
                 <div class="titulo-seccion-recomendaciones">
                     <div>
+                        <span class="subtitulo-seccion">APOYO ACADÉMICO</span>
                         <h2>Recomendaciones para ti</h2>
-                        <p>Revisa cada sugerencia y trabaja en tus áreas de mejora.</p>
+                        <p>
+                            Revisa cada sugerencia y trabaja en tus áreas de mejora.
+                        </p>
                     </div>
                 </div>
 
                 <div class="rejilla-recomendaciones">
 
                     {% for recomendacion in recomendaciones %}
+
                         <article class="tarjeta-recomendacion">
 
+                            <!-- CABECERA -->
                             <div class="recomendacion-cabecera">
+
                                 <span class="icono-recomendacion" aria-hidden="true">
+
                                     {% if recomendacion.get_tipo_display == "Tema" %}
-                                        📘
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.7"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/>
+                                            <path d="M5 4.5v17"/>
+                                            <path d="M9 7h7M9 11h7"/>
+                                        </svg>
+
                                     {% elif recomendacion.get_tipo_display == "Habilidad" %}
-                                        🎯
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.7"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="9"/>
+                                            <circle cx="12" cy="12" r="5"/>
+                                            <circle cx="12" cy="12" r="1.5"/>
+                                        </svg>
+
                                     {% else %}
-                                        💡
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.7"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M9 18h6"/>
+                                            <path d="M10 22h4"/>
+                                            <path d="M8.5 14.5a7 7 0 1 1 7 0c-.8.6-1.2 1.4-1.3 2.5h-4.4c-.1-1.1-.5-1.9-1.3-2.5z"/>
+                                        </svg>
                                     {% endif %}
+
                                 </span>
 
                                 <span class="prioridad-recomendacion
@@ -88,9 +132,13 @@
                                     {% endif %}">
                                     Prioridad: {{ recomendacion.get_prioridad_display }}
                                 </span>
+
                             </div>
 
-                            <h2>{{ recomendacion.titulo }}</h2>
+                            <!-- INFORMACIÓN PRINCIPAL -->
+                            <h2 class="titulo-recomendacion">
+                                {{ recomendacion.titulo }}
+                            </h2>
 
                             <div class="datos-recomendacion">
                                 <span class="tipo-recomendacion">
@@ -102,6 +150,7 @@
                                 {{ recomendacion.descripcion }}
                             </p>
 
+                            <!-- RESULTADO -->
                             {% if recomendacion.porcentaje_referencia != None %}
                                 <div class="referencia-recomendacion">
                                     <span>Resultado de referencia</span>
@@ -111,11 +160,20 @@
                                 </div>
                             {% endif %}
 
+                            <!-- DATOS RELACIONADOS -->
                             <div class="detalles-recomendacion">
 
                                 <div class="detalle-recomendacion">
-                                    <span class="detalle-icono" aria-hidden="true">📝</span>
-                                    <div>
+                                    <span class="detalle-icono" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.7"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="4" y="3" width="16" height="18" rx="2"/>
+                                            <path d="M8 7h8M8 11h8M8 15h5"/>
+                                        </svg>
+                                    </span>
+
+                                    <div class="detalle-contenido">
                                         <span class="detalle-etiqueta">Evaluación</span>
                                         <strong>
                                             {{ recomendacion.intento.evaluacion.titulo }}
@@ -125,20 +183,44 @@
 
                                 {% if recomendacion.tema %}
                                     <div class="detalle-recomendacion">
-                                        <span class="detalle-icono" aria-hidden="true">📚</span>
-                                        <div>
-                                            <span class="detalle-etiqueta">Tema relacionado</span>
-                                            <strong>{{ recomendacion.tema.nombre }}</strong>
+                                        <span class="detalle-icono" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                 stroke="currentColor" stroke-width="1.7"
+                                                 stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22.5z"/>
+                                                <path d="M4 5.5v17M8 7h8M8 11h8"/>
+                                            </svg>
+                                        </span>
+
+                                        <div class="detalle-contenido">
+                                            <span class="detalle-etiqueta">
+                                                Tema relacionado
+                                            </span>
+                                            <strong>
+                                                {{ recomendacion.tema.nombre }}
+                                            </strong>
                                         </div>
                                     </div>
                                 {% endif %}
 
                                 {% if recomendacion.habilidad %}
                                     <div class="detalle-recomendacion">
-                                        <span class="detalle-icono" aria-hidden="true">🎯</span>
-                                        <div>
-                                            <span class="detalle-etiqueta">Habilidad relacionada</span>
-                                            <strong>{{ recomendacion.habilidad.nombre }}</strong>
+                                        <span class="detalle-icono" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                 stroke="currentColor" stroke-width="1.7"
+                                                 stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <path d="M12 7v5l3 2"/>
+                                            </svg>
+                                        </span>
+
+                                        <div class="detalle-contenido">
+                                            <span class="detalle-etiqueta">
+                                                Habilidad relacionada
+                                            </span>
+                                            <strong>
+                                                {{ recomendacion.habilidad.nombre }}
+                                            </strong>
                                         </div>
                                     </div>
                                 {% endif %}
@@ -146,44 +228,81 @@
                             </div>
 
                         </article>
+
                     {% endfor %}
 
                 </div>
+
             </section>
 
         {% else %}
 
+            <!-- ESTADO VACÍO -->
             <section class="estado-vacio-recomendaciones">
-                <div class="vacio-icono" aria-hidden="true">💡</div>
+
+                <span class="vacio-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h6"/>
+                        <path d="M10 22h4"/>
+                        <path d="M8.5 14.5a7 7 0 1 1 7 0c-.8.6-1.2 1.4-1.3 2.5h-4.4c-.1-1.1-.5-1.9-1.3-2.5z"/>
+                    </svg>
+                </span>
+
+                <span class="subtitulo-seccion">APOYO ACADÉMICO</span>
+
                 <h2>Aún no tienes recomendaciones</h2>
+
                 <p>
                     Completa una evaluación para obtener sugerencias
                     basadas en tus resultados y descubrir qué temas
                     o habilidades puedes reforzar.
                 </p>
-                <a href="{% url 'evaluaciones:lista' %}" class="boton boton-principal">
+
+                <a href="{% url 'evaluaciones:lista' %}"
+                   class="boton boton-principal">
                     Ver evaluaciones
                 </a>
+
             </section>
 
         {% endif %}
 
+        <!-- ACCIONES INFERIORES -->
         <section class="acciones-recomendaciones">
-            <a href="{% url 'evaluaciones:lista' %}" class="boton boton-principal">
-                Realizar una evaluación
+
+            <div class="acciones-texto">
+                <h2>Continúa avanzando</h2>
+                <p>
+                    Consulta tus resultados o realiza una nueva evaluación.
+                </p>
+            </div>
+
+            <div class="acciones-enlaces">
+
+                <a href="{% url 'evaluaciones:lista' %}"
+                   class="boton boton-principal">
+                    Realizar una evaluación
+                </a>
+
+                <a href="{% url 'resultados:lista' %}"
+                   class="boton boton-secundario">
+                    Consultar mis resultados
+                </a>
+
+            </div>
+
+            <a href="{% url 'inicio' %}"
+               class="enlace-inicio-recomendaciones">
+                Volver al inicio
             </a>
 
-            <a href="{% url 'resultados:lista' %}" class="boton boton-secundario">
-                Consultar mis resultados
-            </a>
-
-            <a href="{% url 'inicio' %}" class="enlace-inicio-recomendaciones">
-                ← Volver al inicio
-            </a>
         </section>
 
     </main>
 
+    <!-- PIE DE PÁGINA -->
     <footer class="pie-pagina">
         <div class="pie-contenido">
             <span>PA · Plataforma de Aprendizaje</span>

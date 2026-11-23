@@ -5,12 +5,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Detalle de resultados | Plataforma de Aprendizaje</title>
+
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/detalle_resultados.css' %}">
 </head>
 
 <body class="pagina-detalle-resultados">
 
+    <!-- ENCABEZADO -->
     <header class="encabezado">
         <a href="{% url 'inicio' %}" class="marca">
             <span class="marca-icono">PA</span>
@@ -25,22 +29,33 @@
 
     <main class="contenedor-detalle-resultados">
 
+        <!-- RESUMEN GENERAL -->
         <section class="banner-detalle-resultados">
-            <span class="etiqueta-resultados">Análisis de desempeño</span>
 
-            <h1>Detalle de resultados</h1>
+            <div class="contenido-banner-detalle">
 
-            <p class="nombre-evaluacion">
-                {{ intento.evaluacion.titulo }}
-            </p>
+                <span class="etiqueta-resultados">
+                    ANÁLISIS DE DESEMPEÑO
+                </span>
 
-            <p class="materia-evaluacion">
-                <span>Materia:</span>
-                {{ intento.evaluacion.materia.nombre }}
-            </p>
+                <h1>Detalle de resultados</h1>
 
-            <div class="calificacion-principal">
-                <span class="calificacion-etiqueta">Calificación general</span>
+                <p class="nombre-evaluacion">
+                    {{ intento.evaluacion.titulo }}
+                </p>
+
+                <div class="materia-evaluacion">
+                    <span>Materia</span>
+                    <strong>{{ intento.evaluacion.materia.nombre }}</strong>
+                </div>
+
+            </div>
+
+            <div class="resumen-calificacion">
+
+                <span class="calificacion-etiqueta">
+                    Calificación general
+                </span>
 
                 <strong class="calificacion-numero">
                     {{ intento.porcentaje }}%
@@ -56,24 +71,43 @@
                 <span class="calificacion-ayuda">
                     Resultado de tu evaluación
                 </span>
+
             </div>
+
         </section>
 
         <!-- RESULTADO POR MATERIA -->
         <section class="seccion-detalle-resultados">
+
             <div class="encabezado-seccion-resultados">
-                <span class="icono-seccion-resultados">📘</span>
+
+                <span class="icono-seccion-resultados" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/>
+                        <path d="M5 4.5v17"/>
+                        <path d="M9 7h7M9 11h7"/>
+                    </svg>
+                </span>
+
                 <div>
                     <h2>Resultado por materia</h2>
                     <p>Consulta tu desempeño general en la materia.</p>
                 </div>
+
             </div>
 
             {% if resultado_materia %}
+
                 <article class="tarjeta-resultado-materia">
 
                     <div class="resultado-titulo-fila">
-                        <h3>{{ resultado_materia.materia.nombre }}</h3>
+                        <div>
+                            <span class="etiqueta-tipo-detalle">MATERIA</span>
+                            <h3>{{ resultado_materia.materia.nombre }}</h3>
+                        </div>
+
                         <strong class="porcentaje-resultado">
                             {{ resultado_materia.porcentaje }}%
                         </strong>
@@ -95,29 +129,57 @@
                     </div>
 
                 </article>
+
             {% else %}
+
                 <div class="aviso-sin-resultados">
-                    <span>ℹ️</span>
+                    <span class="icono-aviso-resultados" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v5M12 8h.01"/>
+                        </svg>
+                    </span>
+
                     <p>
                         Este intento todavía no tiene resultados por materia
                         generados.
                     </p>
                 </div>
+
             {% endif %}
+
         </section>
 
         <!-- RESULTADOS POR TEMA -->
         <section class="seccion-detalle-resultados">
+
             <div class="encabezado-seccion-resultados">
-                <span class="icono-seccion-resultados">📚</span>
+
+                <span class="icono-seccion-resultados" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/>
+                        <path d="M5 4.5v17"/>
+                        <path d="M9 7h7M9 11h7M9 15h5"/>
+                    </svg>
+                </span>
+
                 <div>
                     <h2>Resultados por tema</h2>
-                    <p>Identifica los temas que dominas y los que puedes reforzar.</p>
+                    <p>
+                        Identifica los temas que dominas y los que puedes reforzar.
+                    </p>
                 </div>
+
             </div>
 
             <div class="rejilla-detalle-resultados">
+
                 {% for resultado in resultados_temas %}
+
                     <article class="tarjeta-detalle-resultado">
 
                         <div class="tarjeta-detalle-cabecera">
@@ -125,7 +187,9 @@
                                 {{ forloop.counter|stringformat:"02d" }}
                             </span>
 
-                            <span class="etiqueta-tipo-resultado">Tema</span>
+                            <span class="etiqueta-tipo-resultado">
+                                Tema
+                            </span>
                         </div>
 
                         <h3>{{ resultado.tema.nombre }}</h3>
@@ -143,7 +207,7 @@
                         </div>
 
                         <div class="puntaje-resultado">
-                            <span>Puntaje</span>
+                            <span>Puntaje obtenido</span>
                             <strong>
                                 {{ resultado.puntaje_obtenido }}
                                 de {{ resultado.puntaje_maximo }}
@@ -151,27 +215,47 @@
                         </div>
 
                     </article>
+
                 {% empty %}
+
                     <div class="aviso-sin-resultados aviso-ancho-completo">
-                        <span>📚</span>
                         <p>No hay resultados por tema disponibles.</p>
                     </div>
+
                 {% endfor %}
+
             </div>
+
         </section>
 
         <!-- RESULTADOS POR HABILIDAD -->
         <section class="seccion-detalle-resultados">
+
             <div class="encabezado-seccion-resultados">
-                <span class="icono-seccion-resultados">🎯</span>
+
+                <span class="icono-seccion-resultados" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="5"/>
+                        <circle cx="12" cy="12" r="1.5"/>
+                    </svg>
+                </span>
+
                 <div>
                     <h2>Resultados por habilidad</h2>
-                    <p>Revisa el desempeño de las habilidades evaluadas.</p>
+                    <p>
+                        Revisa el desempeño de las habilidades evaluadas.
+                    </p>
                 </div>
+
             </div>
 
             <div class="rejilla-detalle-resultados">
+
                 {% for resultado in resultados_habilidades %}
+
                     <article class="tarjeta-detalle-resultado">
 
                         <div class="tarjeta-detalle-cabecera">
@@ -179,7 +263,9 @@
                                 {{ forloop.counter|stringformat:"02d" }}
                             </span>
 
-                            <span class="etiqueta-tipo-resultado">Habilidad</span>
+                            <span class="etiqueta-tipo-resultado">
+                                Habilidad
+                            </span>
                         </div>
 
                         <h3>{{ resultado.habilidad.nombre }}</h3>
@@ -197,7 +283,7 @@
                         </div>
 
                         <div class="puntaje-resultado">
-                            <span>Puntaje</span>
+                            <span>Puntaje obtenido</span>
                             <strong>
                                 {{ resultado.puntaje_obtenido }}
                                 de {{ resultado.puntaje_maximo }}
@@ -205,31 +291,53 @@
                         </div>
 
                     </article>
+
                 {% empty %}
+
                     <div class="aviso-sin-resultados aviso-ancho-completo">
-                        <span>🎯</span>
                         <p>No hay resultados por habilidad disponibles.</p>
                     </div>
+
                 {% endfor %}
+
             </div>
+
         </section>
 
+        <!-- ACCIONES -->
         <section class="acciones-detalle-resultados">
-            <a href="{% url 'resultados:lista' %}" class="boton boton-principal">
-                ← Volver a mis resultados
-            </a>
 
-            <a href="{% url 'evaluaciones:lista' %}" class="boton boton-secundario">
-                Ver evaluaciones
-            </a>
+            <div class="texto-acciones-detalle">
+                <h2>Continúa con tu aprendizaje</h2>
+                <p>
+                    Consulta tus resultados o realiza nuevas evaluaciones.
+                </p>
+            </div>
 
-            <a href="{% url 'inicio' %}" class="enlace-inicio-resultados">
+            <div class="botones-acciones-detalle">
+
+                <a href="{% url 'resultados:lista' %}"
+                   class="boton-detalle-secundario">
+                    Mis resultados
+                </a>
+
+                <a href="{% url 'evaluaciones:lista' %}"
+                   class="boton-detalle-principal">
+                    Ver evaluaciones
+                </a>
+
+            </div>
+
+            <a href="{% url 'inicio' %}"
+               class="enlace-inicio-resultados">
                 Volver al inicio
             </a>
+
         </section>
 
     </main>
 
+    <!-- PIE DE PÁGINA -->
     <footer class="pie-pagina">
         <div class="pie-contenido">
             <span>PA · Plataforma de Aprendizaje</span>

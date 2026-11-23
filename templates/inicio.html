@@ -8,15 +8,17 @@
 
     <title>Plataforma de Aprendizaje</title>
 
+    <!-- Estilos generales de la plataforma -->
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
 
 <body>
 
+    <!-- ENCABEZADO -->
     <header class="encabezado">
 
         <a href="{% url 'inicio' %}" class="marca">
-            <span class="marca-icono">PA</span>
+            <span class="marca-iniciales">PAco</span>
             <span>Plataforma de <strong>Aprendizaje</strong></span>
         </a>
 
@@ -50,10 +52,13 @@
 
     </header>
 
+
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="contenedor">
 
         {% if user.is_authenticated %}
 
+            <!-- BIENVENIDA DEL USUARIO -->
             <section class="bienvenida">
 
                 <div class="bienvenida-contenido">
@@ -91,12 +96,10 @@
 
                 </div>
 
-                <div class="bienvenida-icono" aria-hidden="true">
-                    <span>📚</span>
-                </div>
-
             </section>
 
+
+            <!-- OPCIONES DEL USUARIO -->
             <section class="seccion-principal">
 
                 <div class="titulo-seccion">
@@ -106,15 +109,20 @@
                     </div>
                 </div>
 
+
                 <div class="rejilla-tarjetas">
 
                     {% if user.is_superuser or user.rol == "administrador" and user.is_staff %}
 
+                        <!-- OPCIÓN DE ADMINISTRADOR -->
                         <article class="tarjeta">
 
-                            <div class="tarjeta-icono icono-azul" aria-hidden="true">
-                                <span>⚙️</span>
-                            </div>
+                            <span class="icono-tarjeta-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 3.5 19 6v5.2c0 4.3-2.8 7.7-7 9.3-4.2-1.6-7-5-7-9.3V6l7-2.5Z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+                            </span>
 
                             <span class="tarjeta-etiqueta">
                                 ADMINISTRACIÓN
@@ -134,13 +142,18 @@
 
                         </article>
 
+
                     {% elif user.rol == "docente" %}
 
+                        <!-- OPCIÓN DE DOCENTE -->
                         <article class="tarjeta">
 
-                            <div class="tarjeta-icono icono-azul" aria-hidden="true">
-                                <span>📝</span>
-                            </div>
+                            <span class="icono-tarjeta-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5v-11Z"/>
+                                    <path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20M8 7h8M8 10h6"/>
+                                </svg>
+                            </span>
 
                             <span class="tarjeta-etiqueta">
                                 GESTIÓN DOCENTE
@@ -160,13 +173,19 @@
 
                         </article>
 
+
                     {% else %}
+
+                        <!-- OPCIONES DE ESTUDIANTE -->
 
                         <article class="tarjeta">
 
-                            <div class="tarjeta-icono icono-azul" aria-hidden="true">
-                                <span>📝</span>
-                            </div>
+                            <span class="icono-tarjeta-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M7 3.5h8l4 4V20H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/>
+                                    <path d="M15 3.5V8h4M8.5 12h7M8.5 15.5h7"/>
+                                </svg>
+                            </span>
 
                             <span class="tarjeta-etiqueta">
                                 EVALUACIÓN
@@ -186,11 +205,15 @@
 
                         </article>
 
+
                         <article class="tarjeta">
 
-                            <div class="tarjeta-icono icono-verde" aria-hidden="true">
-                                <span>📊</span>
-                            </div>
+                            <span class="icono-tarjeta-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 19.5h16"/>
+                                    <path d="M6.5 16v-5M12 16V5M17.5 16V8"/>
+                                </svg>
+                            </span>
 
                             <span class="tarjeta-etiqueta">
                                 SEGUIMIENTO
@@ -210,11 +233,14 @@
 
                         </article>
 
+
                         <article class="tarjeta">
 
-                            <div class="tarjeta-icono icono-celeste" aria-hidden="true">
-                                <span>💡</span>
-                            </div>
+                            <span class="icono-tarjeta-svg" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m12 3 2.4 5 5.5.8-4 3.9.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.9L9.6 8 12 3Z"/>
+                                </svg>
+                            </span>
 
                             <span class="tarjeta-etiqueta">
                                 MEJORA CONTINUA
@@ -236,11 +262,16 @@
 
                     {% endif %}
 
+
+                    <!-- PERFIL DEL USUARIO -->
                     <article class="tarjeta">
 
-                        <div class="tarjeta-icono icono-morado" aria-hidden="true">
-                            <span>👤</span>
-                        </div>
+                        <span class="icono-tarjeta-svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3.2"/>
+                                <path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>
+                            </svg>
+                        </span>
 
                         <span class="tarjeta-etiqueta">
                             MI CUENTA
@@ -264,13 +295,11 @@
 
             </section>
 
+
+            <!-- CONSEJO PARA ESTUDIANTES -->
             {% if user.rol == "estudiante" %}
 
                 <section class="panel-consejo">
-
-                    <div class="consejo-icono" aria-hidden="true">
-                        🎯
-                    </div>
 
                     <div>
                         <h3>Tu progreso comienza hoy</h3>
@@ -285,6 +314,8 @@
 
             {% endif %}
 
+
+            <!-- CERRAR SESIÓN -->
             <div class="acciones-cuenta">
 
                 <form method="post" action="{% url 'usuarios:cerrar_sesion' %}">
@@ -297,8 +328,11 @@
 
             </div>
 
+
         {% else %}
 
+
+            <!-- PORTADA PÚBLICA -->
             <section class="portada">
 
                 <div class="portada-contenido">
@@ -340,38 +374,10 @@
 
                 </div>
 
-                <div class="portada-visual" aria-hidden="true">
-
-                    <div class="circulo-decorativo"></div>
-
-                    <div class="ilustracion-libro">📚</div>
-
-                    <div class="nota-flotante nota-superior">
-
-                        <span class="nota-icono">✏️</span>
-
-                        <div>
-                            <strong>Aprende</strong>
-                            <small>A tu propio ritmo</small>
-                        </div>
-
-                    </div>
-
-                    <div class="nota-flotante nota-inferior">
-
-                        <span class="nota-icono">🎯</span>
-
-                        <div>
-                            <strong>Alcanza tus metas</strong>
-                            <small>Un paso a la vez</small>
-                        </div>
-
-                    </div>
-
-                </div>
-
             </section>
 
+
+            <!-- BENEFICIOS DE LA PLATAFORMA -->
             <section class="beneficios">
 
                 <div class="titulo-seccion titulo-centrado">
@@ -384,13 +390,18 @@
 
                 </div>
 
+
                 <div class="rejilla-tarjetas">
 
+                    <!-- BENEFICIO 1 -->
                     <article class="tarjeta tarjeta-beneficio">
 
-                        <div class="tarjeta-icono icono-azul" aria-hidden="true">
-                            📝
-                        </div>
+                        <span class="beneficio-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 5.5C4 4.67 4.67 4 5.5 4H19v15H5.5A1.5 1.5 0 0 1 4 17.5v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                                <path d="M4 17.5C4 16.67 4.67 16 5.5 16H19M8 8h7M8 11h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                        </span>
 
                         <h3>Evalúa tus conocimientos</h3>
 
@@ -401,11 +412,16 @@
 
                     </article>
 
+
+                    <!-- BENEFICIO 2 -->
                     <article class="tarjeta tarjeta-beneficio">
 
-                        <div class="tarjeta-icono icono-verde" aria-hidden="true">
-                            📈
-                        </div>
+                        <span class="beneficio-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 19.5h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                <path d="M6.5 16V11M12 16V5M17.5 16V8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
 
                         <h3>Conoce tus avances</h3>
 
@@ -416,11 +432,16 @@
 
                     </article>
 
+
+                    <!-- BENEFICIO 3 -->
                     <article class="tarjeta tarjeta-beneficio">
 
-                        <div class="tarjeta-icono icono-celeste" aria-hidden="true">
-                            💡
-                        </div>
+                        <span class="beneficio-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 3.5 14.2 8l4.9.7-3.55 3.45.84 4.88L12 14.7l-4.39 2.33.84-4.88L4.9 8.7 9.8 8 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                                <path d="m9.5 19 2.5 1.5 2.5-1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
 
                         <h3>Mejora continuamente</h3>
 
@@ -439,6 +460,8 @@
 
     </main>
 
+
+    <!-- PIE DE PÁGINA -->
     <footer class="pie-pagina">
 
         <div class="pie-contenido">

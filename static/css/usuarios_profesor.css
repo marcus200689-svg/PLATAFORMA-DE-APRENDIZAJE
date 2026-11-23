@@ -1,0 +1,514 @@
+
+/* ==========================================
+   PÁGINA DE USUARIOS - EDUPLATFORM
+========================================== */
+
+.pagina-usuarios {
+    background: #f4f7fc;
+}
+
+.usuarios-welcome {
+    margin-bottom: 24px;
+}
+
+/* RESUMEN */
+
+.usuarios-resumen {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e0e6ef;
+    border-radius: 12px;
+}
+
+.usuarios-resumen-icono {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf3fb;
+    color: #3157a4;
+    border-radius: 11px;
+}
+
+.usuarios-resumen-icono svg {
+    width: 25px;
+    height: 25px;
+}
+
+.usuarios-resumen-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.usuarios-resumen-info > span {
+    color: #667085;
+    font-size: 13px;
+}
+
+.usuarios-resumen-info strong {
+    color: #243047;
+    font-size: 27px;
+    line-height: 1.2;
+}
+
+.usuarios-resumen-info small {
+    color: #8792a5;
+    font-size: 11px;
+}
+
+/* CONTENEDOR */
+
+.usuarios-contenedor {
+    padding: 24px;
+}
+
+.usuarios-encabezado-listado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.usuarios-encabezado-listado h2 {
+    margin: 0 0 6px;
+    color: #243047;
+    font-size: 18px;
+}
+
+.usuarios-encabezado-listado p {
+    margin: 0;
+    color: #667085;
+    font-size: 12px;
+}
+
+.usuarios-contador {
+    padding: 8px 12px;
+    color: #3157a4;
+    background: #edf3fb;
+    border-radius: 7px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* FILTROS */
+
+.usuarios-filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.usuarios-busqueda {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.usuarios-busqueda svg {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    width: 17px;
+    height: 17px;
+    color: #8792a5;
+    transform: translateY(-50%);
+}
+
+.usuarios-busqueda input {
+    width: 100%;
+    height: 40px;
+    padding: 0 13px 0 40px;
+    border: 1px solid #e0e6ef;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #243047;
+    font-size: 12px;
+}
+
+.usuarios-busqueda input:focus {
+    border-color: #3157a4;
+    box-shadow: 0 0 0 3px rgba(49, 87, 164, 0.09);
+}
+
+.usuarios-orden {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.usuarios-orden label {
+    color: #667085;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.usuarios-orden select {
+    height: 40px;
+    padding: 0 30px 0 11px;
+    border: 1px solid #e0e6ef;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 12px;
+    outline: none;
+}
+
+.usuarios-boton-buscar {
+    height: 40px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 8px;
+    background: #3157a4;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.usuarios-boton-buscar:hover {
+    background: #244381;
+}
+
+.usuarios-boton-limpiar {
+    color: #667085;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.usuarios-boton-limpiar:hover {
+    color: #3157a4;
+}
+
+/* TABLA */
+
+.usuarios-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.usuarios-tabla {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e0e6ef;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.usuarios-tabla thead th {
+    padding: 13px 14px;
+    background: #f4f7fc;
+    color: #667085;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e0e6ef;
+}
+
+.usuarios-tabla tbody td {
+    padding: 14px;
+    border-bottom: 1px solid #edf0f5;
+    color: #344054;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.usuarios-tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.usuarios-tabla tbody tr:hover {
+    background: #fafbfd;
+}
+
+/* IDENTIDAD */
+
+.usuarios-identidad {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+}
+
+.usuarios-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dce6f3;
+    border-radius: 9px;
+    background: #edf3fb;
+    color: #3157a4;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.usuarios-nombre {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.usuarios-nombre strong {
+    color: #243047;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.usuarios-nombre span {
+    color: #8792a5;
+    font-size: 10px;
+}
+
+.usuarios-texto-secundario {
+    color: #667085;
+}
+
+.usuarios-correo {
+    color: #3157a4;
+}
+
+.usuarios-sin-dato {
+    color: #a0a8b5;
+    font-style: italic;
+}
+
+.usuarios-fecha {
+    color: #667085;
+    white-space: nowrap;
+}
+
+/* ESTADO */
+
+.usuarios-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.usuarios-estado > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.usuarios-activo {
+    color: #18794e;
+    background: #eaf6ef;
+}
+
+.usuarios-activo > span {
+    background: #18794e;
+}
+
+.usuarios-inactivo {
+    color: #946200;
+    background: #fff5df;
+}
+
+.usuarios-inactivo > span {
+    background: #946200;
+}
+
+/* PAGINACIÓN */
+
+.usuarios-paginacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.usuarios-paginacion-info {
+    color: #667085;
+    font-size: 11px;
+}
+
+.usuarios-paginacion-botones {
+    display: flex;
+    gap: 8px;
+}
+
+.usuarios-pagina-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 82px;
+    padding: 9px 12px;
+    border: 1px solid #e0e6ef;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #3157a4;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.usuarios-pagina-boton:hover {
+    background: #f4f7fc;
+}
+
+.usuarios-pagina-boton.deshabilitado {
+    color: #a0a8b5;
+    background: #f8f9fb;
+    cursor: not-allowed;
+}
+
+/* ESTADO VACÍO */
+
+.usuarios-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.usuarios-vacio-icono {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background: #edf3fb;
+    color: #3157a4;
+}
+
+.usuarios-vacio-icono svg {
+    width: 25px;
+    height: 25px;
+}
+
+.usuarios-vacio h3 {
+    margin: 0 0 8px;
+    color: #243047;
+    font-size: 15px;
+}
+
+.usuarios-vacio p {
+    max-width: 390px;
+    margin: 0;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .usuarios-filtros {
+        align-items: stretch;
+    }
+
+    .usuarios-busqueda {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .usuarios-contenedor {
+        padding: 16px;
+    }
+
+    .usuarios-encabezado-listado {
+        align-items: flex-start;
+    }
+
+    .usuarios-orden {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .usuarios-orden select {
+        flex: 1;
+    }
+
+    .usuarios-boton-buscar {
+        flex: 1;
+    }
+
+    .usuarios-paginacion {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+/* =========================================
+   BOTÓN ELIMINAR USUARIO
+========================================= */
+
+.ep-btn-eliminar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #fff1f1;
+    color: #c62828;
+    border: 1px solid #f3c5c5;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.ep-btn-eliminar svg {
+    width: 16px;
+    height: 16px;
+}
+
+.ep-btn-eliminar:hover {
+    background: #c62828;
+    color: #ffffff;
+    border-color: #c62828;
+}
+
+/* Mensajes del sistema */
+
+.usuarios-mensajes {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.usuarios-mensaje {
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.usuarios-mensaje-success {
+    color: #18794e;
+    background: #eaf7ef;
+    border: 1px solid #c5e8d1;
+}
+
+.usuarios-mensaje-error {
+    color: #b42318;
+    background: #fff1f0;
+    border: 1px solid #f3c5c5;
+}

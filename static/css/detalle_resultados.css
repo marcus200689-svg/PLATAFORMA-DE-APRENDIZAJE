@@ -1,0 +1,759 @@
+
+/* =========================================
+   DETALLE DE RESULTADOS
+   Plataforma de Aprendizaje
+========================================= */
+
+.pagina-detalle-resultados {
+    --azul: #244B78;
+    --azul-oscuro: #26384B;
+    --azul-hover: #1D3E64;
+    --azul-suave: #EDF3F9;
+    --fondo: #F5F7FA;
+    --blanco: #FFFFFF;
+    --borde: #DFE6EF;
+    --texto-secundario: #718096;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fondo);
+    color: var(--azul-oscuro);
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.pagina-detalle-resultados .encabezado {
+    width: 100%;
+    min-height: 65px;
+    padding: 0 max(24px, calc((100% - 1080px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+
+.pagina-detalle-resultados .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--azul-oscuro);
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.pagina-detalle-resultados .marca-icono {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: var(--azul);
+    background: var(--azul-suave);
+    border: 1px solid #DCE5EF;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.nav-detalle-resultados {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-detalle-resultados a {
+    color: #49627C;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.nav-detalle-resultados a:hover {
+    color: var(--azul);
+}
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
+.contenedor-detalle-resultados {
+    flex: 1;
+    width: min(100% - 40px, 1080px);
+    margin: 0 auto;
+    padding: 40px 0 55px;
+}
+
+/* =========================================
+   BANNER Y RESUMEN
+========================================= */
+
+.banner-detalle-resultados {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: center;
+    gap: 35px;
+    padding: 36px 40px;
+    margin-bottom: 38px;
+    color: #FFFFFF;
+    background: var(--azul);
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(38, 56, 75, .09);
+}
+
+.contenido-banner-detalle {
+    min-width: 0;
+}
+
+.etiqueta-resultados {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #DCE8F4;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.banner-detalle-resultados h1 {
+    margin: 0 0 15px;
+    color: #FFFFFF;
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -.6px;
+}
+
+.nombre-evaluacion {
+    margin: 0 0 18px;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.materia-evaluacion {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.materia-evaluacion span {
+    color: #DCE8F4;
+    font-size: 11px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.materia-evaluacion strong {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* =========================================
+   TARJETA DE CALIFICACIÓN GENERAL
+========================================= */
+
+.resumen-calificacion {
+    min-width: 0;
+    padding: 23px;
+    background: rgba(255,255,255,.11);
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 12px;
+}
+
+.calificacion-etiqueta {
+    display: block;
+    margin-bottom: 10px;
+    color: #E1EAF3;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.calificacion-numero {
+    display: block;
+    margin-bottom: 17px;
+    color: #FFFFFF;
+    font-size: 43px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.barra-calificacion {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: rgba(255,255,255,.23);
+    border-radius: 20px;
+}
+
+.barra-calificacion-progreso {
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: inherit;
+}
+
+.calificacion-ayuda {
+    display: block;
+    margin-top: 11px;
+    color: #E1EAF3;
+    font-size: 11px;
+}
+
+/* =========================================
+   SECCIONES
+========================================= */
+
+.seccion-detalle-resultados {
+    margin-bottom: 38px;
+}
+
+.encabezado-seccion-resultados {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 19px;
+}
+
+.icono-seccion-resultados {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--azul);
+    background: #EDF2F7;
+    border: 1px solid #DFE7F0;
+    border-radius: 9px;
+}
+
+.icono-seccion-resultados svg {
+    width: 22px;
+    height: 22px;
+}
+
+.encabezado-seccion-resultados h2 {
+    margin: 0 0 5px;
+    color: var(--azul-oscuro);
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.encabezado-seccion-resultados p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESULTADO POR MATERIA
+========================================= */
+
+.tarjeta-resultado-materia {
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(38,56,75,.035);
+}
+
+.resultado-titulo-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.etiqueta-tipo-detalle {
+    display: block;
+    margin-bottom: 6px;
+    color: #8290A0;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .7px;
+}
+
+.resultado-titulo-fila h3 {
+    margin: 0;
+    color: var(--azul-oscuro);
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.porcentaje-resultado {
+    flex-shrink: 0;
+    color: var(--azul);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* =========================================
+   REJILLA DE TEMAS Y HABILIDADES
+========================================= */
+
+.rejilla-detalle-resultados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tarjeta-detalle-resultado {
+    min-width: 0;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(38,56,75,.035);
+    transition: border-color .2s ease,
+                box-shadow .2s ease,
+                transform .2s ease;
+}
+
+.tarjeta-detalle-resultado:hover {
+    transform: translateY(-2px);
+    border-color: #C8D6E5;
+    box-shadow: 0 7px 18px rgba(38,56,75,.06);
+}
+
+/* CABECERA DE TARJETAS */
+
+.tarjeta-detalle-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.numero-resultado {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    color: var(--azul);
+    background: #EDF2F7;
+    border: 1px solid #DFE7F0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.etiqueta-tipo-resultado {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    color: #496681;
+    background: #F0F4F8;
+    border: 1px solid #E1E8F0;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* NOMBRE DE TEMA O HABILIDAD */
+
+.tarjeta-detalle-resultado h3 {
+    min-height: 48px;
+    margin: 0 0 20px;
+    color: var(--azul-oscuro);
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PORCENTAJES Y BARRAS
+========================================= */
+
+.porcentaje-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.porcentaje-fila span {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.porcentaje-fila strong {
+    color: var(--azul);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.barra-detalle {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: #E9EEF4;
+    border-radius: 20px;
+}
+
+.barra-detalle-progreso {
+    height: 100%;
+    background: var(--azul);
+    border-radius: inherit;
+    transition: width .3s ease;
+}
+
+/* =========================================
+   PUNTAJE
+========================================= */
+
+.puntaje-resultado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid #E9EEF4;
+}
+
+.puntaje-resultado span {
+    color: #8290A0;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.puntaje-resultado strong {
+    color: #34465A;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: right;
+}
+
+/* =========================================
+   AVISOS SIN RESULTADOS
+========================================= */
+
+.aviso-sin-resultados {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+.icono-aviso-resultados {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--azul);
+    background: var(--azul-suave);
+    border-radius: 8px;
+}
+
+.icono-aviso-resultados svg {
+    width: 19px;
+    height: 19px;
+}
+
+.aviso-sin-resultados p {
+    margin: 0;
+    color: #64748B;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.aviso-ancho-completo {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   ACCIONES INFERIORES
+========================================= */
+
+.acciones-detalle-resultados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 23px 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+}
+
+.texto-acciones-detalle h2 {
+    margin: 0 0 5px;
+    color: var(--azul-oscuro);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.texto-acciones-detalle p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.botones-acciones-detalle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.boton-detalle-principal,
+.boton-detalle-secundario {
+    min-height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.boton-detalle-principal {
+    color: #FFFFFF;
+    background: var(--azul);
+    border: 1px solid var(--azul);
+}
+
+.boton-detalle-principal:hover {
+    color: #FFFFFF;
+    background: var(--azul-hover);
+    border-color: var(--azul-hover);
+}
+
+.boton-detalle-secundario {
+    color: var(--azul);
+    background: #FFFFFF;
+    border: 1px solid #CCD8E5;
+}
+
+.boton-detalle-secundario:hover {
+    color: var(--azul-hover);
+    background: var(--azul-suave);
+}
+
+.enlace-inicio-resultados {
+    width: 100%;
+    padding-top: 14px;
+    color: #55718D;
+    border-top: 1px solid #E9EEF4;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.enlace-inicio-resultados:hover {
+    color: var(--azul);
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.pagina-detalle-resultados .pie-pagina {
+    width: 100%;
+    margin-top: auto;
+    background: #FFFFFF;
+    border-top: 1px solid var(--borde);
+}
+
+.pagina-detalle-resultados .pie-contenido {
+    width: min(100% - 40px, 1080px);
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 auto;
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.pagina-detalle-resultados .pie-contenido span:last-child {
+    color: #8290A0;
+    font-weight: 400;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .pagina-detalle-resultados .encabezado {
+        padding: 12px 20px;
+    }
+
+    .contenedor-detalle-resultados {
+        width: min(100% - 32px, 680px);
+        padding-top: 30px;
+        padding-bottom: 40px;
+    }
+
+    .banner-detalle-resultados {
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 22px;
+        padding: 28px;
+    }
+
+    .rejilla-detalle-resultados {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .acciones-detalle-resultados {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 580px) {
+
+    .pagina-detalle-resultados .encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        padding: 14px 18px;
+    }
+
+    .nav-detalle-resultados {
+        width: 100%;
+        gap: 20px;
+        padding-top: 11px;
+        border-top: 1px solid #EDF0F4;
+    }
+
+    .nav-detalle-resultados a {
+        font-size: 12px;
+    }
+
+    .contenedor-detalle-resultados {
+        width: calc(100% - 28px);
+        padding-top: 22px;
+        padding-bottom: 32px;
+    }
+
+    .banner-detalle-resultados {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 23px;
+        padding: 25px 21px;
+        margin-bottom: 29px;
+        border-radius: 12px;
+    }
+
+    .banner-detalle-resultados h1 {
+        font-size: 26px;
+    }
+
+    .nombre-evaluacion {
+        font-size: 15px;
+    }
+
+    .resumen-calificacion {
+        padding: 19px;
+    }
+
+    .calificacion-numero {
+        font-size: 37px;
+    }
+
+    .encabezado-seccion-resultados h2 {
+        font-size: 18px;
+    }
+
+    .tarjeta-resultado-materia {
+        padding: 19px;
+    }
+
+    .tarjeta-detalle-resultado {
+        padding: 19px;
+    }
+
+    .acciones-detalle-resultados {
+        padding: 19px;
+    }
+
+    .botones-acciones-detalle {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .botones-acciones-detalle a {
+        width: 100%;
+    }
+
+    .pagina-detalle-resultados .pie-contenido {
+        width: calc(100% - 32px);
+        min-height: 65px;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        padding: 12px 0;
+    }
+
+}
+
+/* =========================================
+   PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .banner-detalle-resultados {
+        padding: 22px 17px;
+    }
+
+    .banner-detalle-resultados h1 {
+        font-size: 23px;
+    }
+
+    .resultado-titulo-fila {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .porcentaje-resultado {
+        font-size: 23px;
+    }
+
+    .tarjeta-detalle-resultado {
+        padding: 16px;
+    }
+
+    .puntaje-resultado {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+}

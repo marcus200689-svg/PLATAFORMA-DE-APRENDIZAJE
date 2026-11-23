@@ -9,6 +9,7 @@
     <title>{{ evaluacion.titulo }} | Plataforma de Aprendizaje</title>
 
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/resolver_evaluacion.css' %}">
 </head>
 
 <body class="pagina-resolver-evaluacion">
@@ -20,12 +21,16 @@
         </a>
 
         <a href="{% url 'evaluaciones:lista' %}" class="enlace-volver">
-            ← Evaluaciones
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            Evaluaciones
         </a>
     </header>
 
     <main class="contenedor contenedor-resolver">
 
+        <!-- INFORMACIÓN DE LA EVALUACIÓN -->
         <section class="resolver-banner">
             <div class="resolver-banner-texto">
                 <span class="etiqueta">EVALUACIÓN ACADÉMICA</span>
@@ -33,37 +38,58 @@
                 <h1>{{ evaluacion.titulo }}</h1>
 
                 <p class="resolver-materia">
-                    <span aria-hidden="true">📘</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+                        <path d="M4 5.5v16M8 7h8M8 11h8"/>
+                    </svg>
+
                     <strong>Materia:</strong>
                     {{ evaluacion.materia.nombre }}
                 </p>
             </div>
 
             <div class="resolver-banner-icono" aria-hidden="true">
-                📝
+                <svg viewBox="0 0 64 64" fill="none">
+                    <rect x="14" y="9" width="36" height="46" rx="5"/>
+                    <path d="M25 9.5V7h14v2.5"/>
+                    <path d="M23 23h18M23 32h18M23 41h10"/>
+                    <path d="m37 42 3 3 7-8"/>
+                </svg>
             </div>
         </section>
 
+        <!-- MENSAJES -->
         {% if messages %}
             <div class="mensajes-resolver" aria-live="polite">
                 {% for message in messages %}
                     <div class="mensaje-resolver mensaje-{{ message.tags|default:'info' }}">
-                        <span aria-hidden="true">ℹ️</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v5M12 8h.01"/>
+                        </svg>
                         <p>{{ message }}</p>
                     </div>
                 {% endfor %}
             </div>
         {% endif %}
 
+        <!-- INSTRUCCIONES -->
         <section class="instrucciones-evaluacion">
-            <span class="instrucciones-icono" aria-hidden="true">💡</span>
+            <div class="instrucciones-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 11v5M12 8h.01"/>
+                </svg>
+            </div>
 
-            <div>
+            <div class="instrucciones-contenido">
                 <h2>Antes de comenzar</h2>
+
                 <p>
                     Lee cada pregunta con atención y selecciona la opción
                     que consideres correcta.
                 </p>
+
                 <p class="nota-provisional">
                     Algunas preguntas pueden ser provisionales mientras
                     se preparan las preguntas definitivas del proyecto.
@@ -71,6 +97,7 @@
             </div>
         </section>
 
+        <!-- PREGUNTAS -->
         <section class="seccion-preguntas">
 
             <div class="encabezado-preguntas">
@@ -114,7 +141,10 @@
 
                             {% if pregunta.es_provisional %}
                                 <div class="aviso-provisional">
-                                    <span aria-hidden="true">ℹ️</span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M12 11v5M12 8h.01"/>
+                                    </svg>
                                     Pregunta provisional
                                 </div>
                             {% endif %}
@@ -128,13 +158,18 @@
                                             value="{{ opcion.id }}"
                                         >
 
+                                        <span class="opcion-indicador"></span>
+
                                         <span class="opcion-texto">
                                             {{ opcion.texto }}
                                         </span>
                                     </label>
                                 {% empty %}
                                     <div class="sin-opciones">
-                                        <span aria-hidden="true">⚠️</span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 3 2.8 20h18.4L12 3z"/>
+                                            <path d="M12 9v5M12 17h.01"/>
+                                        </svg>
                                         Esta pregunta todavía no tiene opciones.
                                     </div>
                                 {% endfor %}
@@ -143,16 +178,27 @@
                         </fieldset>
                     {% endfor %}
 
+                    <!-- ENVÍO DE RESPUESTAS -->
                     <div class="acciones-respuestas">
-                        <p class="nota-envio">
-                            Cuando hayas terminado, envía tus respuestas
-                            para que puedan ser calificadas.
-                        </p>
+                        <div class="nota-envio">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3 3 7v5c0 5 3.8 8 9 9 5.2-1 9-4 9-9V7l-9-4z"/>
+                                <path d="m8.5 12 2.2 2.2 4.8-4.8"/>
+                            </svg>
+
+                            <p>
+                                Cuando hayas terminado, envía tus respuestas
+                                para que puedan ser calificadas.
+                            </p>
+                        </div>
 
                         <button type="submit"
                                 class="boton boton-principal boton-enviar-respuestas">
                             Enviar respuestas y calificar
-                            <span aria-hidden="true">→</span>
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"/>
+                            </svg>
                         </button>
                     </div>
 
@@ -162,7 +208,10 @@
 
                 <div class="estado-vacio-preguntas">
                     <div class="vacio-preguntas-icono" aria-hidden="true">
-                        📋
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="11" y="7" width="26" height="34" rx="4"/>
+                            <path d="M19 7V5h10v2M18 18h12M18 25h12M18 32h7"/>
+                        </svg>
                     </div>
 
                     <h3>Esta evaluación no tiene preguntas activas</h3>
@@ -185,7 +234,10 @@
         <div class="acciones-volver-evaluacion">
             <a href="{% url 'evaluaciones:lista' %}"
                class="boton boton-secundario">
-                ← Volver a evaluaciones
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+                Volver a evaluaciones
             </a>
         </div>
 

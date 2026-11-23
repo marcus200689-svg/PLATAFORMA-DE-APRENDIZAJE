@@ -1,0 +1,529 @@
+
+/* =========================================
+   HABILIDADES ACADEMICAS
+   Plataforma de Aprendizaje
+========================================= */
+
+.pagina-habilidades {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F5F7FA;
+    color: #26384B;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.pagina-habilidades .encabezado-habilidades {
+    width: 100%;
+    min-height: 70px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DFE6EF;
+}
+
+.pagina-habilidades .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #26384B;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.pagina-habilidades .marca-icono {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #244B78;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagina-habilidades .navegacion-habilidades {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.pagina-habilidades .enlace-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.pagina-habilidades .enlace-volver:hover {
+    color: #244B78;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.pagina-habilidades .contenedor-habilidades {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 38px 25px 45px;
+    flex: 1;
+}
+
+/* =========================================
+   BANNER
+========================================= */
+
+.pagina-habilidades .habilidades-banner {
+    min-height: 190px;
+    padding: 35px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #244B78;
+    color: #FFFFFF;
+}
+
+.pagina-habilidades .habilidades-banner-texto {
+    max-width: 590px;
+}
+
+.pagina-habilidades .habilidades-banner .etiqueta {
+    display: block;
+    margin-bottom: 10px;
+    color: #C8D9EB;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.pagina-habilidades .habilidades-banner h1 {
+    margin: 0 0 10px;
+    color: #FFFFFF;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.pagina-habilidades .habilidades-banner p {
+    max-width: 540px;
+    margin: 0;
+    color: #E0E9F3;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pagina-habilidades .habilidades-banner-icono {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pagina-habilidades .habilidades-banner-icono svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   SECCION DE HABILIDADES
+========================================= */
+
+.pagina-habilidades .seccion-habilidades {
+    margin-top: 38px;
+}
+
+.pagina-habilidades .titulo-seccion {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pagina-habilidades .titulo-seccion h2 {
+    margin: 0 0 6px;
+    color: #26384B;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.pagina-habilidades .titulo-seccion p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+}
+
+.pagina-habilidades .contador-habilidades {
+    padding: 7px 12px;
+    border: 1px solid #DCE5EF;
+    border-radius: 20px;
+    background: #FFFFFF;
+    color: #52749A;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================================
+   REJILLA
+========================================= */
+
+.pagina-habilidades .rejilla-habilidades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+.pagina-habilidades .tarjeta-habilidad {
+    min-width: 0;
+    min-height: 130px;
+    padding: 23px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border: 1px solid #E0E6EE;
+    border-radius: 10px;
+    background: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(38, 56, 75, 0.025);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+.pagina-habilidades .tarjeta-habilidad:hover {
+    border-color: #C5D3E2;
+    box-shadow: 0 7px 20px rgba(38, 56, 75, 0.06);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   IDENTIFICADOR DE HABILIDAD
+========================================= */
+
+.pagina-habilidades .habilidad-icono {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #EDF3F9;
+    color: #315D8B;
+}
+
+.pagina-habilidades .habilidad-icono span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+.pagina-habilidades .habilidad-contenido {
+    min-width: 0;
+    flex: 1;
+}
+
+.pagina-habilidades .habilidad-etiqueta {
+    display: block;
+    margin-bottom: 7px;
+    color: #7890AA;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+}
+
+.pagina-habilidades .habilidad-contenido h3 {
+    margin: 0 0 8px;
+    color: #26384B;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.pagina-habilidades .habilidad-contenido p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   ESTADO VACIO
+========================================= */
+
+.pagina-habilidades .estado-vacio-habilidades {
+    max-width: 650px;
+    margin: 10px auto 0;
+    padding: 42px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #E0E6EE;
+    border-radius: 11px;
+    background: #FFFFFF;
+}
+
+.pagina-habilidades .vacio-habilidades-icono {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #EDF3F9;
+    color: #315D8B;
+}
+
+.pagina-habilidades .vacio-habilidades-icono svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-habilidades .estado-vacio-habilidades h3 {
+    margin: 0 0 9px;
+    color: #26384B;
+    font-size: 17px;
+}
+
+.pagina-habilidades .estado-vacio-habilidades > p {
+    max-width: 420px;
+    margin: 0 0 22px;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.pagina-habilidades .boton-explorar-habilidades {
+    min-height: 36px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #244B78;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.pagina-habilidades .boton-explorar-habilidades:hover {
+    background: #1D3E64;
+}
+
+/* =========================================
+   ACCIONES
+========================================= */
+
+.pagina-habilidades .acciones-habilidades {
+    margin-top: 28px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.pagina-habilidades .boton-volver-habilidades {
+    min-height: 38px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #D5DFE9;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #315D8B;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pagina-habilidades .boton-volver-habilidades:hover {
+    background: #EDF3F9;
+    border-color: #B8C9DC;
+}
+
+/* =========================================
+   TAMAÑO DE ICONOS SVG
+========================================= */
+
+.pagina-habilidades .enlace-volver svg,
+.pagina-habilidades .boton-volver-habilidades svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   PIE DE PAGINA
+========================================= */
+
+.pagina-habilidades .pie-habilidades {
+    width: 100%;
+    padding: 17px 25px;
+    background: #FFFFFF;
+    border-top: 1px solid #DFE6EF;
+}
+
+.pagina-habilidades .pie-contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pagina-habilidades .pie-contenido span {
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pagina-habilidades .pie-contenido p {
+    margin: 0;
+    color: #929DAB;
+    font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .pagina-habilidades .contenedor-habilidades {
+        padding: 25px 18px 35px;
+    }
+
+    .pagina-habilidades .habilidades-banner {
+        padding: 28px 25px;
+    }
+
+    .pagina-habilidades .habilidades-banner h1 {
+        font-size: 25px;
+    }
+
+    .pagina-habilidades .rejilla-habilidades {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .pagina-habilidades .encabezado-habilidades {
+        min-height: 65px;
+        padding: 0 15px;
+    }
+
+    .pagina-habilidades .marca {
+        font-size: 11px;
+        gap: 7px;
+    }
+
+    .pagina-habilidades .marca-icono {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pagina-habilidades .navegacion-habilidades {
+        gap: 12px;
+    }
+
+    .pagina-habilidades .enlace-volver {
+        font-size: 10px;
+    }
+
+    .pagina-habilidades .habilidades-banner {
+        min-height: 165px;
+        padding: 23px 19px;
+    }
+
+    .pagina-habilidades .habilidades-banner h1 {
+        font-size: 22px;
+    }
+
+    .pagina-habilidades .habilidades-banner p {
+        font-size: 11px;
+    }
+
+    .pagina-habilidades .habilidades-banner-icono {
+        width: 43px;
+        height: 43px;
+    }
+
+    .pagina-habilidades .habilidades-banner-icono svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .pagina-habilidades .titulo-seccion h2 {
+        font-size: 17px;
+    }
+
+    .pagina-habilidades .tarjeta-habilidad {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .pagina-habilidades .estado-vacio-habilidades {
+        padding: 32px 18px;
+    }
+
+    .pagina-habilidades .pie-contenido {
+        flex-direction: column;
+        text-align: center;
+        gap: 7px;
+    }
+
+    .pagina-habilidades .acciones-habilidades {
+        justify-content: center;
+    }
+}

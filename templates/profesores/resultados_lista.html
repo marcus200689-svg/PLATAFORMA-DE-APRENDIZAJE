@@ -5,10 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{{ titulo_pagina }} | EduPlatform</title>
+
     <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=6">
+    <link rel="stylesheet" href="{% static 'css/resultados_academicos.css' %}?v=1">
 </head>
-<body>
+
+<body class="pagina-resultados-academicos">
 
 <div class="ep-dashboard">
 
@@ -29,7 +33,7 @@
             </div>
         </header>
 
-        <section class="ep-welcome">
+        <section class="ep-welcome resultados-welcome">
             <div>
                 <span class="ep-section-label">RESULTADOS ACADÉMICOS</span>
                 <h1>{{ titulo_pagina }}</h1>
@@ -40,10 +44,20 @@
             </div>
         </section>
 
-        <section class="q-card">
+        <section class="q-card resultados-card">
 
             <div class="q-card-heading">
-                <div class="q-heading-icon">01</div>
+                <div class="q-heading-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 19V5M4 19h16"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                        <path d="m7 15 4-4 3 2 5-6"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
                 <div>
                     <h2>Desempeño de los estudiantes</h2>
                     <p>
@@ -61,7 +75,12 @@
                         <article class="ep-result-card">
 
                             <div class="ep-result-header">
-                                <div>
+
+                                <div class="ep-result-title">
+                                    <span class="ep-result-index">
+                                        RESULTADO {{ forloop.counter|stringformat:"02d" }}
+                                    </span>
+
                                     <h3>
                                         {% if tipo_resultado == "materia" %}
                                             {{ resultado.materia.nombre }}
@@ -83,50 +102,72 @@
                                     </span>
                                 </div>
 
-                                <span class="ep-result-percentage">
-                                    {{ resultado.porcentaje|floatformat:1 }}%
-                                </span>
+                                <div class="ep-result-score">
+                                    <span class="ep-score-label">Calificación</span>
+                                    <span class="ep-result-percentage">
+                                        {{ resultado.porcentaje|floatformat:1 }}%
+                                    </span>
+                                </div>
+
                             </div>
 
                             {% if tipo_resultado == "tema" %}
                                 <p class="ep-result-description">
-                                    Materia: {{ resultado.tema.materia.nombre }}
+                                    <strong>Materia:</strong>
+                                    {{ resultado.tema.materia.nombre }}
                                 </p>
                             {% endif %}
 
-                            <div class="ep-result-progress">
+                            <div class="ep-result-progress"
+                                 role="progressbar"
+                                 aria-label="Porcentaje de resultado"
+                                 aria-valuenow="{{ resultado.porcentaje|floatformat:0 }}"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+
                                 <div
                                     class="ep-result-progress-fill"
                                     style="width: {{ resultado.porcentaje }}%;"
                                 ></div>
+
                             </div>
 
                             <div class="ep-result-details">
 
-                                <span>
-                                    <strong>Estudiante:</strong>
-                                    {{ resultado.intento.estudiante.get_full_name|default:resultado.intento.estudiante.username }}
-                                </span>
+                                <div class="ep-detail-item">
+                                    <span class="ep-detail-label">Estudiante</span>
+                                    <span class="ep-detail-value">
+                                        {{ resultado.intento.estudiante.get_full_name|default:resultado.intento.estudiante.username }}
+                                    </span>
+                                </div>
 
-                                <span>
-                                    <strong>Evaluación:</strong>
-                                    {{ resultado.intento.evaluacion.titulo }}
-                                </span>
+                                <div class="ep-detail-item">
+                                    <span class="ep-detail-label">Evaluación</span>
+                                    <span class="ep-detail-value">
+                                        {{ resultado.intento.evaluacion.titulo }}
+                                    </span>
+                                </div>
 
-                                <span>
-                                    <strong>Puntaje obtenido:</strong>
-                                    {{ resultado.puntaje_obtenido }}
-                                </span>
+                                <div class="ep-detail-item">
+                                    <span class="ep-detail-label">Puntaje obtenido</span>
+                                    <span class="ep-detail-value">
+                                        {{ resultado.puntaje_obtenido }}
+                                    </span>
+                                </div>
 
-                                <span>
-                                    <strong>Puntaje máximo:</strong>
-                                    {{ resultado.puntaje_maximo }}
-                                </span>
+                                <div class="ep-detail-item">
+                                    <span class="ep-detail-label">Puntaje máximo</span>
+                                    <span class="ep-detail-value">
+                                        {{ resultado.puntaje_maximo }}
+                                    </span>
+                                </div>
 
-                                <span>
-                                    <strong>Fecha:</strong>
-                                    {{ resultado.fecha_calculo|date:"d/m/Y H:i" }}
-                                </span>
+                                <div class="ep-detail-item ep-detail-date">
+                                    <span class="ep-detail-label">Fecha de evaluación</span>
+                                    <span class="ep-detail-value">
+                                        {{ resultado.fecha_calculo|date:"d/m/Y H:i" }}
+                                    </span>
+                                </div>
 
                             </div>
 
@@ -138,13 +179,27 @@
 
             {% else %}
 
-                <div class="ep-empty">
+                <div class="ep-empty resultados-empty">
+
+                    <div class="resultados-empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 19V5M4 19h16"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round"/>
+                            <path d="M8 15v-3m4 3V8m4 7v-5"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
                     <h3>No hay resultados disponibles</h3>
+
                     <p>
                         Cuando tus estudiantes finalicen tus evaluaciones
                         y se calculen sus resultados, podrás consultarlos
                         en esta sección.
                     </p>
+
                 </div>
 
             {% endif %}

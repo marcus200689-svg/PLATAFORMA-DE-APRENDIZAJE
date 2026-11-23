@@ -1,0 +1,210 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inicio | Plataforma de Aprendizaje</title>
+
+    <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/inicio_profesor.css' %}?v=1">
+</head>
+
+<body class="pagina-inicio-profesor">
+
+<div class="ep-dashboard">
+
+    {% include "profesores/partials/menu_lateral.html" %}
+
+    <main class="ep-main">
+
+        <!-- ENCABEZADO SUPERIOR -->
+        <header class="ep-header">
+
+            <div class="ep-breadcrumb">
+                Plataforma / Profesor / Inicio
+            </div>
+
+            <div class="ep-header-profile">
+                <div class="ep-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <span>{{ request.user.username }}</span>
+            </div>
+
+        </header>
+
+        <!-- BIENVENIDA -->
+        <section class="ep-welcome ip-welcome">
+
+            <div>
+                <span class="ep-section-label">GESTIÓN ACADÉMICA</span>
+
+                <h1>Inicio</h1>
+
+                <p>
+                    Consulta las evaluaciones registradas en la plataforma
+                    y conoce qué docente estuvo a cargo de su creación.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- MENSAJES -->
+        {% if messages %}
+            <div class="ip-messages">
+                {% for message in messages %}
+                    <div class="ep-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- CONTENIDO -->
+        <section class="ep-content-card ip-evaluations-card">
+
+            <div class="ep-card-heading ip-card-heading">
+
+                <div>
+                    <span class="ip-card-label">REGISTRO ACADÉMICO</span>
+                    <h2>Todas las evaluaciones</h2>
+
+                    <p>
+                        Listado general de evaluaciones y docentes responsables.
+                    </p>
+                </div>
+
+                <div class="ip-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                        <path d="M14 3v5h5"/>
+                        <path d="M9 13h6M9 17h6"/>
+                    </svg>
+                </div>
+
+            </div>
+
+            {% if todas_evaluaciones %}
+
+                <div class="ip-table-summary">
+                    <span>Evaluaciones disponibles</span>
+                    <span class="ip-total-count">
+                        {{ todas_evaluaciones|length }}
+                    </span>
+                </div>
+
+                <div class="ep-table-wrapper ip-table-wrapper">
+
+                    <table class="ep-table ip-table">
+
+                        <thead>
+                            <tr>
+                                <th>Evaluación</th>
+                                <th>Docente responsable</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for evaluacion in todas_evaluaciones %}
+
+                                <tr>
+
+                                    <td>
+                                        <div class="ip-evaluation-name">
+
+                                            <div class="ip-evaluation-icon">
+                                                <svg viewBox="0 0 24 24" fill="none"
+                                                     stroke="currentColor" stroke-width="1.7"
+                                                     stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M7 3h7l5 5v5"/>
+                                                    <path d="M7 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/>
+                                                    <path d="M14 3v5h5"/>
+                                                    <path d="M9 14h6M9 17h4"/>
+                                                </svg>
+                                            </div>
+
+                                            <strong>
+                                                {{ evaluacion.titulo }}
+                                            </strong>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="ip-teacher-name">
+
+                                            <div class="ip-teacher-avatar">
+                                                {% if evaluacion.creada_por %}
+                                                    {{ evaluacion.creada_por.username|first|upper }}
+                                                {% else %}
+                                                    —
+                                                {% endif %}
+                                            </div>
+
+                                            <span>
+                                                {% if evaluacion.creada_por %}
+                                                    {{ evaluacion.creada_por.get_full_name|default:evaluacion.creada_por.username }}
+                                                {% else %}
+                                                    No especificado
+                                                {% endif %}
+                                            </span>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="ip-empty">
+
+                    <div class="ip-empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.5"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                            <path d="M14 3v5h5"/>
+                            <path d="M9 14h6M9 17h4"/>
+                        </svg>
+                    </div>
+
+                    <h3>No hay evaluaciones registradas</h3>
+
+                    <p>
+                        Cuando los docentes creen evaluaciones,
+                        aparecerán en este apartado.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="ep-footer">
+            <span>© 2026 EduPlatform</span>
+            <span>Plataforma de Aprendizaje</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

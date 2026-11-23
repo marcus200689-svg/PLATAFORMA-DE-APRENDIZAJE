@@ -9,13 +9,14 @@
     <title>{{ titulo_pagina }} | EduPlatform</title>
 
     <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/gestion_evaluacion.css' %}?v=1">
 </head>
 
-<body>
+<body class="pagina-gestion-evaluacion">
 
 <div class="ep-dashboard">
 
-    <!-- MENU LATERAL COMPARTIDO -->
+    <!-- MENU LATERAL -->
     {% include "profesores/partials/menu_lateral.html" %}
 
     <!-- CONTENIDO PRINCIPAL -->
@@ -39,7 +40,7 @@
         </header>
 
         <!-- ENCABEZADO -->
-        <section class="ep-welcome">
+        <section class="ep-welcome ge-welcome">
 
             <div>
                 <span class="ep-section-label">GESTIÓN ACADÉMICA</span>
@@ -47,8 +48,8 @@
                 <h1>{{ titulo_pagina }}</h1>
 
                 <p>
-                    Registra la información de tu evaluación y selecciona
-                    la materia a la que pertenece.
+                    Registra la información de tu evaluación y configura
+                    sus datos académicos antes de guardarla.
                 </p>
             </div>
 
@@ -56,21 +57,26 @@
 
         <!-- MENSAJES -->
         {% if messages %}
-            {% for message in messages %}
-                <div class="ep-message">
-                    {{ message }}
-                </div>
-            {% endfor %}
+            <div class="ge-messages">
+                {% for message in messages %}
+                    <div class="ep-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
         {% endif %}
 
-        <!-- FORMULARIO DE EVALUACION -->
-        <section class="q-card">
+        <!-- TARJETA DEL FORMULARIO -->
+        <section class="ge-card">
 
-            <div class="q-card-heading">
+            <!-- CABECERA DE LA TARJETA -->
+            <div class="ge-card-heading">
 
-                <div class="q-heading-icon">01</div>
+                <div class="ge-step-number">
+                    01
+                </div>
 
-                <div>
+                <div class="ge-heading-text">
                     <h2>Información de la evaluación</h2>
 
                     <p>
@@ -81,31 +87,45 @@
 
             </div>
 
-            <form method="post" class="q-form">
+            <!-- FORMULARIO -->
+            <form method="post" class="ge-form">
 
                 {% csrf_token %}
 
+                <!-- ERRORES GENERALES -->
                 {% if form.non_field_errors %}
-                    <div class="ep-message">
+                    <div class="ge-form-errors">
                         {{ form.non_field_errors }}
                     </div>
                 {% endif %}
 
-                <div class="q-fields">
+                <!-- CAMPOS -->
+                <div class="ge-fields">
 
                     {% for campo in form %}
 
-                        <div class="q-field
-                            {% if campo.name == 'activa' %}q-checkbox-field{% endif %}">
+                        <div class="ge-field
+                            {% if campo.name == 'activa' %}ge-checkbox-field{% endif %}">
 
                             {% if campo.name == "activa" %}
 
-                                <label class="q-checkbox-label"
+                                <label class="ge-checkbox-label"
                                        for="{{ campo.id_for_label }}">
 
                                     {{ campo }}
 
-                                    <span>{{ campo.label }}</span>
+                                    <span class="ge-checkbox-content">
+                                        <strong>{{ campo.label }}</strong>
+
+                                        {% if campo.help_text %}
+                                            <small>{{ campo.help_text }}</small>
+                                        {% else %}
+                                            <small>
+                                                Define si la evaluación
+                                                estará disponible.
+                                            </small>
+                                        {% endif %}
+                                    </span>
 
                                 </label>
 
@@ -117,14 +137,16 @@
 
                                 {{ campo }}
 
-                            {% endif %}
+                                {% if campo.help_text %}
+                                    <small class="ge-help-text">
+                                        {{ campo.help_text }}
+                                    </small>
+                                {% endif %}
 
-                            {% if campo.help_text %}
-                                <small>{{ campo.help_text }}</small>
                             {% endif %}
 
                             {% for error in campo.errors %}
-                                <p class="q-error">{{ error }}</p>
+                                <p class="ge-error">{{ error }}</p>
                             {% endfor %}
 
                         </div>
@@ -133,17 +155,25 @@
 
                 </div>
 
-                <!-- BOTONES -->
-                <div class="q-form-actions">
+                <!-- ACCIONES -->
+                <div class="ge-form-actions">
 
-                    <a class="q-cancel-button"
+                    <a class="ge-cancel-button"
                        href="{% url 'evaluaciones:profesor_lista' %}">
                         Cancelar
                     </a>
 
-                    <button type="submit" class="q-save-button">
-                        <span>✓</span>
+                    <button type="submit" class="ge-save-button">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 3h12l4 4v14H3V3h2z"/>
+                            <path d="M7 3v6h10V3M7 21v-8h10v8"/>
+                        </svg>
+
                         Guardar evaluación
+
                     </button>
 
                 </div>
@@ -152,7 +182,7 @@
 
         </section>
 
-        <!-- PIE DE PAGINA -->
+        <!-- PIE DE PÁGINA -->
         <footer class="ep-footer">
             <span>© 2026 EduPlatform</span>
             <span>Plataforma de Aprendizaje</span>

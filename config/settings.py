@@ -7,7 +7,7 @@ SECRET_KEY = "django-insecure-cambiar-esta-clave-en-produccion"
 
 DEBUG = True
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+
 
 # Aplicaciones instaladas
 INSTALLED_APPS = [
@@ -134,3 +134,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "usuarios:login"
 LOGIN_REDIRECT_URL = "inicio"
 LOGOUT_REDIRECT_URL = "inicio"
+
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+#ALLOWED_HOSTS = [
+ #   'localhost',
+  #  '127.0.0.1',
+   # '192.168.0.246',
+#]

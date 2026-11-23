@@ -1,0 +1,485 @@
+
+/* =========================================
+   MIS EVALUACIONES
+   EduPlatform - Panel del profesor
+========================================= */
+
+.pagina-mis-evaluaciones {
+    background: #F5F7FA;
+}
+
+/* ENCABEZADO */
+
+.pagina-mis-evaluaciones .me-welcome {
+    margin-bottom: 26px;
+}
+
+.pagina-mis-evaluaciones .me-welcome h1 {
+    color: #26384B;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 7px 0 9px;
+}
+
+.pagina-mis-evaluaciones .me-welcome p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 620px;
+    margin: 0;
+}
+
+/* BOTÓN CREAR */
+
+.pagina-mis-evaluaciones .me-create-button {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 17px;
+    color: #FFFFFF;
+    background: #244B78;
+    border: 1px solid #244B78;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.pagina-mis-evaluaciones .me-create-button:hover {
+    background: #1D3E64;
+    border-color: #1D3E64;
+}
+
+.pagina-mis-evaluaciones .me-create-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* MENSAJES */
+
+.pagina-mis-evaluaciones .me-messages {
+    margin-bottom: 20px;
+}
+
+.pagina-mis-evaluaciones .me-messages .ep-message {
+    margin-bottom: 9px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.pagina-mis-evaluaciones .me-content-card {
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #DFE6EF;
+    border-radius: 11px;
+}
+
+/* ENCABEZADO DE TARJETA */
+
+.pagina-mis-evaluaciones .me-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 21px;
+    border-bottom: 1px solid #EDF0F4;
+}
+
+.pagina-mis-evaluaciones .me-card-label {
+    display: block;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    margin-bottom: 7px;
+}
+
+.pagina-mis-evaluaciones .me-card-heading h2 {
+    color: #26384B;
+    font-size: 18px;
+    font-weight: 650;
+    margin: 0 0 7px;
+}
+
+.pagina-mis-evaluaciones .me-card-heading p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.pagina-mis-evaluaciones .me-card-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #244B78;
+    background: #EDF3F9;
+    border-radius: 9px;
+}
+
+.pagina-mis-evaluaciones .me-card-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* RESUMEN */
+
+.pagina-mis-evaluaciones .me-list-summary {
+    display: flex;
+    align-items: center;
+    padding: 18px 0 15px;
+}
+
+.pagina-mis-evaluaciones .me-list-summary > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagina-mis-evaluaciones .me-summary-label {
+    color: #718096;
+    font-size: 12px;
+}
+
+.pagina-mis-evaluaciones .me-summary-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    color: #244B78;
+    background: #EDF3F9;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* TABLA */
+
+.pagina-mis-evaluaciones .me-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E3E8EF;
+    border-radius: 8px;
+}
+
+.pagina-mis-evaluaciones .me-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.pagina-mis-evaluaciones .me-table thead {
+    background: #F7F9FC;
+}
+
+.pagina-mis-evaluaciones .me-table th {
+    padding: 14px 15px;
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #E3E8EF;
+}
+
+.pagina-mis-evaluaciones .me-table td {
+    padding: 15px;
+    color: #536276;
+    font-size: 12px;
+    border-bottom: 1px solid #EDF0F4;
+    vertical-align: middle;
+}
+
+.pagina-mis-evaluaciones .me-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pagina-mis-evaluaciones .me-table tbody tr {
+    transition: background .18s ease;
+}
+
+.pagina-mis-evaluaciones .me-table tbody tr:hover {
+    background: #F8FAFD;
+}
+
+/* INFORMACIÓN DE EVALUACIÓN */
+
+.pagina-mis-evaluaciones .me-evaluation-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 190px;
+}
+
+.pagina-mis-evaluaciones .me-evaluation-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #315B86;
+    background: #EDF3F9;
+    border-radius: 7px;
+}
+
+.pagina-mis-evaluaciones .me-evaluation-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.pagina-mis-evaluaciones .me-evaluation-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pagina-mis-evaluaciones .me-evaluation-text strong {
+    color: #344357;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.pagina-mis-evaluaciones .me-evaluation-text span {
+    color: #8995A4;
+    font-size: 11px;
+}
+
+/* MATERIA */
+
+.pagina-mis-evaluaciones .me-subject {
+    display: inline-block;
+    color: #536A83;
+    background: #F1F5F9;
+    border: 1px solid #E3EAF1;
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ESTADOS */
+
+.pagina-mis-evaluaciones .me-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pagina-mis-evaluaciones .me-status > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.pagina-mis-evaluaciones .me-active {
+    color: #28734E;
+    background: #EAF5EF;
+}
+
+.pagina-mis-evaluaciones .me-active > span {
+    background: #3A9667;
+}
+
+.pagina-mis-evaluaciones .me-inactive {
+    color: #737D89;
+    background: #F0F2F5;
+}
+
+.pagina-mis-evaluaciones .me-inactive > span {
+    background: #98A1AB;
+}
+
+/* FECHA */
+
+.pagina-mis-evaluaciones .me-date {
+    color: #718096;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ACCIONES */
+
+.pagina-mis-evaluaciones .me-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pagina-mis-evaluaciones .me-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.pagina-mis-evaluaciones .me-action-button {
+    min-height: 33px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease;
+}
+
+.pagina-mis-evaluaciones .me-action-button svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* EDITAR */
+
+.pagina-mis-evaluaciones .me-edit-button {
+    color: #315B86;
+    background: #EDF3F9;
+    border-color: #DFE9F3;
+}
+
+.pagina-mis-evaluaciones .me-edit-button:hover {
+    background: #DDE9F5;
+}
+
+/* PREGUNTAS */
+
+.pagina-mis-evaluaciones .me-questions-button {
+    color: #52677E;
+    background: #F1F4F7;
+    border-color: #E3E8EE;
+}
+
+.pagina-mis-evaluaciones .me-questions-button:hover {
+    background: #E5EBF1;
+}
+
+/* ELIMINAR */
+
+.pagina-mis-evaluaciones .me-delete-button {
+    color: #A44747;
+    background: #FBEEEE;
+    border-color: #F2DEDE;
+}
+
+.pagina-mis-evaluaciones .me-delete-button:hover {
+    color: #923737;
+    background: #F6DEDE;
+    border-color: #EACACA;
+}
+
+/* ESTADO VACÍO */
+
+.pagina-mis-evaluaciones .me-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.pagina-mis-evaluaciones .me-empty-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    color: #55769A;
+    background: #EDF3F9;
+    border-radius: 12px;
+}
+
+.pagina-mis-evaluaciones .me-empty-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.pagina-mis-evaluaciones .me-empty h3 {
+    color: #344357;
+    font-size: 15px;
+    font-weight: 650;
+    margin: 0 0 8px;
+}
+
+.pagina-mis-evaluaciones .me-empty p {
+    max-width: 390px;
+    color: #8793A2;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .pagina-mis-evaluaciones .me-table {
+        min-width: 900px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .pagina-mis-evaluaciones .me-content-card {
+        padding: 18px;
+    }
+
+    .pagina-mis-evaluaciones .me-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .pagina-mis-evaluaciones .me-welcome h1 {
+        font-size: 23px;
+    }
+
+    .pagina-mis-evaluaciones .me-create-button {
+        width: 100%;
+    }
+
+    .pagina-mis-evaluaciones .me-card-heading h2 {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .pagina-mis-evaluaciones .me-content-card {
+        padding: 14px;
+    }
+
+    .pagina-mis-evaluaciones .me-card-icon {
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+    }
+
+    .pagina-mis-evaluaciones .me-empty {
+        padding: 40px 12px;
+    }
+}

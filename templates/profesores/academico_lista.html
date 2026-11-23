@@ -5,10 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{{ titulo_pagina }} | EduPlatform</title>
+
     <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'css/gestion_academica.css' %}?v=1">
 </head>
-<body>
+
+<body class="pagina-gestion-academica">
 
 <div class="ep-dashboard">
 
@@ -16,6 +20,7 @@
 
     <main class="ep-main">
 
+        <!-- ENCABEZADO -->
         <header class="ep-header">
             <div class="ep-breadcrumb">
                 Plataforma / Profesor / Gestión académica / {{ titulo_pagina }}
@@ -29,7 +34,8 @@
             </div>
         </header>
 
-        <section class="ep-welcome">
+        <!-- PRESENTACIÓN -->
+        <section class="ep-welcome ga-welcome">
             <div>
                 <span class="ep-section-label">GESTIÓN ACADÉMICA</span>
                 <h1>{{ titulo_pagina }}</h1>
@@ -37,135 +43,208 @@
             </div>
         </section>
 
-        <section class="q-card">
+        <!-- CONTENIDO PRINCIPAL -->
+        <section class="ga-container">
 
-            <div class="q-card-heading">
-                <div class="q-heading-icon">01</div>
-                <div>
-                    <h2>Administrar {{ titulo_pagina|lower }}</h2>
-                    <p>Consulta, registra y administra la información académica.</p>
+            <div class="ga-section-header">
+
+                <div class="ga-section-title">
+
+                    <div class="ga-title-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linejoin="round"/>
+                            <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"
+                                  stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M8 7h8M8 10h6"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h2>Administrar {{ titulo_pagina|lower }}</h2>
+                        <p>Consulta y organiza la información académica.</p>
+                    </div>
+
                 </div>
+
+                <!-- BOTÓN DE CREACIÓN -->
+                <div class="ga-actions">
+
+                    {% if tipo_lista == "materias" %}
+                        <a href="{% url 'profesor_crear_materia' %}"
+                           class="ga-primary-button">
+                            <span class="ga-button-icon">+</span>
+                            Agregar materia
+                        </a>
+
+                    {% elif tipo_lista == "temas" %}
+                        <a href="{% url 'profesor_crear_tema' %}"
+                           class="ga-primary-button">
+                            <span class="ga-button-icon">+</span>
+                            Agregar tema
+                        </a>
+
+                    {% elif tipo_lista == "habilidades" %}
+                        <a href="{% url 'profesor_crear_habilidad' %}"
+                           class="ga-primary-button">
+                            <span class="ga-button-icon">+</span>
+                            Agregar habilidad
+                        </a>
+                    {% endif %}
+
+                </div>
+
             </div>
 
             <!-- MENSAJES -->
             {% if messages %}
-                {% for message in messages %}
-                    <div class="ep-message ep-message-{{ message.tags }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
+                <div class="ga-messages">
+                    {% for message in messages %}
+                        <div class="ep-message ep-message-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
             {% endif %}
 
-            <!-- BOTÓN CREAR -->
-            <div class="ep-academic-actions">
-
-                {% if tipo_lista == "materias" %}
-                    <a href="{% url 'profesor_crear_materia' %}"
-                       class="ep-primary-button">
-                        + Agregar materia
-                    </a>
-
-                {% elif tipo_lista == "temas" %}
-                    <a href="{% url 'profesor_crear_tema' %}"
-                       class="ep-primary-button">
-                        + Agregar tema
-                    </a>
-
-                {% elif tipo_lista == "habilidades" %}
-                    <a href="{% url 'profesor_crear_habilidad' %}"
-                       class="ep-primary-button">
-                        + Agregar habilidad
-                    </a>
-                {% endif %}
-
-            </div>
-
+            <!-- LISTADO -->
             {% if elementos %}
 
-                <div class="ep-academic-list">
+                <div class="ga-list">
 
                     {% for elemento in elementos %}
 
-                        <article class="ep-academic-item">
+                        <article class="ga-item">
 
-                            <div class="ep-academic-information">
+                            <div class="ga-item-main">
 
-                                <h3>{{ elemento.nombre }}</h3>
+                                <div class="ga-item-marker">
+                                    <span></span>
+                                </div>
 
-                                {% if tipo_lista == "temas" %}
-                                    <p>
-                                        <strong>Materia:</strong>
-                                        {{ elemento.materia.nombre }}
-                                    </p>
-                                {% endif %}
+                                <div class="ga-item-information">
 
-                                {% if elemento.descripcion %}
-                                    <p>{{ elemento.descripcion }}</p>
-                                {% endif %}
+                                    <h3>{{ elemento.nombre }}</h3>
 
-                                {% if tipo_lista == "materias" or tipo_lista == "habilidades" %}
-                                    {% if elemento.activa %}
-                                        <span class="ep-academic-status">Activo</span>
-                                    {% else %}
-                                        <span class="ep-academic-status ep-status-inactive">Inactivo</span>
+                                    {% if tipo_lista == "temas" %}
+                                        <div class="ga-item-subject">
+                                            <span class="ga-subject-label">Materia relacionada</span>
+                                            <span class="ga-subject-name">
+                                                {{ elemento.materia.nombre }}
+                                            </span>
+                                        </div>
                                     {% endif %}
-                                {% elif tipo_lista == "temas" %}
-                                    {% if elemento.activo %}
-                                        <span class="ep-academic-status">Activo</span>
-                                    {% else %}
-                                        <span class="ep-academic-status ep-status-inactive">Inactivo</span>
+
+                                    {% if elemento.descripcion %}
+                                        <p class="ga-item-description">
+                                            {{ elemento.descripcion }}
+                                        </p>
                                     {% endif %}
-                                {% endif %}
+
+                                    <!-- ESTADO -->
+                                    {% if tipo_lista == "materias" or tipo_lista == "habilidades" %}
+
+                                        {% if elemento.activa %}
+                                            <span class="ga-status ga-status-active">
+                                                <span class="ga-status-dot"></span>
+                                                Activo
+                                            </span>
+                                        {% else %}
+                                            <span class="ga-status ga-status-inactive">
+                                                <span class="ga-status-dot"></span>
+                                                Inactivo
+                                            </span>
+                                        {% endif %}
+
+                                    {% elif tipo_lista == "temas" %}
+
+                                        {% if elemento.activo %}
+                                            <span class="ga-status ga-status-active">
+                                                <span class="ga-status-dot"></span>
+                                                Activo
+                                            </span>
+                                        {% else %}
+                                            <span class="ga-status ga-status-inactive">
+                                                <span class="ga-status-dot"></span>
+                                                Inactivo
+                                            </span>
+                                        {% endif %}
+
+                                    {% endif %}
+
+                                </div>
 
                             </div>
 
-                            <div class="ep-item-actions">
+                            <!-- ACCIONES -->
+                            <div class="ga-item-actions">
 
-                                <!-- EDITAR -->
                                 {% if tipo_lista == "materias" %}
+
                                     <a href="{% url 'profesor_editar_materia' elemento.id %}"
-                                       class="ep-edit-button">
+                                       class="ga-edit-button">
                                         Editar
                                     </a>
 
                                     <form method="POST"
                                           action="{% url 'profesor_estado_materia' elemento.id %}">
                                         {% csrf_token %}
+
                                         <button type="submit"
-                                                class="ep-toggle-button">
-                                            {% if elemento.activa %}Desactivar{% else %}Activar{% endif %}
+                                                class="ga-toggle-button">
+                                            {% if elemento.activa %}
+                                                Desactivar
+                                            {% else %}
+                                                Activar
+                                            {% endif %}
                                         </button>
                                     </form>
 
                                 {% elif tipo_lista == "temas" %}
+
                                     <a href="{% url 'profesor_editar_tema' elemento.id %}"
-                                       class="ep-edit-button">
+                                       class="ga-edit-button">
                                         Editar
                                     </a>
 
                                     <form method="POST"
                                           action="{% url 'profesor_estado_tema' elemento.id %}">
                                         {% csrf_token %}
+
                                         <button type="submit"
-                                                class="ep-toggle-button">
-                                            {% if elemento.activo %}Desactivar{% else %}Activar{% endif %}
+                                                class="ga-toggle-button">
+                                            {% if elemento.activo %}
+                                                Desactivar
+                                            {% else %}
+                                                Activar
+                                            {% endif %}
                                         </button>
                                     </form>
 
                                 {% elif tipo_lista == "habilidades" %}
+
                                     <a href="{% url 'profesor_editar_habilidad' elemento.id %}"
-                                       class="ep-edit-button">
+                                       class="ga-edit-button">
                                         Editar
                                     </a>
 
                                     <form method="POST"
                                           action="{% url 'profesor_estado_habilidad' elemento.id %}">
                                         {% csrf_token %}
+
                                         <button type="submit"
-                                                class="ep-toggle-button">
-                                            {% if elemento.activa %}Desactivar{% else %}Activar{% endif %}
+                                                class="ga-toggle-button">
+                                            {% if elemento.activa %}
+                                                Desactivar
+                                            {% else %}
+                                                Activar
+                                            {% endif %}
                                         </button>
                                     </form>
+
                                 {% endif %}
 
                             </div>
@@ -178,24 +257,62 @@
 
             {% else %}
 
-                <div class="ep-empty">
+                <!-- ESTADO VACÍO -->
+                <div class="ga-empty-state">
+
+                    <div class="ga-empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 4.5h14v15H5z"
+                                  stroke="currentColor"
+                                  stroke-width="1.7"
+                                  stroke-linejoin="round"/>
+                            <path d="M8 9h8M8 12h8M8 15h5"
+                                  stroke="currentColor"
+                                  stroke-width="1.7"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
                     <h3>No hay registros disponibles</h3>
+
                     <p>
-                        Puedes comenzar agregando un nuevo registro
-                        con el botón correspondiente.
+                        Todavía no se han agregado elementos a esta sección.
+                        Puedes comenzar registrando uno nuevo.
                     </p>
+
+                    {% if tipo_lista == "materias" %}
+                        <a href="{% url 'profesor_crear_materia' %}"
+                           class="ga-empty-button">
+                            Agregar primera materia
+                        </a>
+
+                    {% elif tipo_lista == "temas" %}
+                        <a href="{% url 'profesor_crear_tema' %}"
+                           class="ga-empty-button">
+                            Agregar primer tema
+                        </a>
+
+                    {% elif tipo_lista == "habilidades" %}
+                        <a href="{% url 'profesor_crear_habilidad' %}"
+                           class="ga-empty-button">
+                            Agregar primera habilidad
+                        </a>
+                    {% endif %}
+
                 </div>
 
             {% endif %}
 
         </section>
 
+        <!-- PIE -->
         <footer class="ep-footer">
             <span>© 2026 EduPlatform</span>
             <span>Plataforma de Aprendizaje</span>
         </footer>
 
     </main>
+
 </div>
 
 </body>

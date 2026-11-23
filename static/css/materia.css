@@ -1,0 +1,532 @@
+
+/* =========================================
+   DETALLE DE MATERIA
+   Archivo: materia.css
+========================================= */
+
+.pagina-materia {
+    background: #F5F7FA;
+    color: #26384B;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.pagina-materia .contenedor-materia {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding-top: 38px;
+    padding-bottom: 60px;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.pagina-materia .encabezado {
+    min-height: 76px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DFE6EF;
+}
+
+.pagina-materia .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #26384B;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.pagina-materia .marca-icono {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #244B78;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+.pagina-materia .marca strong {
+    font-weight: 700;
+}
+
+.pagina-materia .enlace-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #53657A;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.pagina-materia .enlace-volver:hover {
+    color: #244B78;
+}
+
+.pagina-materia .enlace-volver svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   BANNER DE MATERIA
+========================================= */
+
+.pagina-materia .materia-banner {
+    min-height: 225px;
+    padding: 38px 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #244B78;
+    color: #FFFFFF;
+}
+
+.pagina-materia .materia-banner::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: 65px;
+    top: -150px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pagina-materia .materia-banner-contenido {
+    max-width: 720px;
+    position: relative;
+    z-index: 1;
+}
+
+.pagina-materia .etiqueta {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #D4E2F2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.pagina-materia .materia-banner h1 {
+    margin: 0 0 12px;
+    color: #FFFFFF;
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.pagina-materia .materia-banner p {
+    max-width: 650px;
+    margin: 0;
+    color: #E1EAF4;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pagina-materia .materia-banner-icono {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .09);
+    color: #FFFFFF;
+}
+
+.pagina-materia .materia-banner-icono svg {
+    width: 47px;
+    height: 47px;
+}
+
+/* =========================================
+   SECCIÓN DE TEMAS
+========================================= */
+
+.pagina-materia .seccion-temas {
+    margin-top: 38px;
+}
+
+.pagina-materia .titulo-seccion {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.pagina-materia .titulo-seccion h2 {
+    margin: 0 0 7px;
+    color: #26384B;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.pagina-materia .titulo-seccion p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pagina-materia .contador-temas {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border: 1px solid #DFE6EF;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #53657A;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   REJILLA DE TEMAS
+========================================= */
+
+.pagina-materia .rejilla-temas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pagina-materia .tarjeta-tema {
+    min-width: 0;
+    min-height: 155px;
+    padding: 23px;
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    border: 1px solid #DFE6EF;
+    border-radius: 11px;
+    background: #FFFFFF;
+    transition: border-color .2s ease, box-shadow .2s ease,
+                transform .2s ease;
+}
+
+.pagina-materia .tarjeta-tema:hover {
+    border-color: #B9CBE0;
+    box-shadow: 0 5px 16px rgba(36, 75, 120, .06);
+    transform: translateY(-2px);
+}
+
+.pagina-materia .tema-icono {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #EDF3F9;
+    color: #244B78;
+}
+
+.pagina-materia .tema-icono svg {
+    width: 21px;
+    height: 21px;
+}
+
+.pagina-materia .tema-contenido {
+    min-width: 0;
+}
+
+.pagina-materia .tema-etiqueta {
+    display: block;
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pagina-materia .tema-contenido h3 {
+    margin: 0 0 8px;
+    color: #26384B;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.pagina-materia .tema-contenido p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   ESTADO VACÍO
+========================================= */
+
+.pagina-materia .estado-vacio {
+    padding: 48px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px dashed #C9D4E1;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.pagina-materia .vacio-icono {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #EDF3F9;
+    color: #244B78;
+}
+
+.pagina-materia .vacio-icono svg {
+    width: 26px;
+    height: 26px;
+}
+
+.pagina-materia .estado-vacio h3 {
+    margin: 0 0 9px;
+    color: #26384B;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pagina-materia .estado-vacio p {
+    max-width: 440px;
+    margin: 0 0 22px;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.pagina-materia .boton {
+    min-height: 42px;
+    padding: 0 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease,
+                color .2s ease;
+}
+
+.pagina-materia .boton-principal {
+    border: 1px solid #244B78;
+    background: #244B78;
+    color: #FFFFFF;
+}
+
+.pagina-materia .boton-principal:hover {
+    border-color: #1D3E64;
+    background: #1D3E64;
+}
+
+.pagina-materia .boton-secundario {
+    border: 1px solid #D5DEE9;
+    background: #FFFFFF;
+    color: #53657A;
+}
+
+.pagina-materia .boton-secundario:hover {
+    border-color: #244B78;
+    color: #244B78;
+}
+
+.pagina-materia .boton svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   ACCIONES INFERIORES
+========================================= */
+
+.pagina-materia .materia-acciones {
+    margin-top: 30px;
+    padding-top: 22px;
+    display: flex;
+    justify-content: flex-start;
+    border-top: 1px solid #DFE6EF;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.pagina-materia .pie-pagina {
+    padding: 23px 20px;
+    border-top: 1px solid #DFE6EF;
+    background: #FFFFFF;
+}
+
+.pagina-materia .pie-contenido {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pagina-materia .pie-contenido span {
+    color: #53657A;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagina-materia .pie-contenido p {
+    margin: 0;
+    color: #8A97A8;
+    font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .pagina-materia .encabezado {
+        min-height: 68px;
+        padding: 0 20px;
+    }
+
+    .pagina-materia .contenedor-materia {
+        width: calc(100% - 32px);
+        padding-top: 25px;
+        padding-bottom: 40px;
+    }
+
+    .pagina-materia .materia-banner {
+        min-height: 190px;
+        padding: 29px;
+    }
+
+    .pagina-materia .materia-banner-icono {
+        width: 75px;
+        height: 75px;
+    }
+
+    .pagina-materia .materia-banner-icono svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .pagina-materia .rejilla-temas {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-materia .tarjeta-tema {
+        min-height: 135px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .pagina-materia .encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 9px;
+        padding-top: 13px;
+        padding-bottom: 13px;
+    }
+
+    .pagina-materia .marca {
+        font-size: 13px;
+    }
+
+    .pagina-materia .marca-icono {
+        width: 34px;
+        height: 34px;
+    }
+
+    .pagina-materia .enlace-volver {
+        font-size: 12px;
+    }
+
+    .pagina-materia .materia-banner {
+        min-height: auto;
+        padding: 25px 22px;
+    }
+
+    .pagina-materia .materia-banner h1 {
+        font-size: 26px;
+    }
+
+    .pagina-materia .materia-banner p {
+        font-size: 12px;
+    }
+
+    .pagina-materia .materia-banner-icono {
+        display: none;
+    }
+
+    .pagina-materia .titulo-seccion {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pagina-materia .titulo-seccion h2 {
+        font-size: 19px;
+    }
+
+    .pagina-materia .tarjeta-tema {
+        padding: 18px;
+        gap: 13px;
+    }
+
+    .pagina-materia .tema-icono {
+        width: 38px;
+        height: 38px;
+    }
+
+    .pagina-materia .tema-icono svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .pagina-materia .pie-contenido {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}

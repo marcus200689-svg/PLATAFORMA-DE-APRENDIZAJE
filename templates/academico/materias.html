@@ -5,13 +5,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Materias académicas | Plataforma de Aprendizaje</title>
+
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/materias.css' %}">
 </head>
 
 <body class="pagina-materias">
 
-    <header class="encabezado">
+    <header class="encabezado encabezado-materias">
         <a href="{% url 'inicio' %}" class="marca">
             <span class="marca-icono">PA</span>
             <span>Plataforma de <strong>Aprendizaje</strong></span>
@@ -19,20 +22,27 @@
 
         <nav class="navegacion-materias">
             <a href="{% url 'inicio' %}" class="enlace-volver">
-                ← Inicio
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5m7 7-7-7 7-7"/>
+                </svg>
+                Inicio
             </a>
+
             <a href="{% url 'lista_habilidades' %}" class="enlace-volver">
                 Habilidades
             </a>
         </nav>
     </header>
 
-    <main class="contenedor contenedor-materias">
+    <main class="contenedor-materias">
 
         <section class="materias-banner">
+
             <div class="materias-banner-texto">
                 <span class="etiqueta">TU ESPACIO DE APRENDIZAJE</span>
+
                 <h1>Materias académicas</h1>
+
                 <p>
                     Organiza tus estudios, explora las asignaturas y consulta
                     los temas disponibles para continuar aprendiendo.
@@ -40,8 +50,12 @@
             </div>
 
             <div class="materias-banner-icono" aria-hidden="true">
-                📚
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22.5z"/>
+                    <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2.5z"/>
+                </svg>
             </div>
+
         </section>
 
         <section class="seccion-materias">
@@ -49,9 +63,7 @@
             <div class="titulo-seccion">
                 <div>
                     <h2>Materias disponibles</h2>
-                    <p>
-                        Selecciona una materia para consultar sus contenidos.
-                    </p>
+                    <p>Selecciona una materia para consultar sus contenidos.</p>
                 </div>
 
                 {% if materias %}
@@ -69,20 +81,39 @@
             {% if materias %}
 
                 <div class="rejilla-materias">
+
                     {% for materia in materias %}
+
                         <article class="tarjeta-materia">
 
                             <div class="materia-icono-lista" aria-hidden="true">
+
                                 {% if forloop.counter|divisibleby:3 %}
-                                    🧠
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 3a9 9 0 1 0 9 9"/>
+                                        <path d="M12 7v5l3 2"/>
+                                        <path d="M16 3v4h4"/>
+                                    </svg>
+
                                 {% elif forloop.counter|divisibleby:2 %}
-                                    💡
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M9 18h6"/>
+                                        <path d="M10 22h4"/>
+                                        <path d="M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.4-1.5 2.5h-4c0-1.1-.6-1.8-1.5-2.5z"/>
+                                    </svg>
+
                                 {% else %}
-                                    📘
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/>
+                                        <path d="M4 4.5v18"/>
+                                        <path d="M8 7h8m-8 4h8"/>
+                                    </svg>
                                 {% endif %}
+
                             </div>
 
                             <div class="materia-contenido">
+
                                 <span class="materia-etiqueta">
                                     MATERIA {{ forloop.counter|stringformat:"02d" }}
                                 </span>
@@ -99,21 +130,31 @@
                                 {% endif %}
 
                                 <a href="{% url 'detalle_materia' materia.id %}"
-                                   class="boton boton-principal boton-consultar">
+                                   class="boton-consultar">
                                     Consultar temas
-                                    <span aria-hidden="true">→</span>
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M5 12h14m-7-7 7 7-7 7"/>
+                                    </svg>
                                 </a>
+
                             </div>
 
                         </article>
+
                     {% endfor %}
+
                 </div>
 
             {% else %}
 
                 <div class="estado-vacio-materias">
+
                     <div class="vacio-materias-icono" aria-hidden="true">
-                        📚
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22.5z"/>
+                            <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2.5z"/>
+                        </svg>
                     </div>
 
                     <h3>Aún no hay materias registradas</h3>
@@ -124,16 +165,21 @@
                     </p>
 
                     <div class="nota-administrativa">
-                        <span aria-hidden="true">ℹ️</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v5m0-8h.01"/>
+                        </svg>
+
                         <span>
                             Si administras la plataforma, puedes agregar
                             materias desde el panel administrativo de Django.
                         </span>
                     </div>
 
-                    <a href="{% url 'inicio' %}" class="boton boton-secundario">
-                        ← Volver al inicio
+                    <a href="{% url 'inicio' %}" class="boton-volver-materias">
+                        Volver al inicio
                     </a>
+
                 </div>
 
             {% endif %}
@@ -141,15 +187,18 @@
         </section>
 
         <div class="acciones-materias">
-            <a href="{% url 'lista_habilidades' %}"
-               class="boton boton-secundario">
-                Explorar habilidades →
+            <a href="{% url 'lista_habilidades' %}" class="boton-explorar">
+                Explorar habilidades
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7"/>
+                </svg>
             </a>
         </div>
 
     </main>
 
-    <footer class="pie-pagina">
+    <footer class="pie-pagina pie-materias">
         <div class="pie-contenido">
             <span>PA · Plataforma de Aprendizaje</span>
             <p>Proyecto académico · Aprender para avanzar</p>

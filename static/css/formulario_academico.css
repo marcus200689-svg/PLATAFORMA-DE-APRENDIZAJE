@@ -1,0 +1,483 @@
+
+/* =========================================================
+   FORMULARIO ACADÉMICO - EDUPLATFORM
+   Crear y editar materias, temas y habilidades
+========================================================= */
+
+.pagina-formulario-academico {
+
+    --fa-primary: #244B78;
+    --fa-primary-dark: #1D3E64;
+    --fa-primary-soft: #EDF3F9;
+
+    --fa-text: #263445;
+    --fa-muted: #718096;
+
+    --fa-border: #DFE6EF;
+    --fa-background: #F5F7FA;
+    --fa-white: #FFFFFF;
+
+    --fa-danger: #B94A4A;
+    --fa-danger-soft: #FCEEEE;
+
+    --fa-radius: 12px;
+}
+
+/* =========================================================
+   PRESENTACIÓN
+========================================================= */
+
+.pagina-formulario-academico .fa-welcome {
+    margin-bottom: 26px;
+}
+
+/* =========================================================
+   CONTENEDOR
+========================================================= */
+
+.pagina-formulario-academico .fa-container {
+    width: 100%;
+    background: var(--fa-white);
+    border: 1px solid var(--fa-border);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 2px 8px rgba(31, 55, 82, 0.035);
+}
+
+/* =========================================================
+   ENCABEZADO DEL FORMULARIO
+========================================================= */
+
+.pagina-formulario-academico .fa-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 24px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--fa-border);
+}
+
+.pagina-formulario-academico .fa-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pagina-formulario-academico .fa-form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--fa-primary-soft);
+    color: var(--fa-primary);
+}
+
+.pagina-formulario-academico .fa-form-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.pagina-formulario-academico .fa-form-heading h2 {
+    margin: 0 0 5px;
+    color: var(--fa-text);
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.3px;
+}
+
+.pagina-formulario-academico .fa-form-heading p {
+    margin: 0;
+    color: var(--fa-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   INDICADOR DE CAMPOS OBLIGATORIOS
+========================================================= */
+
+.pagina-formulario-academico .fa-required-note {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--fa-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.pagina-formulario-academico .fa-required-symbol {
+    color: var(--fa-danger);
+    font-weight: 700;
+}
+
+/* =========================================================
+   FORMULARIO
+========================================================= */
+
+.pagina-formulario-academico .fa-form {
+    width: 100%;
+}
+
+.pagina-formulario-academico .fa-fields-container {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+.pagina-formulario-academico .fa-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+/* ETIQUETAS */
+
+.pagina-formulario-academico .fa-form-group label {
+    color: var(--fa-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   INPUTS, SELECT Y TEXTAREA
+========================================================= */
+
+.pagina-formulario-academico .fa-form-group input,
+.pagina-formulario-academico .fa-form-group select,
+.pagina-formulario-academico .fa-form-group textarea {
+    width: 100%;
+    min-height: 45px;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #D6E0EA;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--fa-text);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+/* PLACEHOLDER */
+
+.pagina-formulario-academico .fa-form-group input::placeholder,
+.pagina-formulario-academico .fa-form-group textarea::placeholder {
+    color: #A0AEC0;
+}
+
+/* FOCUS */
+
+.pagina-formulario-academico .fa-form-group input:focus,
+.pagina-formulario-academico .fa-form-group select:focus,
+.pagina-formulario-academico .fa-form-group textarea:focus {
+    outline: none;
+    border-color: var(--fa-primary);
+    box-shadow: 0 0 0 3px rgba(36, 75, 120, 0.09);
+    background: #FFFFFF;
+}
+
+/* TEXTAREA */
+
+.pagina-formulario-academico .fa-form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* SELECT */
+
+.pagina-formulario-academico .fa-form-group select {
+    cursor: pointer;
+}
+
+/* =========================================================
+   AYUDA DEL CAMPO
+========================================================= */
+
+.pagina-formulario-academico .fa-field-help {
+    color: var(--fa-muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* =========================================================
+   ERRORES GENERALES
+========================================================= */
+
+.pagina-formulario-academico .fa-form-errors {
+    margin-bottom: 23px;
+    padding: 15px 17px;
+    border: 1px solid #F0CCCC;
+    border-radius: 9px;
+    background: var(--fa-danger-soft);
+    color: var(--fa-danger);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pagina-formulario-academico .fa-error-title {
+    margin-bottom: 6px;
+    font-weight: 650;
+}
+
+.pagina-formulario-academico .fa-form-errors ul {
+    margin: 7px 0 0;
+    padding-left: 19px;
+}
+
+/* =========================================================
+   CAMPOS CON ERRORES
+========================================================= */
+
+.pagina-formulario-academico .fa-form-group-error input,
+.pagina-formulario-academico .fa-form-group-error select,
+.pagina-formulario-academico .fa-form-group-error textarea {
+    border-color: #D98282;
+    background: #FFFCFC;
+}
+
+.pagina-formulario-academico .fa-form-group-error input:focus,
+.pagina-formulario-academico .fa-form-group-error select:focus,
+.pagina-formulario-academico .fa-form-group-error textarea:focus {
+    border-color: var(--fa-danger);
+    box-shadow: 0 0 0 3px rgba(185, 74, 74, 0.09);
+}
+
+/* MENSAJE DE ERROR */
+
+.pagina-formulario-academico .fa-field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    color: var(--fa-danger);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pagina-formulario-academico .fa-error-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--fa-danger);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   FOOTER DEL FORMULARIO
+========================================================= */
+
+.pagina-formulario-academico .fa-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--fa-border);
+}
+
+.pagina-formulario-academico .fa-footer-note {
+    color: var(--fa-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+.pagina-formulario-academico .fa-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* CANCELAR */
+
+.pagina-formulario-academico .fa-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--fa-border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #526477;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.pagina-formulario-academico .fa-cancel-button:hover {
+    background: #F5F7FA;
+    border-color: #C8D3DF;
+    color: var(--fa-text);
+}
+
+/* GUARDAR */
+
+.pagina-formulario-academico .fa-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 170px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid var(--fa-primary);
+    border-radius: 8px;
+    background: var(--fa-primary);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.pagina-formulario-academico .fa-submit-button svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.pagina-formulario-academico .fa-submit-button:hover {
+    background: var(--fa-primary-dark);
+    border-color: var(--fa-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
+
+.pagina-formulario-academico .fa-submit-button:focus-visible,
+.pagina-formulario-academico .fa-cancel-button:focus-visible,
+.pagina-formulario-academico .fa-form-group input:focus-visible,
+.pagina-formulario-academico .fa-form-group select:focus-visible,
+.pagina-formulario-academico .fa-form-group textarea:focus-visible {
+    outline: 3px solid rgba(36, 75, 120, 0.2);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .pagina-formulario-academico .fa-container {
+        padding: 23px;
+    }
+
+    .pagina-formulario-academico .fa-form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pagina-formulario-academico .fa-form-actions {
+        width: 100%;
+    }
+
+    .pagina-formulario-academico .fa-form-actions a,
+    .pagina-formulario-academico .fa-form-actions button {
+        flex: 1;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE - MÓVIL
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .pagina-formulario-academico .fa-container {
+        padding: 17px;
+        border-radius: 11px;
+    }
+
+    .pagina-formulario-academico .fa-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .pagina-formulario-academico .fa-form-heading {
+        gap: 11px;
+    }
+
+    .pagina-formulario-academico .fa-form-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+    }
+
+    .pagina-formulario-academico .fa-form-heading h2 {
+        font-size: 17px;
+    }
+
+    .pagina-formulario-academico .fa-form-heading p {
+        font-size: 12px;
+    }
+
+    .pagina-formulario-academico .fa-required-note {
+        font-size: 11px;
+    }
+
+    .pagina-formulario-academico .fa-fields-container {
+        gap: 19px;
+    }
+
+    .pagina-formulario-academico .fa-form-group input,
+    .pagina-formulario-academico .fa-form-group select,
+    .pagina-formulario-academico .fa-form-group textarea {
+        font-size: 13px;
+    }
+
+    .pagina-formulario-academico .fa-form-footer {
+        margin-top: 25px;
+        padding-top: 18px;
+        gap: 14px;
+    }
+
+    .pagina-formulario-academico .fa-form-actions {
+        flex-direction: column-reverse;
+        gap: 9px;
+    }
+
+    .pagina-formulario-academico .fa-form-actions a,
+    .pagina-formulario-academico .fa-form-actions button {
+        width: 100%;
+        min-height: 43px;
+    }
+
+}

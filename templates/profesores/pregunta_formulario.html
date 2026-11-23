@@ -5,23 +5,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{{ titulo_pagina }} | EduPlatform</title>
+
     <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/crear_pregunta.css' %}?v=1">
 </head>
 
-<body>
+<body class="pagina-crear-pregunta">
 
 <div class="ep-dashboard">
 
-    <!-- MENU LATERAL COMPARTIDO -->
     {% include "profesores/partials/menu_lateral.html" %}
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main class="ep-main">
 
         <header class="ep-header">
             <div class="ep-breadcrumb">
-                Plataforma / Profesor / Preguntas
+                Plataforma / Profesor / Preguntas / Crear pregunta
             </div>
 
             <div class="ep-header-profile">
@@ -33,66 +34,74 @@
         </header>
 
         <!-- ENCABEZADO -->
-        <section class="ep-welcome">
-
+        <section class="ep-welcome cp-welcome">
             <div>
                 <span class="ep-section-label">GESTIÓN ACADÉMICA</span>
-
                 <h1>{{ titulo_pagina }}</h1>
-
                 <p>
-                    Administra las preguntas y opciones de respuesta
-                    de tu evaluación.
+                    Configura el contenido de la pregunta y sus opciones
+                    de respuesta para la evaluación seleccionada.
                 </p>
+            </div>
+        </section>
+
+        <!-- EVALUACIÓN -->
+        <section class="cp-evaluation-info">
+
+            <div class="cp-evaluation-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                    <path d="M14 3v5h5"/>
+                    <path d="M9 13h6M9 17h6"/>
+                </svg>
+            </div>
+
+            <div class="cp-evaluation-text">
+                <span>Evaluación seleccionada</span>
+                <h2>{{ evaluacion.titulo }}</h2>
             </div>
 
         </section>
 
-        <!-- INFORMACIÓN DE LA EVALUACIÓN -->
-        <div class="q-evaluation-info">
-            <div class="q-info-icon">▤</div>
-
-            <div>
-                <span>Evaluación seleccionada</span>
-                <h3>{{ evaluacion.titulo }}</h3>
-            </div>
-        </div>
-
         <!-- MENSAJES -->
         {% if messages %}
-            {% for message in messages %}
-                <div class="ep-message">
-                    {{ message }}
-                </div>
-            {% endfor %}
+            <div class="cp-messages">
+                {% for message in messages %}
+                    <div class="ep-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
         {% endif %}
 
         <!-- FORMULARIO -->
-        <form method="post" class="q-form">
+        <form method="post" class="cp-form">
 
             {% csrf_token %}
 
             {{ form.non_field_errors }}
 
-            <!-- DATOS DE LA PREGUNTA -->
-            <section class="q-card">
+            <!-- INFORMACIÓN DE LA PREGUNTA -->
+            <section class="cp-card">
 
-                <div class="q-card-heading">
-                    <div class="q-heading-icon">01</div>
+                <div class="cp-card-heading">
+                    <div class="cp-step-number">01</div>
 
                     <div>
                         <h2>Información de la pregunta</h2>
                         <p>
-                            Completa los datos principales de la pregunta.
+                            Completa los datos principales que definirán
+                            el contenido de la pregunta.
                         </p>
                     </div>
                 </div>
 
-                <div class="q-fields">
+                <div class="cp-fields">
 
                     {% for campo in form %}
-
-                        <div class="q-field">
+                        <div class="cp-field">
 
                             <label for="{{ campo.id_for_label }}">
                                 {{ campo.label }}
@@ -100,12 +109,17 @@
 
                             {{ campo }}
 
+                            {% if campo.help_text %}
+                                <small class="cp-help-text">
+                                    {{ campo.help_text }}
+                                </small>
+                            {% endif %}
+
                             {% for error in campo.errors %}
-                                <p class="q-error">{{ error }}</p>
+                                <p class="cp-error">{{ error }}</p>
                             {% endfor %}
 
                         </div>
-
                     {% endfor %}
 
                 </div>
@@ -113,54 +127,65 @@
             </section>
 
             <!-- OPCIONES DE RESPUESTA -->
-            <section class="q-card">
+            <section class="cp-card">
 
-                <div class="q-card-heading">
-
-                    <div class="q-heading-icon">02</div>
+                <div class="cp-card-heading">
+                    <div class="cp-step-number">02</div>
 
                     <div>
                         <h2>Opciones de respuesta</h2>
                         <p>
-                            Registra al menos dos opciones y marca
-                            exactamente una como correcta.
+                            Registra las alternativas disponibles y señala
+                            cuál corresponde a la respuesta correcta.
                         </p>
                     </div>
+                </div>
 
+                <div class="cp-options-intro">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 11v5M12 8h.01"/>
+                    </svg>
+                    <span>
+                        Debes registrar al menos dos opciones y marcar
+                        exactamente una como correcta.
+                    </span>
                 </div>
 
                 {{ formset.management_form }}
                 {{ formset.non_form_errors }}
 
-                <div class="q-options-container">
+                <div class="cp-options-container">
 
                     {% for opcion_form in formset %}
 
-                        <div class="q-option-card">
+                        <article class="cp-option-card">
 
-                            <div class="q-option-heading">
-                                <div class="q-option-number">
-                                    {{ forloop.counter }}
+                            <div class="cp-option-heading">
+                                <div class="cp-option-number">
+                                    {{ forloop.counter|stringformat:"02d" }}
                                 </div>
 
-                                <h3>Opción de respuesta {{ forloop.counter }}</h3>
+                                <h3>Opción {{ forloop.counter }}</h3>
                             </div>
 
                             {{ opcion_form.id }}
                             {{ opcion_form.non_field_errors }}
 
-                            <div class="q-fields">
+                            <div class="cp-fields">
 
                                 {% for campo in opcion_form %}
 
                                     {% if campo.name != "DELETE" and campo.name != "id" %}
 
-                                        <div class="q-field
-                                            {% if campo.field.widget.input_type == 'checkbox' %}q-checkbox-field{% endif %}">
+                                        <div class="cp-field
+                                            {% if campo.field.widget.input_type == 'checkbox' %}cp-checkbox-field{% endif %}">
 
                                             {% if campo.field.widget.input_type == 'checkbox' %}
 
-                                                <label class="q-checkbox-label"
+                                                <label class="cp-checkbox-label"
                                                        for="{{ campo.id_for_label }}">
                                                     {{ campo }}
                                                     <span>{{ campo.label }}</span>
@@ -177,7 +202,7 @@
                                             {% endif %}
 
                                             {% for error in campo.errors %}
-                                                <p class="q-error">{{ error }}</p>
+                                                <p class="cp-error">{{ error }}</p>
                                             {% endfor %}
 
                                         </div>
@@ -189,23 +214,16 @@
                             </div>
 
                             {% if opcion_form.instance.pk %}
-
-                                <div class="q-delete-area">
-
-                                    <label class="q-delete-label"
+                                <div class="cp-delete-area">
+                                    <label class="cp-delete-label"
                                            for="{{ opcion_form.DELETE.id_for_label }}">
-
                                         {{ opcion_form.DELETE }}
-
                                         <span>Eliminar esta opción</span>
-
                                     </label>
-
                                 </div>
-
                             {% endif %}
 
-                        </div>
+                        </article>
 
                     {% endfor %}
 
@@ -213,16 +231,22 @@
 
             </section>
 
-            <!-- BOTONES -->
-            <div class="q-form-actions">
+            <!-- ACCIONES -->
+            <div class="cp-form-actions">
 
-                <a class="q-cancel-button"
+                <a class="cp-cancel-button"
                    href="{% url 'evaluaciones:profesor_preguntas' evaluacion.id %}">
                     Cancelar
                 </a>
 
-                <button type="submit" class="q-save-button">
-                    <span>✓</span> Guardar pregunta
+                <button type="submit" class="cp-save-button">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 3h12l4 4v14H3V3h2z"/>
+                        <path d="M7 3v6h10V3M7 21v-8h10v8"/>
+                    </svg>
+                    Guardar pregunta
                 </button>
 
             </div>

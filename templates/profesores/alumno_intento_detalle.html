@@ -1,0 +1,673 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del intento | EduPlatform</title>
+
+    <link rel="stylesheet" href="{% static 'css/panel_profesor.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/detalle_intento.css' %}?v=1">
+</head>
+
+<body class="pagina-detalle-intento">
+
+<div class="ep-dashboard">
+
+    {% include "profesores/partials/menu_lateral.html" %}
+
+    <main class="ep-main">
+
+        <!-- ENCABEZADO -->
+        <header class="ep-header">
+            <div class="ep-breadcrumb">
+                Plataforma / Profesor / Alumnos participantes / Detalle
+            </div>
+
+            <div class="ep-header-profile">
+                <div class="ep-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </header>
+
+        <!-- PRESENTACIÓN -->
+        <section class="ep-welcome di-welcome">
+
+            <div class="di-welcome-content">
+                <span class="ep-section-label">SEGUIMIENTO ACADÉMICO</span>
+
+                <h1>Detalle del intento</h1>
+
+                <p>
+                    Consulta la información del alumno, su desempeño
+                    y los resultados obtenidos en esta evaluación.
+                </p>
+            </div>
+
+            <a href="{% url 'evaluaciones:profesor_alumnos' %}"
+               class="di-back-button">
+
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M19 12H5"/>
+                    <path d="m12 19-7-7 7-7"/>
+                </svg>
+
+                Volver a alumnos
+            </a>
+
+        </section>
+
+        <!-- INFORMACIÓN DEL ALUMNO -->
+        <section class="ep-content-card di-information-section">
+
+            <div class="di-section-heading">
+                <div>
+                    <h2>Información del alumno</h2>
+                    <p>Datos del participante y de la evaluación.</p>
+                </div>
+
+                <div class="di-heading-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 0 0 7.75"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="di-information-grid">
+
+                <div class="di-information-item">
+                    <span class="di-information-label">Nombre del alumno</span>
+                    <strong>
+                        {% if intento.estudiante.first_name or intento.estudiante.last_name %}
+                            {{ intento.estudiante.first_name }}
+                            {{ intento.estudiante.last_name }}
+                        {% else %}
+                            {{ intento.estudiante.username }}
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="di-information-item">
+                    <span class="di-information-label">Correo electrónico</span>
+                    <strong>
+                        {{ intento.estudiante.email|default:"No registrado" }}
+                    </strong>
+                </div>
+
+                <div class="di-information-item">
+                    <span class="di-information-label">Evaluación</span>
+                    <strong>{{ intento.evaluacion.titulo }}</strong>
+                </div>
+
+                <div class="di-information-item">
+                    <span class="di-information-label">Materia</span>
+                    <strong>{{ intento.evaluacion.materia.nombre }}</strong>
+                </div>
+
+                <div class="di-information-item">
+                    <span class="di-information-label">Fecha de inicio</span>
+                    <strong>{{ intento.fecha_inicio|date:"d/m/Y H:i" }}</strong>
+                </div>
+
+                <div class="di-information-item">
+                    <span class="di-information-label">Fecha de finalización</span>
+                    <strong>
+                        {% if intento.fecha_finalizacion %}
+                            {{ intento.fecha_finalizacion|date:"d/m/Y H:i" }}
+                        {% else %}
+                            Pendiente
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ESTADO Y CALIFICACIÓN -->
+        <section class="ep-content-card di-section">
+
+            <div class="di-section-heading">
+                <div>
+                    <span class="ep-section-label">SEGUIMIENTO</span>
+                    <h2>Estado y calificación</h2>
+                    <p>Resumen del desempeño en este intento.</p>
+                </div>
+
+                <div class="di-heading-icon di-icon-grade">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M8 6h13"/>
+                        <path d="M8 12h13"/>
+                        <path d="M8 18h13"/>
+                        <path d="M3 6h.01"/>
+                        <path d="M3 12h.01"/>
+                        <path d="M3 18h.01"/>
+                    </svg>
+                </div>
+            </div>
+
+            <details class="di-accordion">
+
+                <summary class="di-accordion-summary">
+
+                    <span class="di-accordion-main">
+                        <span class="di-accordion-icon di-icon-grade">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M8 6h13"/>
+                                <path d="M8 12h13"/>
+                                <path d="M8 18h13"/>
+                                <path d="M3 6h.01"/>
+                                <path d="M3 12h.01"/>
+                                <path d="M3 18h.01"/>
+                            </svg>
+                        </span>
+
+                        <span class="di-accordion-text">
+                            <strong>Consultar estado y calificación</strong>
+                            <small>Estado, porcentaje y puntaje obtenido</small>
+                        </span>
+                    </span>
+
+                    <span class="di-accordion-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </span>
+
+                </summary>
+
+                <div class="di-accordion-content">
+
+                    <div class="di-grade-grid">
+
+                        <div class="di-grade-item">
+                            <span>Estado del intento</span>
+
+                            {% if intento.finalizado %}
+                                <strong class="di-grade-success">
+                                    Finalizada
+                                </strong>
+                            {% else %}
+                                <strong class="di-grade-warning">
+                                    En proceso
+                                </strong>
+                            {% endif %}
+                        </div>
+
+                        <div class="di-grade-item">
+                            <span>Porcentaje obtenido</span>
+
+                            {% if intento.finalizado %}
+                                <strong>
+                                    {{ intento.porcentaje|floatformat:2 }}%
+                                </strong>
+                            {% else %}
+                                <strong>—</strong>
+                            {% endif %}
+                        </div>
+
+                        <div class="di-grade-item">
+                            <span>Puntaje obtenido</span>
+
+                            {% if intento.finalizado %}
+                                <strong>
+                                    {{ intento.puntaje_obtenido|floatformat:2 }}
+                                </strong>
+                            {% else %}
+                                <strong>—</strong>
+                            {% endif %}
+                        </div>
+
+                        <div class="di-grade-item">
+                            <span>Puntaje máximo</span>
+
+                            {% if resultado_materia %}
+                                <strong>
+                                    {{ resultado_materia.puntaje_maximo|floatformat:2 }}
+                                </strong>
+                            {% else %}
+                                <strong>No disponible</strong>
+                            {% endif %}
+                        </div>
+
+                        <div class="di-grade-item">
+                            <span>Fecha de inicio</span>
+                            <strong>
+                                {{ intento.fecha_inicio|date:"d/m/Y H:i" }}
+                            </strong>
+                        </div>
+
+                        <div class="di-grade-item">
+                            <span>Fecha de finalización</span>
+                            <strong>
+                                {% if intento.fecha_finalizacion %}
+                                    {{ intento.fecha_finalizacion|date:"d/m/Y H:i" }}
+                                {% else %}
+                                    Pendiente
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    {% if not intento.finalizado %}
+                        <div class="di-notice di-notice-warning">
+                            <span class="di-notice-icon">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 8v4"/>
+                                    <path d="M12 16h.01"/>
+                                </svg>
+                            </span>
+
+                            <p>
+                                El alumno todavía no ha finalizado esta evaluación.
+                                La calificación puede estar pendiente.
+                            </p>
+                        </div>
+                    {% endif %}
+
+                </div>
+            </details>
+
+        </section>
+
+        <!-- RESULTADOS -->
+        <section class="ep-content-card di-section di-results-section">
+
+            <div class="di-section-heading">
+                <div>
+                    <span class="ep-section-label">DESEMPEÑO ACADÉMICO</span>
+                    <h2>Resultados</h2>
+                    <p>
+                        Consulta el rendimiento del alumno por materia,
+                        tema y habilidad, además de sus recomendaciones.
+                    </p>
+                </div>
+
+                <div class="di-heading-icon di-icon-results">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                        <path d="M7 16v-4"/>
+                        <path d="M12 16V8"/>
+                        <path d="M17 16v-6"/>
+                    </svg>
+                </div>
+            </div>
+
+            {% if not intento.finalizado %}
+
+                <div class="di-notice di-notice-warning">
+                    <span class="di-notice-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 8v4"/>
+                            <path d="M12 16h.01"/>
+                        </svg>
+                    </span>
+
+                    <p>
+                        Los resultados estarán disponibles cuando el alumno
+                        finalice la evaluación.
+                    </p>
+                </div>
+
+            {% else %}
+
+                <!-- RESULTADO POR MATERIA -->
+                <details class="di-accordion">
+
+                    <summary class="di-accordion-summary">
+
+                        <span class="di-accordion-main">
+                            <span class="di-accordion-icon di-icon-subject">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
+                                    <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/>
+                                    <path d="M8 7h8"/>
+                                    <path d="M8 10h6"/>
+                                </svg>
+                            </span>
+
+                            <span class="di-accordion-text">
+                                <strong>Resultado por materia</strong>
+                                <small>Desempeño general en la materia</small>
+                            </span>
+                        </span>
+
+                        <span class="di-accordion-arrow">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </span>
+
+                    </summary>
+
+                    <div class="di-accordion-content">
+
+                        {% if resultado_materia %}
+
+                            <article class="di-result-item">
+
+                                <div class="di-result-item-heading">
+                                    <strong>
+                                        {{ resultado_materia.materia.nombre }}
+                                    </strong>
+
+                                    <strong class="di-result-percentage">
+                                        {{ resultado_materia.porcentaje|floatformat:2 }}%
+                                    </strong>
+                                </div>
+
+                                <div class="di-progress-track">
+                                    <div class="di-progress-fill"
+                                         style="width: {{ resultado_materia.porcentaje }}%;">
+                                    </div>
+                                </div>
+
+                                <p class="di-result-score">
+                                    Puntaje obtenido:
+                                    <strong>
+                                        {{ resultado_materia.puntaje_obtenido|floatformat:2 }}
+                                    </strong>
+                                    de
+                                    {{ resultado_materia.puntaje_maximo|floatformat:2 }}
+                                </p>
+
+                            </article>
+
+                        {% else %}
+
+                            <div class="di-accordion-empty">
+                                No hay resultados por materia registrados
+                                para este intento.
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+                </details>
+
+                <!-- RESULTADOS POR TEMA -->
+                <details class="di-accordion">
+
+                    <summary class="di-accordion-summary">
+
+                        <span class="di-accordion-main">
+                            <span class="di-accordion-icon di-icon-topic">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 4h16v16H4z"/>
+                                    <path d="M8 8h8"/>
+                                    <path d="M8 12h8"/>
+                                    <path d="M8 16h5"/>
+                                </svg>
+                            </span>
+
+                            <span class="di-accordion-text">
+                                <strong>Resultados por tema</strong>
+                                <small>Desempeño en cada tema evaluado</small>
+                            </span>
+                        </span>
+
+                        <span class="di-accordion-arrow">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </span>
+
+                    </summary>
+
+                    <div class="di-accordion-content">
+
+                        {% if resultados_temas %}
+
+                            {% for resultado in resultados_temas %}
+
+                                <article class="di-result-item">
+
+                                    <div class="di-result-item-heading">
+                                        <strong>
+                                            {{ resultado.tema.nombre }}
+                                        </strong>
+
+                                        <strong class="di-result-percentage">
+                                            {{ resultado.porcentaje|floatformat:2 }}%
+                                        </strong>
+                                    </div>
+
+                                    <div class="di-progress-track">
+                                        <div class="di-progress-fill"
+                                             style="width: {{ resultado.porcentaje }}%;">
+                                        </div>
+                                    </div>
+
+                                    <p class="di-result-score">
+                                        Puntaje obtenido:
+                                        <strong>
+                                            {{ resultado.puntaje_obtenido|floatformat:2 }}
+                                        </strong>
+                                        de
+                                        {{ resultado.puntaje_maximo|floatformat:2 }}
+                                    </p>
+
+                                </article>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="di-accordion-empty">
+                                No hay resultados por tema registrados
+                                para este intento.
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+                </details>
+
+                <!-- RESULTADOS POR HABILIDAD -->
+                <details class="di-accordion">
+
+                    <summary class="di-accordion-summary">
+
+                        <span class="di-accordion-main">
+                            <span class="di-accordion-icon di-icon-skill">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 3 21 12 12 21 3 12z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+                            </span>
+
+                            <span class="di-accordion-text">
+                                <strong>Resultados por habilidad</strong>
+                                <small>Desempeño de las habilidades evaluadas</small>
+                            </span>
+                        </span>
+
+                        <span class="di-accordion-arrow">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </span>
+
+                    </summary>
+
+                    <div class="di-accordion-content">
+
+                        {% if resultados_habilidades %}
+
+                            {% for resultado in resultados_habilidades %}
+
+                                <article class="di-result-item">
+
+                                    <div class="di-result-item-heading">
+                                        <strong>
+                                            {{ resultado.habilidad.nombre }}
+                                        </strong>
+
+                                        <strong class="di-result-percentage">
+                                            {{ resultado.porcentaje|floatformat:2 }}%
+                                        </strong>
+                                    </div>
+
+                                    <div class="di-progress-track">
+                                        <div class="di-progress-fill"
+                                             style="width: {{ resultado.porcentaje }}%;">
+                                        </div>
+                                    </div>
+
+                                    <p class="di-result-score">
+                                        Puntaje obtenido:
+                                        <strong>
+                                            {{ resultado.puntaje_obtenido|floatformat:2 }}
+                                        </strong>
+                                        de
+                                        {{ resultado.puntaje_maximo|floatformat:2 }}
+                                    </p>
+
+                                </article>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="di-accordion-empty">
+                                No hay resultados por habilidad registrados
+                                para este intento.
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+                </details>
+
+                <!-- RECOMENDACIONES -->
+                <details class="di-accordion">
+
+                    <summary class="di-accordion-summary">
+
+                        <span class="di-accordion-main">
+                            <span class="di-accordion-icon di-icon-recommendations">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 3v2"/>
+                                    <path d="M12 19v2"/>
+                                    <path d="m4.93 4.93 1.41 1.41"/>
+                                    <path d="m17.66 17.66 1.41 1.41"/>
+                                    <path d="M3 12h2"/>
+                                    <path d="M19 12h2"/>
+                                    <path d="m4.93 19.07 1.41-1.41"/>
+                                    <path d="m17.66 6.34 1.41-1.41"/>
+                                    <circle cx="12" cy="12" r="4"/>
+                                </svg>
+                            </span>
+
+                            <span class="di-accordion-text">
+                                <strong>Recomendaciones</strong>
+                                <small>Sugerencias relacionadas con este intento</small>
+                            </span>
+                        </span>
+
+                        <span class="di-accordion-arrow">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </span>
+
+                    </summary>
+
+                    <div class="di-accordion-content">
+
+                        {% if recomendaciones %}
+
+                            <div class="di-recommendation-list">
+
+                                {% for recomendacion in recomendaciones %}
+
+                                    <article class="di-recommendation-item">
+
+                                        <div class="di-recommendation-heading">
+
+                                            <strong>
+                                                {{ recomendacion.titulo }}
+                                            </strong>
+
+                                            <span class="di-priority di-priority-{{ recomendacion.prioridad }}">
+                                                {{ recomendacion.get_prioridad_display }}
+                                            </span>
+
+                                        </div>
+
+                                        <p class="di-recommendation-description">
+                                            {{ recomendacion.descripcion }}
+                                        </p>
+
+                                        <div class="di-recommendation-meta">
+
+                                            <span>
+                                                Tipo:
+                                                {{ recomendacion.get_tipo_display }}
+                                            </span>
+
+                                            {% if recomendacion.tema %}
+                                                <span>
+                                                    Tema:
+                                                    {{ recomendacion.tema.nombre }}
+                                                </span>
+                                            {% endif %}
+
+                                            {% if recomendacion.habilidad %}
+                                                <span>
+                                                    Habilidad:
+                                                    {{ recomendacion.habilidad.nombre }}
+                                                </span>
+                                            {% endif %}
+
+                                            {% if recomendacion.porcentaje_referencia != None %}
+                                                <span>
+                                                    Porcentaje de referencia:
+                                                    {{ recomendacion.porcentaje_referencia|floatformat:2 }}%
+                                                </span>
+                                            {% endif %}
+
+                                        </div>
+
+                                    </article>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="di-accordion-empty">
+                                No hay recomendaciones registradas
+                                para este intento.
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+                </details>
+
+            {% endif %}
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="ep-footer">
+            <span>© 2026 EduPlatform</span>
+            <span>Plataforma de Aprendizaje</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
