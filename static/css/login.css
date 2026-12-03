@@ -723,3 +723,140 @@
     width: 15px;
     height: 15px;
 }
+
+/* =========================================
+   AJUSTES RESPONSIVOS COMPLEMENTARIOS
+   Sin modificar el diseño ni funcionalidades
+========================================= */
+
+/* TABLETS Y PANTALLAS MEDIANAS */
+@media (max-width: 760px) {
+    .pagina-login .contenedor-login {
+        width: 92%;
+        min-height: auto;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagina-login .login-presentacion {
+        min-height: 250px;
+        padding: 38px 35px;
+    }
+
+    .pagina-login .tarjeta-login {
+        padding: 40px 35px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 480px) {
+    .pagina-login .encabezado-login {
+        min-height: auto;
+        padding: 13px 5%;
+        flex-wrap: wrap;
+        row-gap: 12px;
+    }
+
+    .pagina-login .marca {
+        max-width: 100%;
+    }
+
+    .pagina-login .enlace-volver {
+        flex-shrink: 0;
+    }
+
+    .pagina-login .contenedor-login {
+        width: 94%;
+        margin: 18px auto 25px;
+        border-radius: 11px;
+    }
+
+    .pagina-login .login-presentacion {
+        min-height: 225px;
+        padding: 30px 23px;
+    }
+
+    .pagina-login .login-presentacion h1 {
+        font-size: clamp(25px, 7vw, 29px);
+    }
+
+    .pagina-login .login-presentacion p {
+        font-size: 12px;
+    }
+
+    .pagina-login .tarjeta-login {
+        padding: 29px 21px;
+    }
+
+    .pagina-login .login-titulo h2 {
+        font-size: 24px;
+    }
+
+    .pagina-login .formulario-login {
+        gap: 16px;
+    }
+
+    .pagina-login .campo-login-control,
+    .pagina-login .campo-login-control input,
+    .pagina-login .campo-login-control select {
+        min-height: 45px;
+    }
+
+    .pagina-login .separador-login {
+        margin: 22px 0 16px;
+    }
+
+    .pagina-login .separador-login span {
+        font-size: 10px;
+    }
+
+    .pagina-login .pie-login .pie-contenido {
+        width: 92%;
+    }
+}
+
+/* CELULARES MUY PEQUEÑOS */
+@media (max-width: 350px) {
+    .pagina-login .marca {
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .pagina-login .marca-icono {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pagina-login .enlace-volver {
+        font-size: 10px;
+    }
+
+    .pagina-login .login-presentacion {
+        padding: 26px 18px;
+    }
+
+    .pagina-login .tarjeta-login {
+        padding: 25px 16px;
+    }
+
+    .pagina-login .campo-login-icono {
+        width: 38px;
+    }
+
+    .pagina-login .campo-login-control input,
+    .pagina-login .campo-login-control select {
+        font-size: 12px;
+    }
+}
+
+/* EVITAR DESBORDAMIENTOS */
+.pagina-login,
+.pagina-login .contenedor-login,
+.pagina-login .tarjeta-login,
+.pagina-login .login-presentacion {
+    min-width: 0;
+}
+
+.pagina-login img,
+.pagina-login svg {
+    max-width: 100%;
+}

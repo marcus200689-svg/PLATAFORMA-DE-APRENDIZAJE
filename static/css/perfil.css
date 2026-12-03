@@ -598,3 +598,212 @@
         padding-left: 16px;
     }
 }
+
+/* =========================================
+   RESPONSIVE COMPLEMENTARIO
+   PERFIL DE USUARIO
+   Conserva el diseño y las funciones actuales
+========================================= */
+
+/* CONTROL DE ANCHO */
+.pagina-perfil {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.pagina-perfil *,
+.pagina-perfil *::before,
+.pagina-perfil *::after {
+    box-sizing: border-box;
+}
+
+.pagina-perfil .perfil-contenido,
+.pagina-perfil .perfil-panel-identidad,
+.pagina-perfil .perfil-banner-contenido {
+    min-width: 0;
+}
+
+/* TABLETAS */
+@media (min-width: 651px) and (max-width: 900px) {
+    .pagina-perfil .contenedor-perfil {
+        width: 92%;
+    }
+
+    .pagina-perfil .perfil-tarjeta {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .pagina-perfil .perfil-contenido {
+        padding: 27px 20px;
+    }
+
+    .pagina-perfil .perfil-panel-identidad {
+        padding: 30px 18px;
+    }
+
+    .pagina-perfil .perfil-pie {
+        flex-wrap: wrap;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 650px) {
+    .pagina-perfil .encabezado {
+        min-height: 68px;
+        padding: 12px 4%;
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .pagina-perfil .marca {
+        min-width: 0;
+        max-width: 70%;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .pagina-perfil .marca-icono {
+        flex-shrink: 0;
+    }
+
+    .pagina-perfil .enlace-volver {
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+
+    .pagina-perfil .contenedor-perfil {
+        width: 92%;
+        max-width: 100%;
+        margin-top: 22px;
+        margin-bottom: 30px;
+    }
+
+    .pagina-perfil .perfil-banner {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .pagina-perfil .perfil-banner-contenido {
+        flex: 1;
+    }
+
+    .pagina-perfil .perfil-banner p {
+        font-size: 13px;
+    }
+
+    .pagina-perfil .perfil-tarjeta {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagina-perfil .perfil-panel-identidad {
+        width: 100%;
+    }
+
+    .pagina-perfil .perfil-contenido {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pagina-perfil .perfil-detalles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagina-perfil .perfil-detalle {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pagina-perfil .perfil-detalle p {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .pagina-perfil .perfil-pie {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pagina-perfil .perfil-pie form {
+        width: 100%;
+    }
+
+    .pagina-perfil .perfil-boton-salir {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .pagina-perfil .pie-contenido {
+        width: 92%;
+    }
+}
+
+/* CELULARES PEQUEÑOS */
+@media (max-width: 380px) {
+    .pagina-perfil .encabezado {
+        padding: 11px 12px;
+    }
+
+    .pagina-perfil .marca {
+        max-width: 68%;
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .pagina-perfil .marca-icono {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pagina-perfil .enlace-volver {
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    .pagina-perfil .contenedor-perfil {
+        width: 94%;
+    }
+
+    .pagina-perfil .perfil-banner {
+        padding: 19px 15px;
+    }
+
+    .pagina-perfil .perfil-banner h1 {
+        font-size: 24px;
+    }
+
+    .pagina-perfil .perfil-banner p {
+        font-size: 12px;
+    }
+
+    .pagina-perfil .perfil-panel-identidad {
+        padding: 27px 17px;
+    }
+
+    .pagina-perfil .perfil-contenido {
+        padding: 23px 14px;
+    }
+
+    .pagina-perfil .perfil-seccion-titulo h3 {
+        font-size: 18px;
+    }
+
+    .pagina-perfil .perfil-detalle {
+        padding: 14px;
+    }
+
+    .pagina-perfil .detalle-etiqueta {
+        font-size: 11px;
+    }
+
+    .pagina-perfil .perfil-detalle p {
+        font-size: 13px;
+    }
+
+    .pagina-perfil .perfil-pie-texto p {
+        font-size: 11px;
+    }
+}

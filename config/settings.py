@@ -139,5 +139,5 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 #ALLOWED_HOSTS = [
  #   'localhost',
   #  '127.0.0.1',
-   # '192.168.0.246',
+   # '192.168.0.162',
 #]

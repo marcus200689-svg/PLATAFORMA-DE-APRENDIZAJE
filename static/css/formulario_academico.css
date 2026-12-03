@@ -481,3 +481,116 @@
     }
 
 }
+
+/* =========================================================
+   RESPONSIVE COMPLEMENTARIO
+   Ajustes para pantallas pequeñas
+   Sin modificar el diseño original
+========================================================= */
+
+/* TABLETS Y PANTALLAS MEDIANAS */
+@media (max-width: 900px) {
+
+    .pagina-formulario-academico .ep-main {
+        min-width: 0;
+    }
+
+    .pagina-formulario-academico .fa-container,
+    .pagina-formulario-academico .fa-form {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pagina-formulario-academico .fa-form-group {
+        min-width: 0;
+    }
+
+}
+
+/* MÓVILES */
+@media (max-width: 600px) {
+
+    .pagina-formulario-academico .fa-welcome {
+        margin-bottom: 18px;
+    }
+
+    .pagina-formulario-academico .fa-container {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .pagina-formulario-academico .fa-form-heading {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .pagina-formulario-academico .fa-form-heading > div:last-child {
+        min-width: 0;
+    }
+
+    .pagina-formulario-academico .fa-form-heading p,
+    .pagina-formulario-academico .fa-footer-note,
+    .pagina-formulario-academico .fa-field-help,
+    .pagina-formulario-academico .fa-field-error {
+        overflow-wrap: anywhere;
+    }
+
+    .pagina-formulario-academico .fa-form-errors {
+        padding: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .pagina-formulario-academico .fa-form-actions {
+        width: 100%;
+    }
+
+    .pagina-formulario-academico .fa-form-actions a,
+    .pagina-formulario-academico .fa-form-actions button {
+        box-sizing: border-box;
+    }
+
+}
+
+/* MÓVILES PEQUEÑOS */
+@media (max-width: 380px) {
+
+    .pagina-formulario-academico .fa-container {
+        padding: 12px;
+    }
+
+    .pagina-formulario-academico .fa-form-heading h2 {
+        font-size: 16px;
+    }
+
+    .pagina-formulario-academico .fa-form-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .pagina-formulario-academico .fa-required-note {
+        white-space: normal;
+    }
+
+    .pagina-formulario-academico .fa-form-actions a,
+    .pagina-formulario-academico .fa-form-actions button {
+        min-width: 0;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+}
+
+/* PREVENCIÓN DE DESBORDAMIENTOS */
+.pagina-formulario-academico .fa-container,
+.pagina-formulario-academico .fa-form-group,
+.pagina-formulario-academico .fa-form-heading {
+    min-width: 0;
+}
+
+.pagina-formulario-academico .fa-form-group input,
+.pagina-formulario-academico .fa-form-group select,
+.pagina-formulario-academico .fa-form-group textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
